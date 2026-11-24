@@ -1,0 +1,930 @@
+[
+ {
+  "theme": "light",
+  "group": "navigation",
+  "slug": "navigation-top-bar",
+  "label": "Top bar (logo, light/dark, messages, notifications, profile)",
+  "width": 402,
+  "height": 61
+ },
+ {
+  "theme": "light",
+  "group": "navigation",
+  "slug": "navigation-footer",
+  "label": "Footer",
+  "width": 402,
+  "height": 218
+ },
+ {
+  "theme": "light",
+  "group": "navigation",
+  "slug": "navigation-tab-bar",
+  "label": "Tab bar",
+  "width": 402,
+  "height": 84
+ },
+ {
+  "theme": "light",
+  "group": "navigation",
+  "slug": "navigation-top-bar-back",
+  "label": "Top bar with back arrow",
+  "width": 402,
+  "height": 60
+ },
+ {
+  "theme": "light",
+  "group": "buttons",
+  "slug": "buttons-light-dark-toggle",
+  "label": "Light/dark toggle (lemon and croissant)",
+  "width": 44,
+  "height": 44
+ },
+ {
+  "theme": "light",
+  "group": "navigation",
+  "slug": "navigation-add-menu",
+  "label": "The + menu",
+  "width": 402,
+  "height": 741
+ },
+ {
+  "theme": "light",
+  "group": "buttons",
+  "slug": "buttons-share-button",
+  "label": "Share button",
+  "width": 354,
+  "height": 52
+ },
+ {
+  "theme": "light",
+  "group": "buttons",
+  "slug": "buttons-header-buttons",
+  "label": "Round header buttons",
+  "width": 200,
+  "height": 44
+ },
+ {
+  "theme": "light",
+  "group": "buttons",
+  "slug": "buttons-primary-button",
+  "label": "Primary button",
+  "width": 155,
+  "height": 52
+ },
+ {
+  "theme": "light",
+  "group": "buttons",
+  "slug": "buttons-outline-button",
+  "label": "Outline button",
+  "width": 189,
+  "height": 52
+ },
+ {
+  "theme": "light",
+  "group": "buttons",
+  "slug": "buttons-bottom-actions",
+  "label": "Bottom action bar",
+  "width": 402,
+  "height": 81
+ },
+ {
+  "theme": "light",
+  "group": "buttons",
+  "slug": "buttons-plus-button",
+  "label": "+ button",
+  "width": 58,
+  "height": 58
+ },
+ {
+  "theme": "light",
+  "group": "buttons",
+  "slug": "buttons-floating-add",
+  "label": "Floating add button",
+  "width": 56,
+  "height": 56
+ },
+ {
+  "theme": "light",
+  "group": "controls",
+  "slug": "controls-search",
+  "label": "Search field",
+  "width": 354,
+  "height": 52
+ },
+ {
+  "theme": "light",
+  "group": "controls",
+  "slug": "controls-view-chips",
+  "label": "Friends, Groups, Events chips",
+  "width": 354,
+  "height": 34
+ },
+ {
+  "theme": "light",
+  "group": "controls",
+  "slug": "controls-dinner-chips",
+  "label": "Dinner party chips",
+  "width": 354,
+  "height": 58
+ },
+ {
+  "theme": "light",
+  "group": "controls",
+  "slug": "controls-collection-chips",
+  "label": "Collection chips",
+  "width": 402,
+  "height": 36
+ },
+ {
+  "theme": "light",
+  "group": "controls",
+  "slug": "controls-servings-stepper",
+  "label": "Servings stepper",
+  "width": 150,
+  "height": 38
+ },
+ {
+  "theme": "light",
+  "group": "controls",
+  "slug": "controls-community-search",
+  "label": "Search field (communities)",
+  "width": 370,
+  "height": 48
+ },
+ {
+  "theme": "light",
+  "group": "type",
+  "slug": "type-page-title",
+  "label": "Page title",
+  "width": 354,
+  "height": 37
+ },
+ {
+  "theme": "light",
+  "group": "type",
+  "slug": "type-section-heading",
+  "label": "Section heading",
+  "width": 354,
+  "height": 30
+ },
+ {
+  "theme": "light",
+  "group": "type",
+  "slug": "type-recipe-title",
+  "label": "Recipe title",
+  "width": 354,
+  "height": 39
+ },
+ {
+  "theme": "light",
+  "group": "type",
+  "slug": "type-label",
+  "label": "Label",
+  "width": 354,
+  "height": 14
+ },
+ {
+  "theme": "light",
+  "group": "posts",
+  "slug": "posts-recipe-post",
+  "label": "Post with a recipe",
+  "width": 354,
+  "height": 327
+ },
+ {
+  "theme": "light",
+  "group": "posts",
+  "slug": "posts-kitchen-thought",
+  "label": "Kitchen thought post",
+  "width": 354,
+  "height": 278
+ },
+ {
+  "theme": "light",
+  "group": "posts",
+  "slug": "posts-made-it-post",
+  "label": "Made-it post with rating",
+  "width": 354,
+  "height": 405
+ },
+ {
+  "theme": "light",
+  "group": "posts",
+  "slug": "posts-recipe-in-post",
+  "label": "Recipe attached to a post",
+  "width": 354,
+  "height": 76
+ },
+ {
+  "theme": "light",
+  "group": "posts",
+  "slug": "posts-post-actions",
+  "label": "Likes and comments",
+  "width": 354,
+  "height": 36
+ },
+ {
+  "theme": "light",
+  "group": "recipes",
+  "slug": "recipes-recipe-card",
+  "label": "Recipe card",
+  "width": 179,
+  "height": 224
+ },
+ {
+  "theme": "light",
+  "group": "recipes",
+  "slug": "recipes-recipe-card-shelf",
+  "label": "Recipe card (row)",
+  "width": 164,
+  "height": 227
+ },
+ {
+  "theme": "light",
+  "group": "recipes",
+  "slug": "recipes-recipe-plate",
+  "label": "Recipe photo plate",
+  "width": 402,
+  "height": 300
+ },
+ {
+  "theme": "light",
+  "group": "recipes",
+  "slug": "recipes-recipe-tags",
+  "label": "Recipe tags",
+  "width": 354,
+  "height": 60
+ },
+ {
+  "theme": "light",
+  "group": "recipes",
+  "slug": "recipes-recipe-stats",
+  "label": "Total, serves, level",
+  "width": 354,
+  "height": 67
+ },
+ {
+  "theme": "light",
+  "group": "recipes",
+  "slug": "recipes-collection-row",
+  "label": "Collection row",
+  "width": 354,
+  "height": 64
+ },
+ {
+  "theme": "light",
+  "group": "recipes",
+  "slug": "recipes-ingredient-row",
+  "label": "Ingredient row",
+  "width": 354,
+  "height": 67
+ },
+ {
+  "theme": "light",
+  "group": "recipes",
+  "slug": "recipes-steps",
+  "label": "Steps",
+  "width": 354,
+  "height": 464
+ },
+ {
+  "theme": "light",
+  "group": "recipes",
+  "slug": "recipes-timer",
+  "label": "Step timer",
+  "width": 79,
+  "height": 25
+ },
+ {
+  "theme": "light",
+  "group": "recipes",
+  "slug": "recipes-cook-step",
+  "label": "Cook mode step",
+  "width": 370,
+  "height": 143
+ },
+ {
+  "theme": "light",
+  "group": "recipes",
+  "slug": "recipes-cook-controls",
+  "label": "Cook mode controls",
+  "width": 402,
+  "height": 135
+ },
+ {
+  "theme": "light",
+  "group": "dinners",
+  "slug": "dinners-dinner-row",
+  "label": "Dinner party row",
+  "width": 354,
+  "height": 89
+ },
+ {
+  "theme": "light",
+  "group": "dinners",
+  "slug": "dinners-whos-going",
+  "label": "Who's going",
+  "width": 354,
+  "height": 57
+ },
+ {
+  "theme": "light",
+  "group": "dinners",
+  "slug": "dinners-dinner-details",
+  "label": "Dinner details box",
+  "width": 354,
+  "height": 225
+ },
+ {
+  "theme": "light",
+  "group": "dinners",
+  "slug": "dinners-map",
+  "label": "Map",
+  "width": 354,
+  "height": 120
+ },
+ {
+  "theme": "light",
+  "group": "profile",
+  "slug": "profile-account-head",
+  "label": "Profile photo and name",
+  "width": 354,
+  "height": 163
+ },
+ {
+  "theme": "light",
+  "group": "profile",
+  "slug": "profile-profile-stats",
+  "label": "Profile numbers",
+  "width": 354,
+  "height": 96
+ },
+ {
+  "theme": "light",
+  "group": "profile",
+  "slug": "profile-friends-card",
+  "label": "Friends card",
+  "width": 354,
+  "height": 181
+ },
+ {
+  "theme": "light",
+  "group": "profile",
+  "slug": "profile-settings-list",
+  "label": "Settings list",
+  "width": 354,
+  "height": 266
+ },
+ {
+  "theme": "light",
+  "group": "profile",
+  "slug": "profile-community-row",
+  "label": "Community row",
+  "width": 370,
+  "height": 137
+ },
+ {
+  "theme": "light",
+  "group": "adding",
+  "slug": "adding-upload-box",
+  "label": "Upload a photo",
+  "width": 354,
+  "height": 256
+ },
+ {
+  "theme": "light",
+  "group": "adding",
+  "slug": "adding-add-option",
+  "label": "Another way to add",
+  "width": 354,
+  "height": 90
+ },
+ {
+  "theme": "light",
+  "group": "messages",
+  "slug": "messages-inbox-row",
+  "label": "Conversation in the inbox",
+  "width": 324,
+  "height": 64
+ },
+ {
+  "theme": "light",
+  "group": "messages",
+  "slug": "messages-bubbles",
+  "label": "Message bubbles",
+  "width": 354,
+  "height": 414
+ },
+ {
+  "theme": "light",
+  "group": "messages",
+  "slug": "messages-composer",
+  "label": "Message box",
+  "width": 402,
+  "height": 71
+ },
+ {
+  "theme": "light",
+  "group": "profile",
+  "slug": "profile-privacy-settings",
+  "label": "Privacy switches",
+  "width": 370,
+  "height": 451
+ },
+ {
+  "theme": "light",
+  "group": "profile",
+  "slug": "profile-notification-settings",
+  "label": "Notification switches",
+  "width": 370,
+  "height": 622
+ },
+ {
+  "theme": "light",
+  "group": "profile",
+  "slug": "profile-new-group-form",
+  "label": "New group form",
+  "width": 402,
+  "height": 402
+ },
+ {
+  "theme": "light",
+  "group": "opening",
+  "slug": "opening-opening-page",
+  "label": "Opening page",
+  "width": 354,
+  "height": 388
+ },
+ {
+  "theme": "light",
+  "group": "opening",
+  "slug": "opening-sign-up",
+  "label": "Sign-up form",
+  "width": 354,
+  "height": 466
+ },
+ {
+  "theme": "dark",
+  "group": "navigation",
+  "slug": "navigation-top-bar",
+  "label": "Top bar (logo, light/dark, messages, notifications, profile)",
+  "width": 402,
+  "height": 61
+ },
+ {
+  "theme": "dark",
+  "group": "navigation",
+  "slug": "navigation-footer",
+  "label": "Footer",
+  "width": 402,
+  "height": 218
+ },
+ {
+  "theme": "dark",
+  "group": "navigation",
+  "slug": "navigation-tab-bar",
+  "label": "Tab bar",
+  "width": 402,
+  "height": 84
+ },
+ {
+  "theme": "dark",
+  "group": "navigation",
+  "slug": "navigation-top-bar-back",
+  "label": "Top bar with back arrow",
+  "width": 402,
+  "height": 60
+ },
+ {
+  "theme": "dark",
+  "group": "buttons",
+  "slug": "buttons-light-dark-toggle",
+  "label": "Light/dark toggle (lemon and croissant)",
+  "width": 44,
+  "height": 44
+ },
+ {
+  "theme": "dark",
+  "group": "navigation",
+  "slug": "navigation-add-menu",
+  "label": "The + menu",
+  "width": 402,
+  "height": 741
+ },
+ {
+  "theme": "dark",
+  "group": "buttons",
+  "slug": "buttons-share-button",
+  "label": "Share button",
+  "width": 354,
+  "height": 52
+ },
+ {
+  "theme": "dark",
+  "group": "buttons",
+  "slug": "buttons-header-buttons",
+  "label": "Round header buttons",
+  "width": 200,
+  "height": 44
+ },
+ {
+  "theme": "dark",
+  "group": "buttons",
+  "slug": "buttons-primary-button",
+  "label": "Primary button",
+  "width": 155,
+  "height": 52
+ },
+ {
+  "theme": "dark",
+  "group": "buttons",
+  "slug": "buttons-outline-button",
+  "label": "Outline button",
+  "width": 189,
+  "height": 52
+ },
+ {
+  "theme": "dark",
+  "group": "buttons",
+  "slug": "buttons-bottom-actions",
+  "label": "Bottom action bar",
+  "width": 402,
+  "height": 81
+ },
+ {
+  "theme": "dark",
+  "group": "buttons",
+  "slug": "buttons-plus-button",
+  "label": "+ button",
+  "width": 58,
+  "height": 58
+ },
+ {
+  "theme": "dark",
+  "group": "buttons",
+  "slug": "buttons-floating-add",
+  "label": "Floating add button",
+  "width": 56,
+  "height": 56
+ },
+ {
+  "theme": "dark",
+  "group": "controls",
+  "slug": "controls-search",
+  "label": "Search field",
+  "width": 354,
+  "height": 52
+ },
+ {
+  "theme": "dark",
+  "group": "controls",
+  "slug": "controls-view-chips",
+  "label": "Friends, Groups, Events chips",
+  "width": 354,
+  "height": 34
+ },
+ {
+  "theme": "dark",
+  "group": "controls",
+  "slug": "controls-dinner-chips",
+  "label": "Dinner party chips",
+  "width": 354,
+  "height": 58
+ },
+ {
+  "theme": "dark",
+  "group": "controls",
+  "slug": "controls-collection-chips",
+  "label": "Collection chips",
+  "width": 402,
+  "height": 36
+ },
+ {
+  "theme": "dark",
+  "group": "controls",
+  "slug": "controls-servings-stepper",
+  "label": "Servings stepper",
+  "width": 150,
+  "height": 38
+ },
+ {
+  "theme": "dark",
+  "group": "controls",
+  "slug": "controls-community-search",
+  "label": "Search field (communities)",
+  "width": 370,
+  "height": 48
+ },
+ {
+  "theme": "dark",
+  "group": "type",
+  "slug": "type-page-title",
+  "label": "Page title",
+  "width": 354,
+  "height": 37
+ },
+ {
+  "theme": "dark",
+  "group": "type",
+  "slug": "type-section-heading",
+  "label": "Section heading",
+  "width": 354,
+  "height": 30
+ },
+ {
+  "theme": "dark",
+  "group": "type",
+  "slug": "type-recipe-title",
+  "label": "Recipe title",
+  "width": 354,
+  "height": 39
+ },
+ {
+  "theme": "dark",
+  "group": "type",
+  "slug": "type-label",
+  "label": "Label",
+  "width": 354,
+  "height": 14
+ },
+ {
+  "theme": "dark",
+  "group": "posts",
+  "slug": "posts-recipe-post",
+  "label": "Post with a recipe",
+  "width": 354,
+  "height": 327
+ },
+ {
+  "theme": "dark",
+  "group": "posts",
+  "slug": "posts-kitchen-thought",
+  "label": "Kitchen thought post",
+  "width": 354,
+  "height": 278
+ },
+ {
+  "theme": "dark",
+  "group": "posts",
+  "slug": "posts-made-it-post",
+  "label": "Made-it post with rating",
+  "width": 354,
+  "height": 405
+ },
+ {
+  "theme": "dark",
+  "group": "posts",
+  "slug": "posts-recipe-in-post",
+  "label": "Recipe attached to a post",
+  "width": 354,
+  "height": 76
+ },
+ {
+  "theme": "dark",
+  "group": "posts",
+  "slug": "posts-post-actions",
+  "label": "Likes and comments",
+  "width": 354,
+  "height": 36
+ },
+ {
+  "theme": "dark",
+  "group": "recipes",
+  "slug": "recipes-recipe-card",
+  "label": "Recipe card",
+  "width": 179,
+  "height": 224
+ },
+ {
+  "theme": "dark",
+  "group": "recipes",
+  "slug": "recipes-recipe-card-shelf",
+  "label": "Recipe card (row)",
+  "width": 164,
+  "height": 227
+ },
+ {
+  "theme": "dark",
+  "group": "recipes",
+  "slug": "recipes-recipe-plate",
+  "label": "Recipe photo plate",
+  "width": 402,
+  "height": 300
+ },
+ {
+  "theme": "dark",
+  "group": "recipes",
+  "slug": "recipes-recipe-tags",
+  "label": "Recipe tags",
+  "width": 354,
+  "height": 60
+ },
+ {
+  "theme": "dark",
+  "group": "recipes",
+  "slug": "recipes-recipe-stats",
+  "label": "Total, serves, level",
+  "width": 354,
+  "height": 67
+ },
+ {
+  "theme": "dark",
+  "group": "recipes",
+  "slug": "recipes-collection-row",
+  "label": "Collection row",
+  "width": 354,
+  "height": 64
+ },
+ {
+  "theme": "dark",
+  "group": "recipes",
+  "slug": "recipes-ingredient-row",
+  "label": "Ingredient row",
+  "width": 354,
+  "height": 67
+ },
+ {
+  "theme": "dark",
+  "group": "recipes",
+  "slug": "recipes-steps",
+  "label": "Steps",
+  "width": 354,
+  "height": 464
+ },
+ {
+  "theme": "dark",
+  "group": "recipes",
+  "slug": "recipes-timer",
+  "label": "Step timer",
+  "width": 79,
+  "height": 25
+ },
+ {
+  "theme": "dark",
+  "group": "recipes",
+  "slug": "recipes-cook-step",
+  "label": "Cook mode step",
+  "width": 370,
+  "height": 143
+ },
+ {
+  "theme": "dark",
+  "group": "recipes",
+  "slug": "recipes-cook-controls",
+  "label": "Cook mode controls",
+  "width": 402,
+  "height": 135
+ },
+ {
+  "theme": "dark",
+  "group": "dinners",
+  "slug": "dinners-dinner-row",
+  "label": "Dinner party row",
+  "width": 354,
+  "height": 89
+ },
+ {
+  "theme": "dark",
+  "group": "dinners",
+  "slug": "dinners-whos-going",
+  "label": "Who's going",
+  "width": 354,
+  "height": 57
+ },
+ {
+  "theme": "dark",
+  "group": "dinners",
+  "slug": "dinners-dinner-details",
+  "label": "Dinner details box",
+  "width": 354,
+  "height": 225
+ },
+ {
+  "theme": "dark",
+  "group": "dinners",
+  "slug": "dinners-map",
+  "label": "Map",
+  "width": 354,
+  "height": 120
+ },
+ {
+  "theme": "dark",
+  "group": "profile",
+  "slug": "profile-account-head",
+  "label": "Profile photo and name",
+  "width": 354,
+  "height": 163
+ },
+ {
+  "theme": "dark",
+  "group": "profile",
+  "slug": "profile-profile-stats",
+  "label": "Profile numbers",
+  "width": 354,
+  "height": 96
+ },
+ {
+  "theme": "dark",
+  "group": "profile",
+  "slug": "profile-friends-card",
+  "label": "Friends card",
+  "width": 354,
+  "height": 181
+ },
+ {
+  "theme": "dark",
+  "group": "profile",
+  "slug": "profile-settings-list",
+  "label": "Settings list",
+  "width": 354,
+  "height": 266
+ },
+ {
+  "theme": "dark",
+  "group": "profile",
+  "slug": "profile-community-row",
+  "label": "Community row",
+  "width": 370,
+  "height": 137
+ },
+ {
+  "theme": "dark",
+  "group": "adding",
+  "slug": "adding-upload-box",
+  "label": "Upload a photo",
+  "width": 354,
+  "height": 256
+ },
+ {
+  "theme": "dark",
+  "group": "adding",
+  "slug": "adding-add-option",
+  "label": "Another way to add",
+  "width": 354,
+  "height": 90
+ },
+ {
+  "theme": "dark",
+  "group": "messages",
+  "slug": "messages-inbox-row",
+  "label": "Conversation in the inbox",
+  "width": 324,
+  "height": 64
+ },
+ {
+  "theme": "dark",
+  "group": "messages",
+  "slug": "messages-bubbles",
+  "label": "Message bubbles",
+  "width": 354,
+  "height": 414
+ },
+ {
+  "theme": "dark",
+  "group": "messages",
+  "slug": "messages-composer",
+  "label": "Message box",
+  "width": 402,
+  "height": 71
+ },
+ {
+  "theme": "dark",
+  "group": "profile",
+  "slug": "profile-privacy-settings",
+  "label": "Privacy switches",
+  "width": 370,
+  "height": 451
+ },
+ {
+  "theme": "dark",
+  "group": "profile",
+  "slug": "profile-notification-settings",
+  "label": "Notification switches",
+  "width": 370,
+  "height": 622
+ },
+ {
+  "theme": "dark",
+  "group": "profile",
+  "slug": "profile-new-group-form",
+  "label": "New group form",
+  "width": 402,
+  "height": 402
+ },
+ {
+  "theme": "dark",
+  "group": "opening",
+  "slug": "opening-opening-page",
+  "label": "Opening page",
+  "width": 354,
+  "height": 427
+ },
+ {
+  "theme": "dark",
+  "group": "opening",
+  "slug": "opening-sign-up",
+  "label": "Sign-up form",
+  "width": 354,
+  "height": 466
+ }
+]

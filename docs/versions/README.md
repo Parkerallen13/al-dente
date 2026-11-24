@@ -1,14 +1,20 @@
 # Al Dente versions
 
-Screenshots of every version of Al Dente, for documentation and for bringing into Figma. Open `index.html` in a browser to see them all on one page.
+Screenshots of every version of Al Dente (and, in `docs/elements`, every UI element of the current one), for documentation and for bringing into Figma. Open `index.html` in a browser to see them all on one page. `ITERATIONS.md` lists every iteration in order, with how each feature evolved, for showing the creative process.
 
 | Folder | Version |
 | --- | --- |
 | `01-wireframe` | The first clickable grayscale wireframe, every screen (phone and tablet) |
 | `02-first-app` | The original working app, commit `a27d712` |
 | `03-color-redesign` | The app rebuilt on the wireframe layout in warm colors, commit `0c35514` |
-| `04-lofi-classic` | Black-and-white lo-fi, Classic layout |
-| `05-editorial` to `10-bistro` | The other lo-fi layouts from the burger menu: Editorial, Bold, Journal, Zine, Mid-Century, Bistro |
+| `10-bistro` | The Bistro lo-fi layout. The other lo-fi layouts (Classic, Editorial, Bold, Journal, Zine, Mid-Century) were removed from the app; their screenshots are in git history |
+| `11-midfi` | Midfi, from the "Midfi cleaned" Figma page |
+| `12-classic` | Classic, the earlier structure in the Midfi look |
+| `13-bistro` | Bistro in the shared palette, with the burger menu |
+| `14-cozy-first-pass` | Cozy, first pass: Midfi's screens with Bistro's touches |
+| `15-cozy` | Cozy, the app's one look: everything Midfi and Classic could do, sleeker and cozier |
+| `16-accounts` | Accounts: sign up and log in with a username and password, and each account's own profile (the new screens only) |
+| `17-dark-mode-contrast` | A darker, higher-contrast dark mode: each main screen before and after, in dark mode |
 
 Each app version has the same screens at two sizes, using the same sample recipes:
 

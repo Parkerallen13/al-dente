@@ -1,0 +1,266 @@
+{
+  "light": {
+    "paper": {
+      "page-background": {
+        "$type": "color",
+        "$value": "#f8efdd",
+        "$description": "Behind everything"
+      },
+      "card": {
+        "$type": "color",
+        "$value": "#fffaef",
+        "$description": "Cards, fields, the tab bar, sheets"
+      },
+      "sand": {
+        "$type": "color",
+        "$value": "#f0e3cc",
+        "$description": "Quiet fills: tiles, date badges, chips at rest"
+      },
+      "photo-placeholder": {
+        "$type": "color",
+        "$value": "#ebddc4",
+        "$description": "The round plate when a recipe has no photo"
+      },
+      "photo-placeholder-icon": {
+        "$type": "color",
+        "$value": "#877a6d",
+        "$description": "The little picture on an empty plate"
+      }
+    },
+    "ink": {
+      "ink": {
+        "$type": "color",
+        "$value": "#2a211e",
+        "$description": "Body text, headings, outlined buttons"
+      },
+      "soft-ink": {
+        "$type": "color",
+        "$value": "#5f544a",
+        "$description": "Secondary text: times, bylines, captions, labels"
+      },
+      "card-hairline": {
+        "$type": "color",
+        "$value": "#4e4441",
+        "$description": "Outlines on cards and boxes (ink at 78% / cream at 60%)"
+      },
+      "field-outline": {
+        "$type": "color",
+        "$value": "#5f544a",
+        "$description": "Outlines on search and text fields"
+      },
+      "divider": {
+        "$type": "color",
+        "$value": "#eadfc9",
+        "$description": "Thin lines between posts and list rows"
+      },
+      "divider-stronger": {
+        "$type": "color",
+        "$value": "#ddcfb7",
+        "$description": "Separators that need a little more weight"
+      }
+    },
+    "plum": {
+      "plum": {
+        "$type": "color",
+        "$value": "#733048",
+        "$description": "The accent: filled buttons, chosen chips, the + button, page titles (light)"
+      },
+      "plum-as-text": {
+        "$type": "color",
+        "$value": "#733048",
+        "$description": "Links and small accents (dark mode uses mustard for these)"
+      },
+      "plum-tint": {
+        "$type": "color",
+        "$value": "#f4e6eb",
+        "$description": "Behind the current tab, soft red tiles and pills"
+      },
+      "plum-tint-deeper": {
+        "$type": "color",
+        "$value": "#eedce2",
+        "$description": "The plate on a dinner party with no photo"
+      },
+      "on-plum": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Text and icons on plum buttons"
+      }
+    },
+    "mustard": {
+      "mustard": {
+        "$type": "color",
+        "$value": "#e3aa4a",
+        "$description": "Highlights: seat bars, waitlist and RSVP buttons, the profile dot"
+      },
+      "mustard-as-text": {
+        "$type": "color",
+        "$value": "#8a5a12",
+        "$description": "Seats-left pills and dark-mode accents"
+      },
+      "mustard-tint": {
+        "$type": "color",
+        "$value": "#fbf1dd",
+        "$description": "Pills and callouts"
+      },
+      "mustard-tint-deeper": {
+        "$type": "color",
+        "$value": "#f7e6c4",
+        "$description": "Notes and warning fills"
+      },
+      "mustard-on-plum": {
+        "$type": "color",
+        "$value": "#e8b55c",
+        "$description": "Date line on a plum dinner card"
+      }
+    },
+    "herb": {
+      "herb-green": {
+        "$type": "color",
+        "$value": "#516e36",
+        "$description": "Done and checked: ticked ingredients, finished timers"
+      },
+      "on-herb-green": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "The tick on a green check"
+      },
+      "herb-tint": {
+        "$type": "color",
+        "$value": "#e7eedf",
+        "$description": "Green status pills and tiles"
+      }
+    }
+  },
+  "dark": {
+    "paper": {
+      "page-background": {
+        "$type": "color",
+        "$value": "#100c09",
+        "$description": "Behind everything"
+      },
+      "card": {
+        "$type": "color",
+        "$value": "#1a1410",
+        "$description": "Cards, fields, the tab bar, sheets"
+      },
+      "sand": {
+        "$type": "color",
+        "$value": "#272019",
+        "$description": "Quiet fills: tiles, date badges, chips at rest"
+      },
+      "photo-placeholder": {
+        "$type": "color",
+        "$value": "#342b23",
+        "$description": "The round plate when a recipe has no photo"
+      },
+      "photo-placeholder-icon": {
+        "$type": "color",
+        "$value": "#b9a994",
+        "$description": "The little picture on an empty plate"
+      }
+    },
+    "ink": {
+      "ink": {
+        "$type": "color",
+        "$value": "#fff7ea",
+        "$description": "Body text, headings, outlined buttons"
+      },
+      "soft-ink": {
+        "$type": "color",
+        "$value": "#e6d9c4",
+        "$description": "Secondary text: times, bylines, captions, labels"
+      },
+      "card-hairline": {
+        "$type": "color",
+        "$value": "#bfb7ad",
+        "$description": "Outlines on cards and boxes (ink at 78% / cream at 60%)"
+      },
+      "field-outline": {
+        "$type": "color",
+        "$value": "#c9b9a2",
+        "$description": "Outlines on search and text fields"
+      },
+      "divider": {
+        "$type": "color",
+        "$value": "#76695c",
+        "$description": "Thin lines between posts and list rows"
+      },
+      "divider-stronger": {
+        "$type": "color",
+        "$value": "#918272",
+        "$description": "Separators that need a little more weight"
+      }
+    },
+    "plum": {
+      "plum": {
+        "$type": "color",
+        "$value": "#7a3150",
+        "$description": "The accent: filled buttons, chosen chips, the + button, page titles (light)"
+      },
+      "plum-as-text": {
+        "$type": "color",
+        "$value": "#f9d592",
+        "$description": "Links and small accents (dark mode uses mustard for these)"
+      },
+      "plum-tint": {
+        "$type": "color",
+        "$value": "#46263a",
+        "$description": "Behind the current tab, soft red tiles and pills"
+      },
+      "plum-tint-deeper": {
+        "$type": "color",
+        "$value": "#52293f",
+        "$description": "The plate on a dinner party with no photo"
+      },
+      "on-plum": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Text and icons on plum buttons"
+      }
+    },
+    "mustard": {
+      "mustard": {
+        "$type": "color",
+        "$value": "#e3aa4a",
+        "$description": "Highlights: seat bars, waitlist and RSVP buttons, the profile dot"
+      },
+      "mustard-as-text": {
+        "$type": "color",
+        "$value": "#f9d592",
+        "$description": "Seats-left pills and dark-mode accents"
+      },
+      "mustard-tint": {
+        "$type": "color",
+        "$value": "#352a15",
+        "$description": "Pills and callouts"
+      },
+      "mustard-tint-deeper": {
+        "$type": "color",
+        "$value": "#45361a",
+        "$description": "Notes and warning fills"
+      },
+      "mustard-on-plum": {
+        "$type": "color",
+        "$value": "#ffe7b3",
+        "$description": "Date line on a plum dinner card"
+      }
+    },
+    "herb": {
+      "herb-green": {
+        "$type": "color",
+        "$value": "#b4d494",
+        "$description": "Done and checked: ticked ingredients, finished timers"
+      },
+      "on-herb-green": {
+        "$type": "color",
+        "$value": "#100c09",
+        "$description": "The tick on a green check"
+      },
+      "herb-tint": {
+        "$type": "color",
+        "$value": "#1f2a1b",
+        "$description": "Green status pills and tiles"
+      }
+    }
+  }
+}

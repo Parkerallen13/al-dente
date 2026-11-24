@@ -97,7 +97,8 @@ export async function renderCook(recipe) {
   };
 
   const turn = (dir) => {
-    if (page + dir >= pages) return navigate(`/recipe/${recipe.id}/done`);
+    // Visitors to the public view can cook along but not log it, so they go back to the recipe.
+    if (page + dir >= pages) return navigate(`/recipe/${recipe.id}${state.editor ? "/done" : ""}`);
     if (page + dir < 0) return;
     page += dir;
     drawPage();
@@ -219,7 +220,7 @@ function alarm(audio) {
 
 function assistantHtml() {
   const off = state.ai ? "" : "disabled";
-  return `<details class="assistant">
+  return `<details class="assistant" data-edit>
     <summary class="btn">Ask the assistant <span class="small muted">Type or speak</span></summary>
     <div class="assistant-panel">
       <div class="bubbles" id="bubbles" aria-live="polite">

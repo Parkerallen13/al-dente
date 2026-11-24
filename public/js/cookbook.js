@@ -109,15 +109,15 @@ export async function renderCookbook() {
         <div class="box-card"><div class="row">
           <span class="device-thumb" aria-hidden="true"></span>
           <span class="row-text grow"><span class="row-title">Kitchen cookbook</span><span class="row-sub"><span class="dot"></span>Simulator · paired ${shortDate(cookbook().pairedAt)}</span></span>
-          <button class="u small" type="button" id="disconnect">Disconnect</button>
+          <button class="u small" type="button" id="disconnect" data-edit>Disconnect</button>
         </div></div>
         <div class="row"><h2 class="h3 grow">On your cookbook (${items.length})</h2><a class="u small" href="/cookbook/device" data-link>See it on the device</a></div>
         ${items.length
           ? `<div class="list">${items.map((i) => `<div class="list-row">${thumbHtml(i.recipe, "sm")}
               <a class="row-text grow" href="/recipe/${i.recipe.id}" data-link><span class="row-title">${esc(i.recipe.title)}</span><span class="row-sub">Sent ${dayLabel(i.sentAt)}</span></a>
-              <button class="btn btn-sm" type="button" data-remove="${esc(i.recipeId)}">Remove</button></div>`).join("")}</div>`
+              <button class="btn btn-sm" type="button" data-remove="${esc(i.recipeId)}" data-edit>Remove</button></div>`).join("")}</div>`
           : `<p class="muted">Nothing on it yet. Send a few recipes, then cook from the device without touching your phone.</p>`}
-        <a class="btn btn-primary" href="/cookbook/send" data-link>Send recipes</a>
+        <a class="btn btn-primary" href="/cookbook/send" data-link data-edit>Send recipes</a>
         ${bookCallout()}
       </div>
     </section>`;
@@ -143,13 +143,13 @@ function renderPair() {
       <div class="pad narrow center-items">
         <p class="muted center">The Al Dente cookbook is a small e-ink screen for your kitchen. Send a recipe from your phone, then cook without touching your phone. This is a simulator, so you can try it now.</p>
         ${deviceHtml(`<div class="eink-head"><span>AL DENTE</span><span>Ready</span></div><div class="eink-big">Hold Select to pair</div>`)}
-        <p class="small muted center" id="pair-hint">Press <b>Select</b> on the device to pair it.</p>
+        <p class="small muted center" id="pair-hint">${state.editor ? "Press <b>Select</b> on the device to pair it." : "The cookbook isn't paired yet."}</p>
         ${bookCallout()}
       </div>
     </section>`;
   let paired = false;
   const stop = wireDevice(async (key) => {
-    if (key !== "select" || paired) return;
+    if (key !== "select" || paired || !state.editor) return;
     paired = true;
     document.getElementById("eink").innerHTML = `<div class="eink-head"><span>AL DENTE</span><span>Paired</span></div><div class="eink-big">Paired ✓<br>Send a recipe to begin</div>`;
     await saveProfile({ cookbook: { ...cookbook(), connected: true } });

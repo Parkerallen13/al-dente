@@ -2,9 +2,10 @@
 // editing your profile, and Settings.
 import {
   app, state, api, refreshLibrary, loadCommunities, saveProfile, navigate, esc, toast, plural, shortDate,
-  thumbHtml, avatar, stars, downscaleImage, DIETS, confirmDialog,
+  thumbHtml, avatar, stars, downscaleImage, DIETS, confirmDialog, loadAccount, LAYOUTS, isLayout,
 } from "./core.js";
 import { deviceHtml } from "./cookbook.js";
+import { enterKitchen } from "./start.js";
 
 const progress = (step, back) => `<header class="topbar">
   <a class="link" href="${back}" data-link>‹ Back</a>
@@ -163,20 +164,20 @@ export async function renderProfile() {
       <div class="pad narrow">
         <div class="row">
           ${avatar({ name: p.name || "You", you: true }, "lg")}
-          <span class="row-text grow"><span class="h2">${esc(p.name || "Your profile")}</span><span class="small muted">${since ? `Cooking with Al Dente since ${since}` : "Add your name and photo"}</span></span>
-          <a class="btn btn-sm" href="/profile/edit" data-link>Edit</a>
+          <span class="row-text grow"><span class="h2">${esc(p.name || "Your profile")}</span><span class="small muted">${state.publicView && !state.username ? "Not logged in" : `${state.username ? `@${esc(state.username)} · ` : ""}${since ? `Cooking with Al Dente since ${since}` : "Add your name and photo"}`}</span></span>
+          <a class="btn btn-sm" href="/profile/edit" data-link data-edit>Edit</a>
         </div>
         <section class="section">
           <h2 class="h3">Dietary needs</h2>
-          <div class="row row-wrap">${dietLabels.map((l) => `<span class="pill">${esc(l)}</span>`).join("") || `<span class="small muted">None set.</span>`}<a class="u small" href="/profile/edit" data-link>Edit</a></div>
+          <div class="row row-wrap">${dietLabels.map((l) => `<span class="pill">${esc(l)}</span>`).join("") || `<span class="small muted">None set.</span>`}<a data-edit class="u small" href="/profile/edit" data-link>Edit</a></div>
         </section>
         <div class="stats">
-          <a class="stat" href="/" data-link><b>${state.recipes.length}</b><span class="small muted">Recipes</span></a>
+          <a class="stat" href="${isLayout("cozy") ? "/library" : "/"}" data-link><b>${state.recipes.length}</b><span class="small muted">Recipes</span></a>
           <div class="stat"><b>${cooked.length}</b><span class="small muted">Cooked</span></div>
-          <a class="stat" href="/community/find" data-link><b>${joined.length}</b><span class="small muted">Communities</span></a>
+          <a class="stat" href="${state.editor ? "/community/find" : "/community"}" data-link><b>${joined.length}</b><span class="small muted">Groups</span></a>
         </div>
         <section class="section">
-          <div class="row"><h2 class="h3 grow">Posts</h2><a class="u small" href="/community/new" data-link>New post</a></div>
+          <div class="row"><h2 class="h3 grow">Posts</h2><a class="u small" href="/community/new" data-link data-edit>New post</a></div>
           ${myPosts.length
             ? `<div class="thumbs">${myPosts.slice(0, 6).map((post) => `<a href="/community/post/${post.id}" data-link title="${esc(post.caption || post.recipe?.title || "Post")}">${post.recipe ? thumbHtml(post.recipe, "square") : `<span class="thumb thumb-square" aria-hidden="true">💬</span>`}</a>`).join("")}</div>`
             : `<p class="small muted">You haven't posted yet. Share a recipe from its page, or write a post.</p>`}
@@ -193,7 +194,7 @@ export async function renderProfile() {
           <div class="list">
             ${joined.map((c) => `<a class="list-row" href="/community?c=${esc(c.id)}" data-link><span class="shape shape-circle" aria-hidden="true">${esc(c.name[0])}</span>
               <span class="row-text grow"><span class="row-title">${esc(c.name)}</span><span class="row-sub">${plural(posts.filter((post) => post.community === c.id).length, "post")}</span></span><span class="chev" aria-hidden="true">›</span></a>`).join("")}
-            <a class="list-row" href="/community/find" data-link><span class="shape shape-circle shape-dashed" aria-hidden="true">+</span><span class="row-title grow">Find communities</span><span class="chev" aria-hidden="true">›</span></a>
+            <a class="list-row" href="/community/find" data-link data-edit><span class="shape shape-circle shape-dashed" aria-hidden="true">+</span><span class="row-title grow">Find communities</span><span class="chev" aria-hidden="true">›</span></a>
           </div>
         </section>
         <a class="list-row" href="/settings" data-link><span class="shape shape-sm" aria-hidden="true">⚙️</span><span class="row-title grow">Settings</span><span class="chev" aria-hidden="true">›</span></a>
@@ -227,6 +228,26 @@ export function renderEditProfile() {
   });
 }
 
+// Privacy and notification switches, saved to your profile as you flip them.
+const PRIVACY = [
+  ["showSaves", "Show when I save someone's recipe", "They'll see you saved it."],
+  ["showViews", "Show when I look at someone's recipes or profile", "Off means you can browse quietly."],
+  ["showCooked", "Show what I've cooked", "Friends see the recipes you've made."],
+  ["showArea", "Show my neighborhood", "On your profile and the dinners you host. Never your address."],
+];
+const NOTIFY = [
+  ["friendRequests", "Friend requests", "Someone wants to be friends."],
+  ["invitations", "Dinner invitations and RSVPs", "Invites, and who's bringing what."],
+  ["comments", "Comments and replies", "On your posts and recipes."],
+  ["saves", "When someone saves your recipe", ""],
+  ["cooked", "When someone cooks your recipe", ""],
+  ["friends", "New recipes from friends", ""],
+  ["reminders", "Reminders", "Dinners coming up, and recipes you saved."],
+];
+const switchRow = (group, key, title, sub, on) => `<label class="setting-row">
+    <span class="row-text grow"><span class="row-title">${title}</span>${sub ? `<span class="row-sub">${sub}</span>` : ""}</span>
+    <input type="checkbox" class="mf-switch" data-${group}="${key}" ${on !== false ? "checked" : ""}></label>`;
+
 export function renderSettings() {
   const p = state.profile;
   app.innerHTML = `
@@ -239,30 +260,132 @@ export function renderSettings() {
             ${[["system", "Match device"], ["light", "Light"], ["dark", "Dark"]].map(([id, label]) => `<button type="button" data-theme-pick="${id}" class="${p.theme === id ? "is-active" : ""}" aria-pressed="${p.theme === id}">${label}</button>`).join("")}
           </div>
         </section>
+        ${LAYOUTS.length > 1 ? `<section class="section">
+          <h2 class="h3">Layout</h2>
+          <div class="seg" role="group" aria-label="Layout">
+            ${LAYOUTS.map(({ id, name }) => `<button type="button" data-layout-pick="${id}" class="${p.layout === id ? "is-active" : ""}" aria-pressed="${p.layout === id}">${name}</button>`).join("")}
+          </div>
+        </section>` : ""}
+        <section class="section" id="location" data-edit>
+          <h2 class="h3">Location</h2>
+          <p class="small muted">Your neighborhood or part of town, like Whittier or The Hill. Al Dente never asks for your address.</p>
+          <label class="field"><span class="label">Neighborhood</span>
+            <input class="input" id="area" maxlength="60" value="${esc(p.area ?? "")}" placeholder="Whittier" autocomplete="address-level3"></label>
+        </section>
+        <section class="section" id="privacy" data-edit>
+          <h2 class="h3">Privacy</h2>
+          <p class="small muted">What other people can see of what you do.</p>
+          ${PRIVACY.map(([key, title, sub]) => switchRow("privacy", key, title, sub, p.privacy?.[key])).join("")}
+        </section>
+        <section class="section" id="notifications" data-edit>
+          <h2 class="h3">Notifications</h2>
+          <p class="small muted">What you're told about. Switched-off topics stay out of your notifications.</p>
+          ${NOTIFY.map(([key, title, sub]) => switchRow("notify", key, title, sub, p.notify?.[key])).join("")}
+        </section>
         <section class="section">
           <h2 class="h3">Cookbook</h2>
           <a class="list-row" href="/cookbook" data-link><span class="device-thumb device-thumb-sm" aria-hidden="true"></span>
             <span class="row-text grow"><span class="row-title">Kitchen cookbook</span><span class="row-sub">${p.cookbook.connected ? "Simulator paired" : "Not paired"}</span></span><span class="chev" aria-hidden="true">›</span></a>
         </section>
-        <section class="section">
+        ${state.publicView ? `<section class="section">
+          <h2 class="h3">Account</h2>
+          ${state.editor
+            ? `<p class="small muted">You're logged in as <b>${esc(state.username ?? "")}</b> on this device, so you can add and change recipes. People who aren't logged in see a view-only copy.</p>
+              <button class="btn self-start" type="button" id="sign-out">Log out</button>`
+            : `<p class="small muted">This is a view-only copy of the cookbook. Log in to add and change recipes.</p>
+              <a class="btn btn-primary self-start" href="/signin?next=/settings" data-link>Log in</a>`}
+        </section>` : ""}
+        <section class="section" data-edit>
           <h2 class="h3">Your data</h2>
           <p class="small muted">Recipes, posts, and this profile are saved in the <code>data</code> folder inside Al Dente on this computer. Nothing else leaves it, except the recipe links Al Dente fetches and what you send to the AI to read a recipe or answer a question.</p>
           <button class="btn self-start" type="button" id="setup">Run setup again</button>
         </section>
       </div>
     </section>`;
-  app.querySelectorAll("[data-theme-pick]").forEach((b) =>
-    b.addEventListener("click", async () => {
-      await saveProfile({ theme: b.dataset.themePick });
-      app.querySelectorAll("[data-theme-pick]").forEach((x) => {
-        x.classList.toggle("is-active", x === b);
-        x.setAttribute("aria-pressed", x === b);
-      });
-    }),
-  );
+  document.getElementById("area")?.addEventListener("change", async (e) => {
+    await saveProfile({ area: e.target.value });
+    toast(e.target.value.trim() ? `Neighborhood: ${e.target.value.trim()}` : "Neighborhood cleared");
+  });
+  for (const group of ["privacy", "notify"]) {
+    app.querySelectorAll(`[data-${group}]`).forEach((box) =>
+      box.addEventListener("change", async () => {
+        await saveProfile({ [group]: { [box.getAttribute(`data-${group}`)]: box.checked } });
+        toast(box.checked ? "On" : "Off");
+      }),
+    );
+  }
+  // The footer's links open Settings at Privacy or Notifications.
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  for (const key of ["theme", "layout"]) {
+    const buttons = app.querySelectorAll(`[data-${key}-pick]`);
+    buttons.forEach((b) =>
+      b.addEventListener("click", async () => {
+        await saveProfile({ [key]: b.getAttribute(`data-${key}-pick`) });
+        buttons.forEach((x) => {
+          x.classList.toggle("is-active", x === b);
+          x.setAttribute("aria-pressed", x === b);
+        });
+      }),
+    );
+  }
   document.getElementById("setup").addEventListener("click", async () => {
     if (!(await confirmDialog("Run setup again?", "You'll go through the welcome screens again. Your recipes and posts stay.", "Start setup"))) return;
     await saveProfile({ onboarded: false });
     navigate("/welcome");
+  });
+  document.getElementById("sign-out")?.addEventListener("click", async () => {
+    await api("/api/session", { method: "DELETE" });
+    await loadAccount();
+    toast("Logged out");
+    navigate("/");
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Logging in on the live site, with the username and password from signing up.
+
+// Only paths on this site, so a link can't send you elsewhere after signing in.
+const safeNext = (value) => (value && /^\/(?!\/)/.test(value) ? value : "/");
+
+export async function renderSignIn() {
+  const next = safeNext(new URLSearchParams(location.search).get("next"));
+  if (!state.publicView || state.editor) {
+    await enterKitchen();
+    return navigate(next, { replace: true });
+  }
+  app.innerHTML = `
+    <section class="screen">
+      <header class="topbar"><a class="link" href="/" data-link>‹ Back</a><span class="topbar-title"></span></header>
+      <form class="onb signin" id="signin">
+        <h1 class="display">Al Dente</h1>
+        <p class="lead">Anyone can look around. Log in to add recipes, rate them, post, and make other changes.</p>
+        <label class="field"><span class="label">Username</span>
+          <input class="input" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required autofocus></label>
+        <label class="field"><span class="label">Password</span>
+          <input class="input" type="password" name="password" autocomplete="current-password" maxlength="200" required></label>
+        <p class="small danger" id="signin-error" role="alert"></p>
+        <button class="btn btn-primary" type="submit">Log in</button>
+        <a class="btn btn-text" href="/signup" data-link>New here? Sign up</a>
+      </form>
+    </section>`;
+  const form = document.getElementById("signin");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const button = form.querySelector("button");
+    button.disabled = true;
+    try {
+      await api("/api/session", { method: "POST", body: { username: form.elements.username.value, password: form.elements.password.value } });
+      try {
+        localStorage.setItem("al-dente-started", "login");
+      } catch {}
+      await loadAccount();
+      toast(`Welcome back, ${state.username}`);
+      // An account that hasn't finished setting up its profile picks up there.
+      navigate(state.profile.onboarded ? next : "/setup/profile", { replace: true });
+    } catch (err) {
+      document.getElementById("signin-error").textContent = err.message;
+      button.disabled = false;
+      form.elements.password.select();
+    }
   });
 }

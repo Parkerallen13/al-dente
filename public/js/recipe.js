@@ -2,7 +2,7 @@
 // "done cooking" screen. Also the ingredient scaling everything else uses.
 import {
   app, state, api, navigate, esc, toast, plural, shortDate, openSheet, promptDialog, confirmDialog,
-  thumbHtml, dietaryBanner, savePreview,
+  thumbHtml, dietaryBanner, savePreview, stars,
 } from "./core.js";
 
 export function blankRecipe() {
@@ -374,8 +374,8 @@ export async function renderRecipe(recipe) {
       <header class="topbar">
         <a class="link" href="/" data-link>‹ Library</a>
         <span class="topbar-title"></span>
-        <a class="link" href="/community/new?recipe=${recipe.id}" data-link>Share</a>
-        <a class="link" href="/recipe/${recipe.id}/edit" data-link>Edit</a>
+        <a class="link" href="/community/new?recipe=${recipe.id}" data-link data-edit>Share</a>
+        <a class="link" href="/recipe/${recipe.id}/edit" data-link data-edit>Edit</a>
       </header>
       <div class="pad detail">
         ${thumbHtml(recipe, "hero")}
@@ -384,36 +384,37 @@ export async function renderRecipe(recipe) {
           <h1 class="h1">${esc(recipe.title)}</h1>
           <div class="row row-wrap">${pills}
             <span class="small muted" id="made-count">${cookedCount ? `Made ${plural(cookedCount, "time")}` : ""}</span>
-            <button class="btn btn-sm ${recipe.favorite ? "is-on" : ""}" type="button" id="fav" aria-pressed="${Boolean(recipe.favorite)}">${recipe.favorite ? "★ Favorite" : "☆ Favorite"}</button></div>
+            <button class="btn btn-sm ${recipe.favorite ? "is-on" : ""}" type="button" id="fav" data-edit aria-pressed="${Boolean(recipe.favorite)}">${recipe.favorite ? "★ Favorite" : "☆ Favorite"}</button></div>
           ${recipe.description ? `<p class="desc lead">${esc(recipe.description)}</p>` : ""}
         </div>
         ${dietaryBanner(recipe)}
         ${sourceBox(recipe)}
-        <button class="list-row collection-row" type="button" id="collection"><span class="label grow">Collection</span><span class="strong" id="collection-name">${esc(recipe.category || "None")}</span><span class="chev" aria-hidden="true">›</span></button>
+        <button class="list-row collection-row" type="button" id="collection" data-edit><span class="label grow">Collection</span><span class="strong" id="collection-name">${esc(recipe.category || "None")}</span><span class="chev" aria-hidden="true">›</span></button>
         ${recipeBodyHtml({ afterSteps: sourceNotes + tags })}
-        <section class="section">
+        ${recipe.rating ? `<p class="row" data-view-only><span class="label">Rated</span>${stars(recipe.rating)}</p>` : ""}
+        <section class="section" data-edit>
           <h2 class="h3">Your rating</h2>
           <div class="row row-wrap">${starInput(recipe.rating)}<span class="spacer"></span>
             <button class="btn btn-sm ${madeToday(recipe) ? "is-on" : ""}" type="button" id="made" aria-pressed="${madeToday(recipe)}">${madeToday(recipe) ? "Made it today ✓" : "I made this"}</button></div>
         </section>
-        <label class="section"><span class="h3">Your notes</span>
+        <label class="section" data-edit><span class="h3">Your notes</span>
           <textarea class="input" id="my-notes" rows="3" placeholder="Swaps you made, what to try next time">${esc(recipe.myNotes)}</textarea>
           <span class="hint" id="notes-status" aria-live="polite">Saved as you type. Only you see these.</span></label>
         <section class="section detail-tools">
           <div class="row row-wrap">
             <a class="btn btn-sm" href="/cookbook/book?recipe=${recipe.id}" data-link>Read as a book</a>
             <button class="btn btn-sm" type="button" id="print">Print</button>
-            <button class="btn btn-sm btn-text danger" type="button" id="delete">Delete recipe</button>
+            <button class="btn btn-sm btn-text danger" type="button" id="delete" data-edit>Delete recipe</button>
           </div>
         </section>
       </div>
       <div class="actionbar">
-        <a class="btn" href="/cookbook/send?recipe=${recipe.id}" data-link>Send to cookbook</a>
+        <a class="btn" href="/cookbook/send?recipe=${recipe.id}" data-link data-edit>Send to cookbook</a>
         <a class="btn btn-primary" href="/recipe/${recipe.id}/cook" data-link>Start cooking</a>
       </div>
     </article>`;
 
-  wireRecipeBody(recipe, { emptySteps: `<p class="muted">No steps yet. <a class="u" href="/recipe/${recipe.id}/edit" data-link>Add some</a>.</p>` });
+  wireRecipeBody(recipe, { emptySteps: `<p class="muted">No steps yet.<span data-edit> <a class="u" href="/recipe/${recipe.id}/edit" data-link>Add some</a>.</span></p>` });
 
   const patch = async (changes) => {
     recipe = await api(`/api/recipes/${recipe.id}`, { method: "PATCH", body: changes });
@@ -511,7 +512,7 @@ export function renderDone(recipe) {
 }
 
 // "4 servings" → "8 servings", "6–8" → "12–16". Yields without a number show the multiplier.
-function scaleYield(text, factor) {
+export function scaleYield(text, factor) {
   const m = text?.match(/(\d+(?:\.\d+)?)(?:\s*(?:-|–|to)\s*(\d+(?:\.\d+)?))?/);
   if (!m) return factor === 1 && text ? text : `${formatNumber(factor)}× ${text || "recipe"}`;
   const scaled = formatNumber(Number(m[1]) * factor) + (m[2] ? `–${formatNumber(Number(m[2]) * factor)}` : "");
@@ -579,6 +580,14 @@ const GENERIC = new Set("sauce powder juice paste stock broth leaf seed flake mi
 // Words that count pieces rather than name the food: "garlic cloves" is matched on "garlic".
 const PIECES = new Set("clove leaf leave sprig stalk head bunch piece fillet slice link strip".split(" "));
 
+// "2 cloves garlic, minced" → { amount: "2 cloves", name: "garlic, minced" }. Lines
+// without a leading quantity ("Kosher salt", "splash milk") have an empty amount.
+export function splitIngredient(line) {
+  const m = line.match(AMOUNT_RE);
+  if (!m || !m[0].trim()) return { amount: "", name: line.trim() };
+  return { amount: m[0].trim().replace(/\s+of$/i, ""), name: line.slice(m[0].length).trim() };
+}
+
 const stem = (word) => word.toLowerCase().replace(/[^a-zà-ɏ-]/g, "").replace(/(?:es|s)$/, "");
 
 // The ingredients that have an amount, with the words a step might call them by.
@@ -644,7 +653,7 @@ export function stepHtml(step, items, factor = 1, format = esc, measured = new S
   return html + format(step.slice(pos));
 }
 
-function scaleAmount(text, factor) {
+export function scaleAmount(text, factor) {
   const m = text.match(QTY_RE);
   if (factor === 1 || !m) return text;
   let qty = formatNumber(toNumber(m[1]) * factor);

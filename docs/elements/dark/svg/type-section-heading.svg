@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="386.56" height="62.719999" viewBox="0 0 386.56 62.719999">
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(.32,0,0,.32,0,0)" d="M0 0H1208.3496V195.84961H0Z" clip-rule="evenodd"/>
+</clipPath>
+</defs>
+<path d="M0 0H387V63H0Z" fill="#121212"/>
+<path d="M0 0H387V63H0Z" fill="#231b15"/>
+<g clip-path="url(#clip_1)">
+<text fill="#f7ecd8" xml:space="preserve" transform="matrix(1 0 0 1 16 16)" font-size="24" font-family="Type3 (4 0 R)"><tspan y="23" x="0 15.600021 28.384018 40.808015 48.16803 62.440034 75.26402 86.60803 92.80003 108.96002 115.15202 128.83205 136.25606 145.84008 158.26407 172.87207 185.69606 200.64008 206.83208 216.41609 231.0241 244.64008 259.18409 272.4961 286.9361 296.52009">Recipes &#x0026; kitchen thoughts</tspan></text>
+</g>
+</svg>

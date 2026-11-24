@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al Dente elements</title>
+<style>
+  :root { --ink: #2a211e; --soft: #5f544a; --line: #e2d6c4; --bg: #f8efdd; --panel: #fffaef; --accent: #733048; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #fff7ea; --soft: #e6d9c4; --line: #918272; --bg: #100c09; --panel: #1a1410; --accent: #f9d592; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 16px 64px; background: var(--bg); color: var(--ink); font: 16px/1.5 Lora, Georgia, serif; }
+  main { max-width: 1200px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 34px; }
+  h2 { margin: 40px 0 12px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 22px; text-transform: capitalize; }
+  .intro { max-width: 760px; color: var(--soft); }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+  nav a { padding: 5px 12px; border: 1.5px solid var(--ink); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; text-transform: capitalize; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+  .el { margin: 0; padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+  .pair img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  figcaption { margin-top: 10px; font-weight: 700; }
+  .links { margin-top: 4px; color: var(--soft); font-size: 14px; }
+  .links a { color: var(--accent); }
+  .size { color: var(--soft); font-size: 13px; font-weight: 400; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Al Dente elements</h1>
+  <p class="intro">Every piece of the Cozy design, captured from the app in light and dark mode. Each has an SVG (editable layers for Figma and Illustrator), a PDF (live text in Illustrator) and a 2× PNG. See README.md for how to bring them in, and COLORS.md for the palette.</p>
+  <nav><a href="#navigation">navigation</a><a href="#buttons">buttons</a><a href="#controls">controls</a><a href="#type">type</a><a href="#posts">posts</a><a href="#recipes">recipes</a><a href="#dinners">dinners</a><a href="#profile">profile</a><a href="#adding">adding</a><a href="#messages">messages</a><a href="#opening">opening</a><a href="#colors">colors</a></nav>
+  <h2 id="navigation">navigation</h2>
+  <div class="grid">
+    <figure class="el">
+      <div class="pair"><img src="light/png/navigation-top-bar.png" alt="Top bar (logo, light/dark, messages, notifications, profile), light" loading="lazy"><img src="dark/png/navigation-top-bar.png" alt="Top bar (logo, light/dark, messages, notifications, profile), dark" loading="lazy"></div>
+      <figcaption>Top bar (logo, light/dark, messages, notifications, profile) <span class="size">402 × 61</span></figcaption>
+      <p class="links">light: <a href="light/svg/navigation-top-bar.svg">SVG</a> <a href="light/pdf/navigation-top-bar.pdf">PDF</a> <a href="light/png/navigation-top-bar.png">PNG</a> · dark: <a href="dark/svg/navigation-top-bar.svg">SVG</a> <a href="dark/pdf/navigation-top-bar.pdf">PDF</a> <a href="dark/png/navigation-top-bar.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/navigation-footer.png" alt="Footer, light" loading="lazy"><img src="dark/png/navigation-footer.png" alt="Footer, dark" loading="lazy"></div>
+      <figcaption>Footer <span class="size">402 × 218</span></figcaption>
+      <p class="links">light: <a href="light/svg/navigation-footer.svg">SVG</a> <a href="light/pdf/navigation-footer.pdf">PDF</a> <a href="light/png/navigation-footer.png">PNG</a> · dark: <a href="dark/svg/navigation-footer.svg">SVG</a> <a href="dark/pdf/navigation-footer.pdf">PDF</a> <a href="dark/png/navigation-footer.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/navigation-tab-bar.png" alt="Tab bar, light" loading="lazy"><img src="dark/png/navigation-tab-bar.png" alt="Tab bar, dark" loading="lazy"></div>
+      <figcaption>Tab bar <span class="size">402 × 84</span></figcaption>
+      <p class="links">light: <a href="light/svg/navigation-tab-bar.svg">SVG</a> <a href="light/pdf/navigation-tab-bar.pdf">PDF</a> <a href="light/png/navigation-tab-bar.png">PNG</a> · dark: <a href="dark/svg/navigation-tab-bar.svg">SVG</a> <a href="dark/pdf/navigation-tab-bar.pdf">PDF</a> <a href="dark/png/navigation-tab-bar.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/navigation-top-bar-back.png" alt="Top bar with back arrow, light" loading="lazy"><img src="dark/png/navigation-top-bar-back.png" alt="Top bar with back arrow, dark" loading="lazy"></div>
+      <figcaption>Top bar with back arrow <span class="size">402 × 60</span></figcaption>
+      <p class="links">light: <a href="light/svg/navigation-top-bar-back.svg">SVG</a> <a href="light/pdf/navigation-top-bar-back.pdf">PDF</a> <a href="light/png/navigation-top-bar-back.png">PNG</a> · dark: <a href="dark/svg/navigation-top-bar-back.svg">SVG</a> <a href="dark/pdf/navigation-top-bar-back.pdf">PDF</a> <a href="dark/png/navigation-top-bar-back.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/navigation-add-menu.png" alt="The + menu, light" loading="lazy"><img src="dark/png/navigation-add-menu.png" alt="The + menu, dark" loading="lazy"></div>
+      <figcaption>The + menu <span class="size">402 × 741</span></figcaption>
+      <p class="links">light: <a href="light/svg/navigation-add-menu.svg">SVG</a> <a href="light/pdf/navigation-add-menu.pdf">PDF</a> <a href="light/png/navigation-add-menu.png">PNG</a> · dark: <a href="dark/svg/navigation-add-menu.svg">SVG</a> <a href="dark/pdf/navigation-add-menu.pdf">PDF</a> <a href="dark/png/navigation-add-menu.png">PNG</a></p>
+    </figure>
+  </div>
+  <h2 id="buttons">buttons</h2>
+  <div class="grid">
+    <figure class="el">
+      <div class="pair"><img src="light/png/buttons-light-dark-toggle.png" alt="Light/dark toggle (lemon and croissant), light" loading="lazy"><img src="dark/png/buttons-light-dark-toggle.png" alt="Light/dark toggle (lemon and croissant), dark" loading="lazy"></div>
+      <figcaption>Light/dark toggle (lemon and croissant) <span class="size">44 × 44</span></figcaption>
+      <p class="links">light: <a href="light/svg/buttons-light-dark-toggle.svg">SVG</a> <a href="light/pdf/buttons-light-dark-toggle.pdf">PDF</a> <a href="light/png/buttons-light-dark-toggle.png">PNG</a> · dark: <a href="dark/svg/buttons-light-dark-toggle.svg">SVG</a> <a href="dark/pdf/buttons-light-dark-toggle.pdf">PDF</a> <a href="dark/png/buttons-light-dark-toggle.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/buttons-share-button.png" alt="Share button, light" loading="lazy"><img src="dark/png/buttons-share-button.png" alt="Share button, dark" loading="lazy"></div>
+      <figcaption>Share button <span class="size">354 × 52</span></figcaption>
+      <p class="links">light: <a href="light/svg/buttons-share-button.svg">SVG</a> <a href="light/pdf/buttons-share-button.pdf">PDF</a> <a href="light/png/buttons-share-button.png">PNG</a> · dark: <a href="dark/svg/buttons-share-button.svg">SVG</a> <a href="dark/pdf/buttons-share-button.pdf">PDF</a> <a href="dark/png/buttons-share-button.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/buttons-header-buttons.png" alt="Round header buttons, light" loading="lazy"><img src="dark/png/buttons-header-buttons.png" alt="Round header buttons, dark" loading="lazy"></div>
+      <figcaption>Round header buttons <span class="size">200 × 44</span></figcaption>
+      <p class="links">light: <a href="light/svg/buttons-header-buttons.svg">SVG</a> <a href="light/pdf/buttons-header-buttons.pdf">PDF</a> <a href="light/png/buttons-header-buttons.png">PNG</a> · dark: <a href="dark/svg/buttons-header-buttons.svg">SVG</a> <a href="dark/pdf/buttons-header-buttons.pdf">PDF</a> <a href="dark/png/buttons-header-buttons.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/buttons-primary-button.png" alt="Primary button, light" loading="lazy"><img src="dark/png/buttons-primary-button.png" alt="Primary button, dark" loading="lazy"></div>
+      <figcaption>Primary button <span class="size">155 × 52</span></figcaption>
+      <p class="links">light: <a href="light/svg/buttons-primary-button.svg">SVG</a> <a href="light/pdf/buttons-primary-button.pdf">PDF</a> <a href="light/png/buttons-primary-button.png">PNG</a> · dark: <a href="dark/svg/buttons-primary-button.svg">SVG</a> <a href="dark/pdf/buttons-primary-button.pdf">PDF</a> <a href="dark/png/buttons-primary-button.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/buttons-outline-button.png" alt="Outline button, light" loading="lazy"><img src="dark/png/buttons-outline-button.png" alt="Outline button, dark" loading="lazy"></div>
+      <figcaption>Outline button <span class="size">189 × 52</span></figcaption>
+      <p class="links">light: <a href="light/svg/buttons-outline-button.svg">SVG</a> <a href="light/pdf/buttons-outline-button.pdf">PDF</a> <a href="light/png/buttons-outline-button.png">PNG</a> · dark: <a href="dark/svg/buttons-outline-button.svg">SVG</a> <a href="dark/pdf/buttons-outline-button.pdf">PDF</a> <a href="dark/png/buttons-outline-button.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/buttons-bottom-actions.png" alt="Bottom action bar, light" loading="lazy"><img src="dark/png/buttons-bottom-actions.png" alt="Bottom action bar, dark" loading="lazy"></div>
+      <figcaption>Bottom action bar <span class="size">402 × 81</span></figcaption>
+      <p class="links">light: <a href="light/svg/buttons-bottom-actions.svg">SVG</a> <a href="light/pdf/buttons-bottom-actions.pdf">PDF</a> <a href="light/png/buttons-bottom-actions.png">PNG</a> · dark: <a href="dark/svg/buttons-bottom-actions.svg">SVG</a> <a href="dark/pdf/buttons-bottom-actions.pdf">PDF</a> <a href="dark/png/buttons-bottom-actions.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/buttons-plus-button.png" alt="+ button, light" loading="lazy"><img src="dark/png/buttons-plus-button.png" alt="+ button, dark" loading="lazy"></div>
+      <figcaption>+ button <span class="size">58 × 58</span></figcaption>
+      <p class="links">light: <a href="light/svg/buttons-plus-button.svg">SVG</a> <a href="light/pdf/buttons-plus-button.pdf">PDF</a> <a href="light/png/buttons-plus-button.png">PNG</a> · dark: <a href="dark/svg/buttons-plus-button.svg">SVG</a> <a href="dark/pdf/buttons-plus-button.pdf">PDF</a> <a href="dark/png/buttons-plus-button.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/buttons-floating-add.png" alt="Floating add button, light" loading="lazy"><img src="dark/png/buttons-floating-add.png" alt="Floating add button, dark" loading="lazy"></div>
+      <figcaption>Floating add button <span class="size">56 × 56</span></figcaption>
+      <p class="links">light: <a href="light/svg/buttons-floating-add.svg">SVG</a> <a href="light/pdf/buttons-floating-add.pdf">PDF</a> <a href="light/png/buttons-floating-add.png">PNG</a> · dark: <a href="dark/svg/buttons-floating-add.svg">SVG</a> <a href="dark/pdf/buttons-floating-add.pdf">PDF</a> <a href="dark/png/buttons-floating-add.png">PNG</a></p>
+    </figure>
+  </div>
+  <h2 id="controls">controls</h2>
+  <div class="grid">
+    <figure class="el">
+      <div class="pair"><img src="light/png/controls-search.png" alt="Search field, light" loading="lazy"><img src="dark/png/controls-search.png" alt="Search field, dark" loading="lazy"></div>
+      <figcaption>Search field <span class="size">354 × 52</span></figcaption>
+      <p class="links">light: <a href="light/svg/controls-search.svg">SVG</a> <a href="light/pdf/controls-search.pdf">PDF</a> <a href="light/png/controls-search.png">PNG</a> · dark: <a href="dark/svg/controls-search.svg">SVG</a> <a href="dark/pdf/controls-search.pdf">PDF</a> <a href="dark/png/controls-search.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/controls-view-chips.png" alt="Friends, Groups, Events chips, light" loading="lazy"><img src="dark/png/controls-view-chips.png" alt="Friends, Groups, Events chips, dark" loading="lazy"></div>
+      <figcaption>Friends, Groups, Events chips <span class="size">354 × 34</span></figcaption>
+      <p class="links">light: <a href="light/svg/controls-view-chips.svg">SVG</a> <a href="light/pdf/controls-view-chips.pdf">PDF</a> <a href="light/png/controls-view-chips.png">PNG</a> · dark: <a href="dark/svg/controls-view-chips.svg">SVG</a> <a href="dark/pdf/controls-view-chips.pdf">PDF</a> <a href="dark/png/controls-view-chips.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/controls-dinner-chips.png" alt="Dinner party chips, light" loading="lazy"><img src="dark/png/controls-dinner-chips.png" alt="Dinner party chips, dark" loading="lazy"></div>
+      <figcaption>Dinner party chips <span class="size">354 × 58</span></figcaption>
+      <p class="links">light: <a href="light/svg/controls-dinner-chips.svg">SVG</a> <a href="light/pdf/controls-dinner-chips.pdf">PDF</a> <a href="light/png/controls-dinner-chips.png">PNG</a> · dark: <a href="dark/svg/controls-dinner-chips.svg">SVG</a> <a href="dark/pdf/controls-dinner-chips.pdf">PDF</a> <a href="dark/png/controls-dinner-chips.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/controls-collection-chips.png" alt="Collection chips, light" loading="lazy"><img src="dark/png/controls-collection-chips.png" alt="Collection chips, dark" loading="lazy"></div>
+      <figcaption>Collection chips <span class="size">402 × 36</span></figcaption>
+      <p class="links">light: <a href="light/svg/controls-collection-chips.svg">SVG</a> <a href="light/pdf/controls-collection-chips.pdf">PDF</a> <a href="light/png/controls-collection-chips.png">PNG</a> · dark: <a href="dark/svg/controls-collection-chips.svg">SVG</a> <a href="dark/pdf/controls-collection-chips.pdf">PDF</a> <a href="dark/png/controls-collection-chips.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/controls-servings-stepper.png" alt="Servings stepper, light" loading="lazy"><img src="dark/png/controls-servings-stepper.png" alt="Servings stepper, dark" loading="lazy"></div>
+      <figcaption>Servings stepper <span class="size">150 × 38</span></figcaption>
+      <p class="links">light: <a href="light/svg/controls-servings-stepper.svg">SVG</a> <a href="light/pdf/controls-servings-stepper.pdf">PDF</a> <a href="light/png/controls-servings-stepper.png">PNG</a> · dark: <a href="dark/svg/controls-servings-stepper.svg">SVG</a> <a href="dark/pdf/controls-servings-stepper.pdf">PDF</a> <a href="dark/png/controls-servings-stepper.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/controls-community-search.png" alt="Search field (communities), light" loading="lazy"><img src="dark/png/controls-community-search.png" alt="Search field (communities), dark" loading="lazy"></div>
+      <figcaption>Search field (communities) <span class="size">370 × 48</span></figcaption>
+      <p class="links">light: <a href="light/svg/controls-community-search.svg">SVG</a> <a href="light/pdf/controls-community-search.pdf">PDF</a> <a href="light/png/controls-community-search.png">PNG</a> · dark: <a href="dark/svg/controls-community-search.svg">SVG</a> <a href="dark/pdf/controls-community-search.pdf">PDF</a> <a href="dark/png/controls-community-search.png">PNG</a></p>
+    </figure>
+  </div>
+  <h2 id="type">type</h2>
+  <div class="grid">
+    <figure class="el">
+      <div class="pair"><img src="light/png/type-page-title.png" alt="Page title, light" loading="lazy"><img src="dark/png/type-page-title.png" alt="Page title, dark" loading="lazy"></div>
+      <figcaption>Page title <span class="size">354 × 37</span></figcaption>
+      <p class="links">light: <a href="light/svg/type-page-title.svg">SVG</a> <a href="light/pdf/type-page-title.pdf">PDF</a> <a href="light/png/type-page-title.png">PNG</a> · dark: <a href="dark/svg/type-page-title.svg">SVG</a> <a href="dark/pdf/type-page-title.pdf">PDF</a> <a href="dark/png/type-page-title.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/type-section-heading.png" alt="Section heading, light" loading="lazy"><img src="dark/png/type-section-heading.png" alt="Section heading, dark" loading="lazy"></div>
+      <figcaption>Section heading <span class="size">354 × 30</span></figcaption>
+      <p class="links">light: <a href="light/svg/type-section-heading.svg">SVG</a> <a href="light/pdf/type-section-heading.pdf">PDF</a> <a href="light/png/type-section-heading.png">PNG</a> · dark: <a href="dark/svg/type-section-heading.svg">SVG</a> <a href="dark/pdf/type-section-heading.pdf">PDF</a> <a href="dark/png/type-section-heading.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/type-recipe-title.png" alt="Recipe title, light" loading="lazy"><img src="dark/png/type-recipe-title.png" alt="Recipe title, dark" loading="lazy"></div>
+      <figcaption>Recipe title <span class="size">354 × 39</span></figcaption>
+      <p class="links">light: <a href="light/svg/type-recipe-title.svg">SVG</a> <a href="light/pdf/type-recipe-title.pdf">PDF</a> <a href="light/png/type-recipe-title.png">PNG</a> · dark: <a href="dark/svg/type-recipe-title.svg">SVG</a> <a href="dark/pdf/type-recipe-title.pdf">PDF</a> <a href="dark/png/type-recipe-title.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/type-label.png" alt="Label, light" loading="lazy"><img src="dark/png/type-label.png" alt="Label, dark" loading="lazy"></div>
+      <figcaption>Label <span class="size">354 × 14</span></figcaption>
+      <p class="links">light: <a href="light/svg/type-label.svg">SVG</a> <a href="light/pdf/type-label.pdf">PDF</a> <a href="light/png/type-label.png">PNG</a> · dark: <a href="dark/svg/type-label.svg">SVG</a> <a href="dark/pdf/type-label.pdf">PDF</a> <a href="dark/png/type-label.png">PNG</a></p>
+    </figure>
+  </div>
+  <h2 id="posts">posts</h2>
+  <div class="grid">
+    <figure class="el">
+      <div class="pair"><img src="light/png/posts-recipe-post.png" alt="Post with a recipe, light" loading="lazy"><img src="dark/png/posts-recipe-post.png" alt="Post with a recipe, dark" loading="lazy"></div>
+      <figcaption>Post with a recipe <span class="size">354 × 327</span></figcaption>
+      <p class="links">light: <a href="light/svg/posts-recipe-post.svg">SVG</a> <a href="light/pdf/posts-recipe-post.pdf">PDF</a> <a href="light/png/posts-recipe-post.png">PNG</a> · dark: <a href="dark/svg/posts-recipe-post.svg">SVG</a> <a href="dark/pdf/posts-recipe-post.pdf">PDF</a> <a href="dark/png/posts-recipe-post.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/posts-kitchen-thought.png" alt="Kitchen thought post, light" loading="lazy"><img src="dark/png/posts-kitchen-thought.png" alt="Kitchen thought post, dark" loading="lazy"></div>
+      <figcaption>Kitchen thought post <span class="size">354 × 278</span></figcaption>
+      <p class="links">light: <a href="light/svg/posts-kitchen-thought.svg">SVG</a> <a href="light/pdf/posts-kitchen-thought.pdf">PDF</a> <a href="light/png/posts-kitchen-thought.png">PNG</a> · dark: <a href="dark/svg/posts-kitchen-thought.svg">SVG</a> <a href="dark/pdf/posts-kitchen-thought.pdf">PDF</a> <a href="dark/png/posts-kitchen-thought.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/posts-made-it-post.png" alt="Made-it post with rating, light" loading="lazy"><img src="dark/png/posts-made-it-post.png" alt="Made-it post with rating, dark" loading="lazy"></div>
+      <figcaption>Made-it post with rating <span class="size">354 × 405</span></figcaption>
+      <p class="links">light: <a href="light/svg/posts-made-it-post.svg">SVG</a> <a href="light/pdf/posts-made-it-post.pdf">PDF</a> <a href="light/png/posts-made-it-post.png">PNG</a> · dark: <a href="dark/svg/posts-made-it-post.svg">SVG</a> <a href="dark/pdf/posts-made-it-post.pdf">PDF</a> <a href="dark/png/posts-made-it-post.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/posts-recipe-in-post.png" alt="Recipe attached to a post, light" loading="lazy"><img src="dark/png/posts-recipe-in-post.png" alt="Recipe attached to a post, dark" loading="lazy"></div>
+      <figcaption>Recipe attached to a post <span class="size">354 × 76</span></figcaption>
+      <p class="links">light: <a href="light/svg/posts-recipe-in-post.svg">SVG</a> <a href="light/pdf/posts-recipe-in-post.pdf">PDF</a> <a href="light/png/posts-recipe-in-post.png">PNG</a> · dark: <a href="dark/svg/posts-recipe-in-post.svg">SVG</a> <a href="dark/pdf/posts-recipe-in-post.pdf">PDF</a> <a href="dark/png/posts-recipe-in-post.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/posts-post-actions.png" alt="Likes and comments, light" loading="lazy"><img src="dark/png/posts-post-actions.png" alt="Likes and comments, dark" loading="lazy"></div>
+      <figcaption>Likes and comments <span class="size">354 × 36</span></figcaption>
+      <p class="links">light: <a href="light/svg/posts-post-actions.svg">SVG</a> <a href="light/pdf/posts-post-actions.pdf">PDF</a> <a href="light/png/posts-post-actions.png">PNG</a> · dark: <a href="dark/svg/posts-post-actions.svg">SVG</a> <a href="dark/pdf/posts-post-actions.pdf">PDF</a> <a href="dark/png/posts-post-actions.png">PNG</a></p>
+    </figure>
+  </div>
+  <h2 id="recipes">recipes</h2>
+  <div class="grid">
+    <figure class="el">
+      <div class="pair"><img src="light/png/recipes-recipe-card.png" alt="Recipe card, light" loading="lazy"><img src="dark/png/recipes-recipe-card.png" alt="Recipe card, dark" loading="lazy"></div>
+      <figcaption>Recipe card <span class="size">179 × 224</span></figcaption>
+      <p class="links">light: <a href="light/svg/recipes-recipe-card.svg">SVG</a> <a href="light/pdf/recipes-recipe-card.pdf">PDF</a> <a href="light/png/recipes-recipe-card.png">PNG</a> · dark: <a href="dark/svg/recipes-recipe-card.svg">SVG</a> <a href="dark/pdf/recipes-recipe-card.pdf">PDF</a> <a href="dark/png/recipes-recipe-card.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/recipes-recipe-card-shelf.png" alt="Recipe card (row), light" loading="lazy"><img src="dark/png/recipes-recipe-card-shelf.png" alt="Recipe card (row), dark" loading="lazy"></div>
+      <figcaption>Recipe card (row) <span class="size">164 × 227</span></figcaption>
+      <p class="links">light: <a href="light/svg/recipes-recipe-card-shelf.svg">SVG</a> <a href="light/pdf/recipes-recipe-card-shelf.pdf">PDF</a> <a href="light/png/recipes-recipe-card-shelf.png">PNG</a> · dark: <a href="dark/svg/recipes-recipe-card-shelf.svg">SVG</a> <a href="dark/pdf/recipes-recipe-card-shelf.pdf">PDF</a> <a href="dark/png/recipes-recipe-card-shelf.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/recipes-recipe-plate.png" alt="Recipe photo plate, light" loading="lazy"><img src="dark/png/recipes-recipe-plate.png" alt="Recipe photo plate, dark" loading="lazy"></div>
+      <figcaption>Recipe photo plate <span class="size">402 × 300</span></figcaption>
+      <p class="links">light: <a href="light/svg/recipes-recipe-plate.svg">SVG</a> <a href="light/pdf/recipes-recipe-plate.pdf">PDF</a> <a href="light/png/recipes-recipe-plate.png">PNG</a> · dark: <a href="dark/svg/recipes-recipe-plate.svg">SVG</a> <a href="dark/pdf/recipes-recipe-plate.pdf">PDF</a> <a href="dark/png/recipes-recipe-plate.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/recipes-recipe-tags.png" alt="Recipe tags, light" loading="lazy"><img src="dark/png/recipes-recipe-tags.png" alt="Recipe tags, dark" loading="lazy"></div>
+      <figcaption>Recipe tags <span class="size">354 × 60</span></figcaption>
+      <p class="links">light: <a href="light/svg/recipes-recipe-tags.svg">SVG</a> <a href="light/pdf/recipes-recipe-tags.pdf">PDF</a> <a href="light/png/recipes-recipe-tags.png">PNG</a> · dark: <a href="dark/svg/recipes-recipe-tags.svg">SVG</a> <a href="dark/pdf/recipes-recipe-tags.pdf">PDF</a> <a href="dark/png/recipes-recipe-tags.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/recipes-recipe-stats.png" alt="Total, serves, level, light" loading="lazy"><img src="dark/png/recipes-recipe-stats.png" alt="Total, serves, level, dark" loading="lazy"></div>
+      <figcaption>Total, serves, level <span class="size">354 × 67</span></figcaption>
+      <p class="links">light: <a href="light/svg/recipes-recipe-stats.svg">SVG</a> <a href="light/pdf/recipes-recipe-stats.pdf">PDF</a> <a href="light/png/recipes-recipe-stats.png">PNG</a> · dark: <a href="dark/svg/recipes-recipe-stats.svg">SVG</a> <a href="dark/pdf/recipes-recipe-stats.pdf">PDF</a> <a href="dark/png/recipes-recipe-stats.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/recipes-collection-row.png" alt="Collection row, light" loading="lazy"><img src="dark/png/recipes-collection-row.png" alt="Collection row, dark" loading="lazy"></div>
+      <figcaption>Collection row <span class="size">354 × 64</span></figcaption>
+      <p class="links">light: <a href="light/svg/recipes-collection-row.svg">SVG</a> <a href="light/pdf/recipes-collection-row.pdf">PDF</a> <a href="light/png/recipes-collection-row.png">PNG</a> · dark: <a href="dark/svg/recipes-collection-row.svg">SVG</a> <a href="dark/pdf/recipes-collection-row.pdf">PDF</a> <a href="dark/png/recipes-collection-row.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/recipes-ingredient-row.png" alt="Ingredient row, light" loading="lazy"><img src="dark/png/recipes-ingredient-row.png" alt="Ingredient row, dark" loading="lazy"></div>
+      <figcaption>Ingredient row <span class="size">354 × 67</span></figcaption>
+      <p class="links">light: <a href="light/svg/recipes-ingredient-row.svg">SVG</a> <a href="light/pdf/recipes-ingredient-row.pdf">PDF</a> <a href="light/png/recipes-ingredient-row.png">PNG</a> · dark: <a href="dark/svg/recipes-ingredient-row.svg">SVG</a> <a href="dark/pdf/recipes-ingredient-row.pdf">PDF</a> <a href="dark/png/recipes-ingredient-row.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/recipes-steps.png" alt="Steps, light" loading="lazy"><img src="dark/png/recipes-steps.png" alt="Steps, dark" loading="lazy"></div>
+      <figcaption>Steps <span class="size">354 × 464</span></figcaption>
+      <p class="links">light: <a href="light/svg/recipes-steps.svg">SVG</a> <a href="light/pdf/recipes-steps.pdf">PDF</a> <a href="light/png/recipes-steps.png">PNG</a> · dark: <a href="dark/svg/recipes-steps.svg">SVG</a> <a href="dark/pdf/recipes-steps.pdf">PDF</a> <a href="dark/png/recipes-steps.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/recipes-timer.png" alt="Step timer, light" loading="lazy"><img src="dark/png/recipes-timer.png" alt="Step timer, dark" loading="lazy"></div>
+      <figcaption>Step timer <span class="size">79 × 25</span></figcaption>
+      <p class="links">light: <a href="light/svg/recipes-timer.svg">SVG</a> <a href="light/pdf/recipes-timer.pdf">PDF</a> <a href="light/png/recipes-timer.png">PNG</a> · dark: <a href="dark/svg/recipes-timer.svg">SVG</a> <a href="dark/pdf/recipes-timer.pdf">PDF</a> <a href="dark/png/recipes-timer.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/recipes-cook-step.png" alt="Cook mode step, light" loading="lazy"><img src="dark/png/recipes-cook-step.png" alt="Cook mode step, dark" loading="lazy"></div>
+      <figcaption>Cook mode step <span class="size">370 × 143</span></figcaption>
+      <p class="links">light: <a href="light/svg/recipes-cook-step.svg">SVG</a> <a href="light/pdf/recipes-cook-step.pdf">PDF</a> <a href="light/png/recipes-cook-step.png">PNG</a> · dark: <a href="dark/svg/recipes-cook-step.svg">SVG</a> <a href="dark/pdf/recipes-cook-step.pdf">PDF</a> <a href="dark/png/recipes-cook-step.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/recipes-cook-controls.png" alt="Cook mode controls, light" loading="lazy"><img src="dark/png/recipes-cook-controls.png" alt="Cook mode controls, dark" loading="lazy"></div>
+      <figcaption>Cook mode controls <span class="size">402 × 135</span></figcaption>
+      <p class="links">light: <a href="light/svg/recipes-cook-controls.svg">SVG</a> <a href="light/pdf/recipes-cook-controls.pdf">PDF</a> <a href="light/png/recipes-cook-controls.png">PNG</a> · dark: <a href="dark/svg/recipes-cook-controls.svg">SVG</a> <a href="dark/pdf/recipes-cook-controls.pdf">PDF</a> <a href="dark/png/recipes-cook-controls.png">PNG</a></p>
+    </figure>
+  </div>
+  <h2 id="dinners">dinners</h2>
+  <div class="grid">
+    <figure class="el">
+      <div class="pair"><img src="light/png/dinners-dinner-row.png" alt="Dinner party row, light" loading="lazy"><img src="dark/png/dinners-dinner-row.png" alt="Dinner party row, dark" loading="lazy"></div>
+      <figcaption>Dinner party row <span class="size">354 × 89</span></figcaption>
+      <p class="links">light: <a href="light/svg/dinners-dinner-row.svg">SVG</a> <a href="light/pdf/dinners-dinner-row.pdf">PDF</a> <a href="light/png/dinners-dinner-row.png">PNG</a> · dark: <a href="dark/svg/dinners-dinner-row.svg">SVG</a> <a href="dark/pdf/dinners-dinner-row.pdf">PDF</a> <a href="dark/png/dinners-dinner-row.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/dinners-whos-going.png" alt="Who&#x27;s going, light" loading="lazy"><img src="dark/png/dinners-whos-going.png" alt="Who&#x27;s going, dark" loading="lazy"></div>
+      <figcaption>Who&#x27;s going <span class="size">354 × 57</span></figcaption>
+      <p class="links">light: <a href="light/svg/dinners-whos-going.svg">SVG</a> <a href="light/pdf/dinners-whos-going.pdf">PDF</a> <a href="light/png/dinners-whos-going.png">PNG</a> · dark: <a href="dark/svg/dinners-whos-going.svg">SVG</a> <a href="dark/pdf/dinners-whos-going.pdf">PDF</a> <a href="dark/png/dinners-whos-going.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/dinners-dinner-details.png" alt="Dinner details box, light" loading="lazy"><img src="dark/png/dinners-dinner-details.png" alt="Dinner details box, dark" loading="lazy"></div>
+      <figcaption>Dinner details box <span class="size">354 × 225</span></figcaption>
+      <p class="links">light: <a href="light/svg/dinners-dinner-details.svg">SVG</a> <a href="light/pdf/dinners-dinner-details.pdf">PDF</a> <a href="light/png/dinners-dinner-details.png">PNG</a> · dark: <a href="dark/svg/dinners-dinner-details.svg">SVG</a> <a href="dark/pdf/dinners-dinner-details.pdf">PDF</a> <a href="dark/png/dinners-dinner-details.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/dinners-map.png" alt="Map, light" loading="lazy"><img src="dark/png/dinners-map.png" alt="Map, dark" loading="lazy"></div>
+      <figcaption>Map <span class="size">354 × 120</span></figcaption>
+      <p class="links">light: <a href="light/svg/dinners-map.svg">SVG</a> <a href="light/pdf/dinners-map.pdf">PDF</a> <a href="light/png/dinners-map.png">PNG</a> · dark: <a href="dark/svg/dinners-map.svg">SVG</a> <a href="dark/pdf/dinners-map.pdf">PDF</a> <a href="dark/png/dinners-map.png">PNG</a></p>
+    </figure>
+  </div>
+  <h2 id="profile">profile</h2>
+  <div class="grid">
+    <figure class="el">
+      <div class="pair"><img src="light/png/profile-account-head.png" alt="Profile photo and name, light" loading="lazy"><img src="dark/png/profile-account-head.png" alt="Profile photo and name, dark" loading="lazy"></div>
+      <figcaption>Profile photo and name <span class="size">354 × 163</span></figcaption>
+      <p class="links">light: <a href="light/svg/profile-account-head.svg">SVG</a> <a href="light/pdf/profile-account-head.pdf">PDF</a> <a href="light/png/profile-account-head.png">PNG</a> · dark: <a href="dark/svg/profile-account-head.svg">SVG</a> <a href="dark/pdf/profile-account-head.pdf">PDF</a> <a href="dark/png/profile-account-head.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/profile-profile-stats.png" alt="Profile numbers, light" loading="lazy"><img src="dark/png/profile-profile-stats.png" alt="Profile numbers, dark" loading="lazy"></div>
+      <figcaption>Profile numbers <span class="size">354 × 96</span></figcaption>
+      <p class="links">light: <a href="light/svg/profile-profile-stats.svg">SVG</a> <a href="light/pdf/profile-profile-stats.pdf">PDF</a> <a href="light/png/profile-profile-stats.png">PNG</a> · dark: <a href="dark/svg/profile-profile-stats.svg">SVG</a> <a href="dark/pdf/profile-profile-stats.pdf">PDF</a> <a href="dark/png/profile-profile-stats.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/profile-friends-card.png" alt="Friends card, light" loading="lazy"><img src="dark/png/profile-friends-card.png" alt="Friends card, dark" loading="lazy"></div>
+      <figcaption>Friends card <span class="size">354 × 181</span></figcaption>
+      <p class="links">light: <a href="light/svg/profile-friends-card.svg">SVG</a> <a href="light/pdf/profile-friends-card.pdf">PDF</a> <a href="light/png/profile-friends-card.png">PNG</a> · dark: <a href="dark/svg/profile-friends-card.svg">SVG</a> <a href="dark/pdf/profile-friends-card.pdf">PDF</a> <a href="dark/png/profile-friends-card.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/profile-settings-list.png" alt="Settings list, light" loading="lazy"><img src="dark/png/profile-settings-list.png" alt="Settings list, dark" loading="lazy"></div>
+      <figcaption>Settings list <span class="size">354 × 266</span></figcaption>
+      <p class="links">light: <a href="light/svg/profile-settings-list.svg">SVG</a> <a href="light/pdf/profile-settings-list.pdf">PDF</a> <a href="light/png/profile-settings-list.png">PNG</a> · dark: <a href="dark/svg/profile-settings-list.svg">SVG</a> <a href="dark/pdf/profile-settings-list.pdf">PDF</a> <a href="dark/png/profile-settings-list.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/profile-community-row.png" alt="Community row, light" loading="lazy"><img src="dark/png/profile-community-row.png" alt="Community row, dark" loading="lazy"></div>
+      <figcaption>Community row <span class="size">370 × 137</span></figcaption>
+      <p class="links">light: <a href="light/svg/profile-community-row.svg">SVG</a> <a href="light/pdf/profile-community-row.pdf">PDF</a> <a href="light/png/profile-community-row.png">PNG</a> · dark: <a href="dark/svg/profile-community-row.svg">SVG</a> <a href="dark/pdf/profile-community-row.pdf">PDF</a> <a href="dark/png/profile-community-row.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/profile-privacy-settings.png" alt="Privacy switches, light" loading="lazy"><img src="dark/png/profile-privacy-settings.png" alt="Privacy switches, dark" loading="lazy"></div>
+      <figcaption>Privacy switches <span class="size">370 × 451</span></figcaption>
+      <p class="links">light: <a href="light/svg/profile-privacy-settings.svg">SVG</a> <a href="light/pdf/profile-privacy-settings.pdf">PDF</a> <a href="light/png/profile-privacy-settings.png">PNG</a> · dark: <a href="dark/svg/profile-privacy-settings.svg">SVG</a> <a href="dark/pdf/profile-privacy-settings.pdf">PDF</a> <a href="dark/png/profile-privacy-settings.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/profile-notification-settings.png" alt="Notification switches, light" loading="lazy"><img src="dark/png/profile-notification-settings.png" alt="Notification switches, dark" loading="lazy"></div>
+      <figcaption>Notification switches <span class="size">370 × 622</span></figcaption>
+      <p class="links">light: <a href="light/svg/profile-notification-settings.svg">SVG</a> <a href="light/pdf/profile-notification-settings.pdf">PDF</a> <a href="light/png/profile-notification-settings.png">PNG</a> · dark: <a href="dark/svg/profile-notification-settings.svg">SVG</a> <a href="dark/pdf/profile-notification-settings.pdf">PDF</a> <a href="dark/png/profile-notification-settings.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/profile-new-group-form.png" alt="New group form, light" loading="lazy"><img src="dark/png/profile-new-group-form.png" alt="New group form, dark" loading="lazy"></div>
+      <figcaption>New group form <span class="size">402 × 402</span></figcaption>
+      <p class="links">light: <a href="light/svg/profile-new-group-form.svg">SVG</a> <a href="light/pdf/profile-new-group-form.pdf">PDF</a> <a href="light/png/profile-new-group-form.png">PNG</a> · dark: <a href="dark/svg/profile-new-group-form.svg">SVG</a> <a href="dark/pdf/profile-new-group-form.pdf">PDF</a> <a href="dark/png/profile-new-group-form.png">PNG</a></p>
+    </figure>
+  </div>
+  <h2 id="adding">adding</h2>
+  <div class="grid">
+    <figure class="el">
+      <div class="pair"><img src="light/png/adding-upload-box.png" alt="Upload a photo, light" loading="lazy"><img src="dark/png/adding-upload-box.png" alt="Upload a photo, dark" loading="lazy"></div>
+      <figcaption>Upload a photo <span class="size">354 × 256</span></figcaption>
+      <p class="links">light: <a href="light/svg/adding-upload-box.svg">SVG</a> <a href="light/pdf/adding-upload-box.pdf">PDF</a> <a href="light/png/adding-upload-box.png">PNG</a> · dark: <a href="dark/svg/adding-upload-box.svg">SVG</a> <a href="dark/pdf/adding-upload-box.pdf">PDF</a> <a href="dark/png/adding-upload-box.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/adding-add-option.png" alt="Another way to add, light" loading="lazy"><img src="dark/png/adding-add-option.png" alt="Another way to add, dark" loading="lazy"></div>
+      <figcaption>Another way to add <span class="size">354 × 90</span></figcaption>
+      <p class="links">light: <a href="light/svg/adding-add-option.svg">SVG</a> <a href="light/pdf/adding-add-option.pdf">PDF</a> <a href="light/png/adding-add-option.png">PNG</a> · dark: <a href="dark/svg/adding-add-option.svg">SVG</a> <a href="dark/pdf/adding-add-option.pdf">PDF</a> <a href="dark/png/adding-add-option.png">PNG</a></p>
+    </figure>
+  </div>
+  <h2 id="messages">messages</h2>
+  <div class="grid">
+    <figure class="el">
+      <div class="pair"><img src="light/png/messages-inbox-row.png" alt="Conversation in the inbox, light" loading="lazy"><img src="dark/png/messages-inbox-row.png" alt="Conversation in the inbox, dark" loading="lazy"></div>
+      <figcaption>Conversation in the inbox <span class="size">324 × 64</span></figcaption>
+      <p class="links">light: <a href="light/svg/messages-inbox-row.svg">SVG</a> <a href="light/pdf/messages-inbox-row.pdf">PDF</a> <a href="light/png/messages-inbox-row.png">PNG</a> · dark: <a href="dark/svg/messages-inbox-row.svg">SVG</a> <a href="dark/pdf/messages-inbox-row.pdf">PDF</a> <a href="dark/png/messages-inbox-row.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/messages-bubbles.png" alt="Message bubbles, light" loading="lazy"><img src="dark/png/messages-bubbles.png" alt="Message bubbles, dark" loading="lazy"></div>
+      <figcaption>Message bubbles <span class="size">354 × 414</span></figcaption>
+      <p class="links">light: <a href="light/svg/messages-bubbles.svg">SVG</a> <a href="light/pdf/messages-bubbles.pdf">PDF</a> <a href="light/png/messages-bubbles.png">PNG</a> · dark: <a href="dark/svg/messages-bubbles.svg">SVG</a> <a href="dark/pdf/messages-bubbles.pdf">PDF</a> <a href="dark/png/messages-bubbles.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/messages-composer.png" alt="Message box, light" loading="lazy"><img src="dark/png/messages-composer.png" alt="Message box, dark" loading="lazy"></div>
+      <figcaption>Message box <span class="size">402 × 71</span></figcaption>
+      <p class="links">light: <a href="light/svg/messages-composer.svg">SVG</a> <a href="light/pdf/messages-composer.pdf">PDF</a> <a href="light/png/messages-composer.png">PNG</a> · dark: <a href="dark/svg/messages-composer.svg">SVG</a> <a href="dark/pdf/messages-composer.pdf">PDF</a> <a href="dark/png/messages-composer.png">PNG</a></p>
+    </figure>
+  </div>
+  <h2 id="opening">opening</h2>
+  <div class="grid">
+    <figure class="el">
+      <div class="pair"><img src="light/png/opening-opening-page.png" alt="Opening page, light" loading="lazy"><img src="dark/png/opening-opening-page.png" alt="Opening page, dark" loading="lazy"></div>
+      <figcaption>Opening page <span class="size">354 × 388</span></figcaption>
+      <p class="links">light: <a href="light/svg/opening-opening-page.svg">SVG</a> <a href="light/pdf/opening-opening-page.pdf">PDF</a> <a href="light/png/opening-opening-page.png">PNG</a> · dark: <a href="dark/svg/opening-opening-page.svg">SVG</a> <a href="dark/pdf/opening-opening-page.pdf">PDF</a> <a href="dark/png/opening-opening-page.png">PNG</a></p>
+    </figure>
+    <figure class="el">
+      <div class="pair"><img src="light/png/opening-sign-up.png" alt="Sign-up form, light" loading="lazy"><img src="dark/png/opening-sign-up.png" alt="Sign-up form, dark" loading="lazy"></div>
+      <figcaption>Sign-up form <span class="size">354 × 466</span></figcaption>
+      <p class="links">light: <a href="light/svg/opening-sign-up.svg">SVG</a> <a href="light/pdf/opening-sign-up.pdf">PDF</a> <a href="light/png/opening-sign-up.png">PNG</a> · dark: <a href="dark/svg/opening-sign-up.svg">SVG</a> <a href="dark/pdf/opening-sign-up.pdf">PDF</a> <a href="dark/png/opening-sign-up.png">PNG</a></p>
+    </figure>
+  </div>
+  <h2 id="colors">Colors</h2>
+  <div class="grid">
+    <figure class="el"><img src="colors-light.svg" alt="Light palette" style="width:100%"><figcaption>Light palette</figcaption></figure>
+    <figure class="el"><img src="colors-dark.svg" alt="Dark palette" style="width:100%"><figcaption>Dark palette</figcaption></figure>
+  </div>
+  <p class="links">Also: <a href="COLORS.md">COLORS.md</a> · <a href="colors.ase">colors.ase</a> (Adobe swatches) · <a href="colors.json">colors.json</a> (tokens) · <a href="all-elements-light.pdf">all-elements-light.pdf</a> · <a href="all-elements-dark.pdf">all-elements-dark.pdf</a></p>
+</main>
+</body>
+</html>

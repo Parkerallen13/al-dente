@@ -1,7 +1,7 @@
 // Library, the Add sheet, and importing from a link, photo, pasted text, or voice memo.
 import {
   app, state, api, refreshLibrary, loadStatus, navigate, onLeave, esc, toast, openSheet, promptDialog, confirmDialog,
-  thumbHtml, dietaryFlags, downscaleImage, savePreview, SpeechRecognition, DIETS,
+  thumbHtml, dietaryFlags, downscaleImage, savePreview, SpeechRecognition, DIETS, isLayout,
 } from "./core.js";
 
 export async function renderLibrary({ sheet = false } = {}) {
@@ -12,7 +12,8 @@ export async function renderLibrary({ sheet = false } = {}) {
     { key: "all", label: "All" },
     { key: "fav", label: "★ Favorites" },
     ...categories.map((c) => ({ key: `cat:${c.name}`, label: c.name })),
-    { key: "none", label: "Uncategorized" },
+    // Only worth showing once you've made a collection.
+    ...(categories.length ? [{ key: "none", label: "Uncategorized" }] : []),
   ];
   if (!filters.some((f) => f.key === state.filter)) state.filter = "all";
   const activeCat = state.filter.startsWith("cat:") ? state.filter.slice(4) : null;
@@ -20,19 +21,20 @@ export async function renderLibrary({ sheet = false } = {}) {
   app.innerHTML = `
     <section class="screen">
       <header class="topbar">
-        <h1 class="page-title grow">Library</h1>
-        <a class="btn btn-sm" href="/add/generate" data-link>Generate</a>
-        <a class="btn btn-sm btn-primary wide-only" href="/add" data-link>+ Add recipe</a>
+        <h1 class="page-title grow">${isLayout("cozy") ? "Recipes" : "Library"}</h1>
+        <a class="btn btn-sm" href="/add/generate" data-link data-edit>${isLayout("cozy") ? "Random recipe" : "Generate"}</a>
+        <a class="btn btn-sm btn-primary wide-only" href="/add" data-link data-edit>+ Add recipe</a>
       </header>
+
       ${recipes.length ? `
         <div class="search-wrap"><input class="input search" id="search" type="search" placeholder="Search recipes, ingredients, tags" aria-label="Search recipes" value="${esc(state.search)}"></div>
         <div class="chips" role="group" aria-label="Collections">
           ${filters.map((f) => `<button class="chip ${f.key === state.filter ? "is-active" : ""}" type="button" data-filter="${esc(f.key)}" aria-pressed="${f.key === state.filter}">${esc(f.label)}</button>`).join("")}
-          <button class="chip chip-dashed" type="button" id="new-cat">+ New</button>
+          <button class="chip chip-dashed" type="button" id="new-cat" data-edit>+ New</button>
         </div>
-        ${activeCat ? `<div class="row cat-tools"><button class="u small" type="button" id="rename-cat">Rename “${esc(activeCat)}”</button><button class="u small danger" type="button" id="delete-cat">Delete</button></div>` : ""}
+        ${activeCat ? `<div class="row cat-tools" data-edit><button class="u small" type="button" id="rename-cat">Rename “${esc(activeCat)}”</button><button class="u small danger" type="button" id="delete-cat">Delete</button></div>` : ""}
         <div class="pad pad-fab" id="results"></div>
-        <a class="fab narrow-only" href="/add" data-link aria-label="Add recipe">+</a>` : `
+        <a class="fab narrow-only" href="/add" data-link aria-label="Add recipe" data-edit>+</a>` : state.editor ? `
         <div class="center-stack">
           <div class="big-emoji" aria-hidden="true">📖</div>
           <h2 class="h2">Add your first recipe</h2>
@@ -40,6 +42,11 @@ export async function renderLibrary({ sheet = false } = {}) {
           <a class="btn btn-primary" href="/add" data-link>+ Add recipe</a>
           <a class="btn" href="/add/generate" data-link>Generate a recipe</a>
           <p class="small muted">You can also share a post to Al Dente from Instagram or another app. <button class="u" type="button" data-share-help>See how</button></p>
+        </div>` : `
+        <div class="center-stack">
+          <div class="big-emoji" aria-hidden="true">📖</div>
+          <h2 class="h2">No recipes yet</h2>
+          <p class="muted">Recipes saved to this cookbook will show up here.</p>
         </div>`}
       ${sheet ? addSheet() : ""}
     </section>`;
@@ -109,9 +116,10 @@ function cardHtml(r) {
 function addSheet() {
   const rows = [
     ["/add/link", "🔗", "Paste a link", "Websites, Instagram, TikTok, YouTube"],
-    ["/add/photo", "📷", "Take or upload a photo", "Cookbook pages, handwritten cards, screenshots, PDFs"],
-    ["/add/voice", "🎙️", "Record a voice memo", "Talk through a recipe out loud"],
-    ["/add/text", "📝", "Paste text", "Emails, notes, captions"],
+    ["/add/video", "🎬", "From a video or post", "Instagram, TikTok, YouTube: the caption, on-screen text, or what's said"],
+    ["/add/guided/photo", "📷", "Scan a recipe", "Cookbook pages, cards, screenshots: scan the ingredients, then the steps"],
+    ["/add/guided/voice", "🎙️", "Record a voice memo", "Say the ingredients, then the steps"],
+    ["/add/guided/text", "📝", "Paste text", "Paste the ingredients, then the steps"],
     ["/add/manual", "✏️", "Type it manually", "Start from a blank recipe"],
     ["/add/generate", "✨", "Generate a recipe", "Pick a cuisine and diet, and AI dreams one up"],
   ];
@@ -143,7 +151,7 @@ export function renderShare() {
   const sent = [params.get("url"), params.get("text"), params.get("title")].filter(Boolean).join(" ");
   const url = sent.match(/https?:\/\/\S+/)?.[0];
   if (url) return navigate(`/add/link?url=${encodeURIComponent(url)}`, { replace: true });
-  if (sent.trim()) return navigate(`/add/text?text=${encodeURIComponent(sent)}`, { replace: true });
+  if (sent.trim()) return navigate(`/add/guided/text?text=${encodeURIComponent(sent)}`, { replace: true });
   navigate("/add", { replace: true });
 }
 
@@ -158,7 +166,8 @@ export async function renderImport(kind, values = Object.fromEntries(new URLSear
   await loadStatus();
   // "Try another idea" on the review screen comes back here and reruns the last request.
   if (kind === "generate" && values.again && state.lastGenerate && state.ai) return runExtract(kind, { generate: generateBody(state.lastGenerate) });
-  const gen = kind === "generate" ? { cuisine: "", diets: state.profile.dietary, avoid: state.profile.dietaryOther, time: "", ingredients: "", ...state.lastGenerate, ...(values.cuisine !== undefined ? values : {}) } : {};
+  // Every screen's fields are built below, so the Generate settings always need values.
+  const gen = { cuisine: "", diets: state.profile.dietary, avoid: state.profile.dietaryOther, time: "", ingredients: "", ...state.lastGenerate, ...(values.cuisine !== undefined ? values : {}) };
   const chips = (name, options, current) =>
     options.map(([value, label]) => `<label class="chip"><input type="radio" name="${name}" value="${esc(value)}" ${value === current ? "checked" : ""}>${esc(label)}</label>`).join("");
   const fields = {
@@ -298,7 +307,8 @@ async function prepareFile(file) {
 }
 
 // Live speech-to-text in the browser. The transcript stays editable the whole time.
-function wireRecorder(textarea) {
+// With perLine, each pause starts a new line: one ingredient or step per utterance.
+export function wireRecorder(textarea, { perLine = false } = {}) {
   const button = document.getElementById("record");
   const clock = document.getElementById("rec-clock");
   const hint = document.getElementById("rec-hint");
@@ -336,7 +346,7 @@ function wireRecorder(textarea) {
       let interim = "";
       for (let i = e.resultIndex; i < e.results.length; i++) {
         const said = e.results[i][0].transcript.trim();
-        if (e.results[i].isFinal) finalText = `${finalText} ${said}`.trim();
+        if (e.results[i].isFinal) finalText = perLine ? [finalText, said].filter(Boolean).join("\n") : `${finalText} ${said}`.trim();
         else interim += ` ${said}`;
       }
       textarea.value = `${finalText}${interim}`.trim();
@@ -401,6 +411,23 @@ async function runExtract(kind, body) {
     // Leaving the screen cancels the import; nothing to show.
     if (location.pathname !== at) return;
     onLeave(null);
+    // No recipe card on the page, a social post, or a site that blocks apps, and no AI:
+    // sort the page's text by hand. Blocked pages start with copying the page yourself.
+    if (kind === "link" && (err.data?.code === "needs-sorting" || err.data?.code === "blocked")) {
+      try {
+        sessionStorage.setItem("al-dente-gathered", JSON.stringify({ url: body.url, text: err.data.text ?? "", title: err.data.title ?? "", image: err.data.image ?? null }));
+      } catch {
+        // Storage is off; the screen starts empty instead.
+      }
+      toast(err.message, 6000);
+      return navigate(err.data.social ? `/add/video?gathered=1&url=${encodeURIComponent(body.url)}` : `/add/sort?url=${encodeURIComponent(body.url)}`, { replace: true });
+    }
+    if (kind === "link" && err.status === 503 && !state.ai) {
+      // Social posts go to the video flow; other pages to the guided paste flow.
+      const social = /instagram|tiktok|facebook|youtube|youtu\.be|pinterest|x\.com|twitter|threads/.test(body.url);
+      toast(social ? "Without AI, gather the post's caption, on-screen text, or what's said." : "That page needs AI to read. Paste its recipe instead, one part at a time.", 6000);
+      return navigate(`/add/${social ? "video" : "guided/text"}?url=${encodeURIComponent(body.url)}`, { replace: true });
+    }
     await renderImport(kind, kind === "generate" ? body.generate : body);
     if (err.name !== "AbortError") toast(err.message, 6000);
   } finally {

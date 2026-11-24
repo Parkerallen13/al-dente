@@ -6,177 +6,177 @@
     "shots": [
       {
         "file": "01-01-welcome.png",
-        "label": "01 · Welcome",
+        "label": "01 \u00b7 Welcome",
         "size": "phone"
       },
       {
         "file": "02-02-sign-up.png",
-        "label": "02 · Sign up",
+        "label": "02 \u00b7 Sign up",
         "size": "phone"
       },
       {
         "file": "03-03-create-profile.png",
-        "label": "03 · Create profile",
+        "label": "03 \u00b7 Create profile",
         "size": "phone"
       },
       {
         "file": "04-04-dietary-needs.png",
-        "label": "04 · Dietary needs",
+        "label": "04 \u00b7 Dietary needs",
         "size": "phone"
       },
       {
         "file": "05-05-connect-cookbook.png",
-        "label": "05 · Connect cookbook",
+        "label": "05 \u00b7 Connect cookbook",
         "size": "phone"
       },
       {
         "file": "06-06-empty-library.png",
-        "label": "06 · Empty library",
+        "label": "06 \u00b7 Empty library",
         "size": "phone"
       },
       {
         "file": "07-16-instagram-share-mock.png",
-        "label": "16 · Instagram share mock",
+        "label": "16 \u00b7 Instagram share mock",
         "size": "phone"
       },
       {
         "file": "08-10-saving.png",
-        "label": "10 · Saving",
+        "label": "10 \u00b7 Saving",
         "size": "phone"
       },
       {
         "file": "09-11-saved-confirmation.png",
-        "label": "11 · Saved confirmation",
+        "label": "11 \u00b7 Saved confirmation",
         "size": "phone"
       },
       {
         "file": "10-13-collection-picker.png",
-        "label": "13 · Collection picker",
+        "label": "13 \u00b7 Collection picker",
         "size": "phone"
       },
       {
         "file": "11-07-library.png",
-        "label": "07 · Library",
+        "label": "07 \u00b7 Library",
         "size": "phone"
       },
       {
         "file": "12-08-add-recipe-menu.png",
-        "label": "08 · Add recipe menu",
+        "label": "08 \u00b7 Add recipe menu",
         "size": "phone"
       },
       {
         "file": "13-09-paste-link.png",
-        "label": "09 · Paste link",
+        "label": "09 \u00b7 Paste link",
         "size": "phone"
       },
       {
         "file": "14-12-review-when-unsure-photo-of-a-handwritten-card.png",
-        "label": "12 · Review (when unsure) (photo of a handwritten card)",
+        "label": "12 \u00b7 Review (when unsure) (photo of a handwritten card)",
         "size": "phone"
       },
       {
         "file": "15-08b-type-it-manually.png",
-        "label": "08b · Type it manually",
+        "label": "08b \u00b7 Type it manually",
         "size": "phone"
       },
       {
         "file": "16-14-recipe-detail-top.png",
-        "label": "14 · Recipe detail (top)",
+        "label": "14 \u00b7 Recipe detail (top)",
         "size": "phone"
       },
       {
         "file": "17-14-recipe-detail-scrolled.png",
-        "label": "14 · Recipe detail (scrolled)",
+        "label": "14 \u00b7 Recipe detail (scrolled)",
         "size": "phone"
       },
       {
         "file": "18-14-recipe-detail-photo-voice-memo-source.png",
-        "label": "14 · Recipe detail (photo + voice memo source)",
+        "label": "14 \u00b7 Recipe detail (photo + voice memo source)",
         "size": "phone"
       },
       {
         "file": "19-15-cook-mode.png",
-        "label": "15 · Cook mode",
+        "label": "15 \u00b7 Cook mode",
         "size": "phone"
       },
       {
         "file": "20-15-cook-mode-assistant-open.png",
-        "label": "15 · Cook mode (assistant open)",
+        "label": "15 \u00b7 Cook mode (assistant open)",
         "size": "phone"
       },
       {
         "file": "21-17-cookbook-home.png",
-        "label": "17 · Cookbook home",
+        "label": "17 \u00b7 Cookbook home",
         "size": "phone"
       },
       {
         "file": "22-18-send-recipes.png",
-        "label": "18 · Send recipes",
+        "label": "18 \u00b7 Send recipes",
         "size": "phone"
       },
       {
         "file": "23-19-e-ink-preview.png",
-        "label": "19 · E-ink preview",
+        "label": "19 \u00b7 E-ink preview",
         "size": "phone"
       },
       {
         "file": "24-20-sent-confirmation.png",
-        "label": "20 · Sent confirmation",
+        "label": "20 \u00b7 Sent confirmation",
         "size": "phone"
       },
       {
         "file": "25-21-in-app-cookbook-view.png",
-        "label": "21 · In-app cookbook view",
+        "label": "21 \u00b7 In-app cookbook view",
         "size": "phone"
       },
       {
         "file": "26-22-device-home.png",
-        "label": "22 · Device home",
+        "label": "22 \u00b7 Device home",
         "size": "phone"
       },
       {
         "file": "27-23-device-library-browse.png",
-        "label": "23 · Device library browse",
+        "label": "23 \u00b7 Device library browse",
         "size": "phone"
       },
       {
         "file": "28-24-device-cook-view.png",
-        "label": "24 · Device cook view",
+        "label": "24 \u00b7 Device cook view",
         "size": "phone"
       },
       {
         "file": "29-25-profile.png",
-        "label": "25 · Profile",
+        "label": "25 \u00b7 Profile",
         "size": "phone"
       },
       {
         "file": "30-26-community-feed.png",
-        "label": "26 · Community feed",
+        "label": "26 \u00b7 Community feed",
         "size": "phone"
       },
       {
         "file": "31-27-post-and-comments.png",
-        "label": "27 · Post and comments",
+        "label": "27 \u00b7 Post and comments",
         "size": "phone"
       },
       {
         "file": "32-28-new-post.png",
-        "label": "28 · New post",
+        "label": "28 \u00b7 New post",
         "size": "phone"
       },
       {
         "file": "33-tablet-07-library.png",
-        "label": "07 · Library (tablet)",
+        "label": "07 \u00b7 Library (tablet)",
         "size": "tablet"
       },
       {
         "file": "34-tablet-14-recipe-detail.png",
-        "label": "14 · Recipe detail (tablet)",
+        "label": "14 \u00b7 Recipe detail (tablet)",
         "size": "tablet"
       },
       {
         "file": "35-tablet-15-cook-mode.png",
-        "label": "15 · Cook mode (tablet)",
+        "label": "15 \u00b7 Cook mode (tablet)",
         "size": "tablet"
       }
     ]
@@ -326,591 +326,9 @@
     ]
   },
   {
-    "id": "04-lofi-classic",
-    "name": "Lo-fi: Classic",
-    "note": "Back to black and white while the group decides on visual style. Classic is the calm, familiar layout. Steps show ingredient amounts.",
-    "shots": [
-      {
-        "file": "phone-01-welcome.png",
-        "label": "Welcome",
-        "size": "phone"
-      },
-      {
-        "file": "phone-02-library.png",
-        "label": "Library",
-        "size": "phone"
-      },
-      {
-        "file": "phone-03-add-a-recipe.png",
-        "label": "Add a recipe",
-        "size": "phone"
-      },
-      {
-        "file": "phone-04-recipe.png",
-        "label": "Recipe",
-        "size": "phone"
-      },
-      {
-        "file": "phone-05-cook-mode.png",
-        "label": "Cook mode",
-        "size": "phone"
-      },
-      {
-        "file": "phone-06-community.png",
-        "label": "Community",
-        "size": "phone"
-      },
-      {
-        "file": "phone-07-community-recipe.png",
-        "label": "Community recipe",
-        "size": "phone"
-      },
-      {
-        "file": "phone-08-profile.png",
-        "label": "Profile",
-        "size": "phone"
-      },
-      {
-        "file": "phone-09-cookbook-device.png",
-        "label": "Cookbook device",
-        "size": "phone"
-      },
-      {
-        "file": "desktop-01-welcome.png",
-        "label": "Welcome",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-02-library.png",
-        "label": "Library",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-03-add-a-recipe.png",
-        "label": "Add a recipe",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-04-recipe.png",
-        "label": "Recipe",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-05-cook-mode.png",
-        "label": "Cook mode",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-06-community.png",
-        "label": "Community",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-07-community-recipe.png",
-        "label": "Community recipe",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-08-profile.png",
-        "label": "Profile",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-09-cookbook-device.png",
-        "label": "Cookbook device",
-        "size": "desktop"
-      }
-    ]
-  },
-  {
-    "id": "05-editorial",
-    "name": "Lo-fi: Editorial",
-    "note": "Magazine type, numbered recipe lists, thin rules, and soft page transitions.",
-    "shots": [
-      {
-        "file": "phone-01-welcome.png",
-        "label": "Welcome",
-        "size": "phone"
-      },
-      {
-        "file": "phone-02-library.png",
-        "label": "Library",
-        "size": "phone"
-      },
-      {
-        "file": "phone-03-add-a-recipe.png",
-        "label": "Add a recipe",
-        "size": "phone"
-      },
-      {
-        "file": "phone-04-recipe.png",
-        "label": "Recipe",
-        "size": "phone"
-      },
-      {
-        "file": "phone-05-cook-mode.png",
-        "label": "Cook mode",
-        "size": "phone"
-      },
-      {
-        "file": "phone-06-community.png",
-        "label": "Community",
-        "size": "phone"
-      },
-      {
-        "file": "phone-07-community-recipe.png",
-        "label": "Community recipe",
-        "size": "phone"
-      },
-      {
-        "file": "phone-08-profile.png",
-        "label": "Profile",
-        "size": "phone"
-      },
-      {
-        "file": "phone-09-cookbook-device.png",
-        "label": "Cookbook device",
-        "size": "phone"
-      },
-      {
-        "file": "desktop-01-welcome.png",
-        "label": "Welcome",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-02-library.png",
-        "label": "Library",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-03-add-a-recipe.png",
-        "label": "Add a recipe",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-04-recipe.png",
-        "label": "Recipe",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-05-cook-mode.png",
-        "label": "Cook mode",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-06-community.png",
-        "label": "Community",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-07-community-recipe.png",
-        "label": "Community recipe",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-08-profile.png",
-        "label": "Profile",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-09-cookbook-device.png",
-        "label": "Cookbook device",
-        "size": "desktop"
-      }
-    ]
-  },
-  {
-    "id": "06-bold",
-    "name": "Lo-fi: Bold",
-    "note": "Heavy type, hard shadows, a floating tab dock, and springy animations.",
-    "shots": [
-      {
-        "file": "phone-01-welcome.png",
-        "label": "Welcome",
-        "size": "phone"
-      },
-      {
-        "file": "phone-02-library.png",
-        "label": "Library",
-        "size": "phone"
-      },
-      {
-        "file": "phone-03-add-a-recipe.png",
-        "label": "Add a recipe",
-        "size": "phone"
-      },
-      {
-        "file": "phone-04-recipe.png",
-        "label": "Recipe",
-        "size": "phone"
-      },
-      {
-        "file": "phone-05-cook-mode.png",
-        "label": "Cook mode",
-        "size": "phone"
-      },
-      {
-        "file": "phone-06-community.png",
-        "label": "Community",
-        "size": "phone"
-      },
-      {
-        "file": "phone-07-community-recipe.png",
-        "label": "Community recipe",
-        "size": "phone"
-      },
-      {
-        "file": "phone-08-profile.png",
-        "label": "Profile",
-        "size": "phone"
-      },
-      {
-        "file": "phone-09-cookbook-device.png",
-        "label": "Cookbook device",
-        "size": "phone"
-      },
-      {
-        "file": "desktop-01-welcome.png",
-        "label": "Welcome",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-02-library.png",
-        "label": "Library",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-03-add-a-recipe.png",
-        "label": "Add a recipe",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-04-recipe.png",
-        "label": "Recipe",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-05-cook-mode.png",
-        "label": "Cook mode",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-06-community.png",
-        "label": "Community",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-07-community-recipe.png",
-        "label": "Community recipe",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-08-profile.png",
-        "label": "Profile",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-09-cookbook-device.png",
-        "label": "Cookbook device",
-        "size": "desktop"
-      }
-    ]
-  },
-  {
-    "id": "07-journal",
-    "name": "Lo-fi: Journal",
-    "note": "A lifestyle-magazine feel: fashion serifs, a mixed-size mosaic, pull quotes, and slow fades.",
-    "shots": [
-      {
-        "file": "phone-01-welcome.png",
-        "label": "Welcome",
-        "size": "phone"
-      },
-      {
-        "file": "phone-02-library.png",
-        "label": "Library",
-        "size": "phone"
-      },
-      {
-        "file": "phone-03-add-a-recipe.png",
-        "label": "Add a recipe",
-        "size": "phone"
-      },
-      {
-        "file": "phone-04-recipe.png",
-        "label": "Recipe",
-        "size": "phone"
-      },
-      {
-        "file": "phone-05-cook-mode.png",
-        "label": "Cook mode",
-        "size": "phone"
-      },
-      {
-        "file": "phone-06-community.png",
-        "label": "Community",
-        "size": "phone"
-      },
-      {
-        "file": "phone-07-community-recipe.png",
-        "label": "Community recipe",
-        "size": "phone"
-      },
-      {
-        "file": "phone-08-profile.png",
-        "label": "Profile",
-        "size": "phone"
-      },
-      {
-        "file": "phone-09-cookbook-device.png",
-        "label": "Cookbook device",
-        "size": "phone"
-      },
-      {
-        "file": "desktop-01-welcome.png",
-        "label": "Welcome",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-02-library.png",
-        "label": "Library",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-03-add-a-recipe.png",
-        "label": "Add a recipe",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-04-recipe.png",
-        "label": "Recipe",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-05-cook-mode.png",
-        "label": "Cook mode",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-06-community.png",
-        "label": "Community",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-07-community-recipe.png",
-        "label": "Community recipe",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-08-profile.png",
-        "label": "Profile",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-09-cookbook-device.png",
-        "label": "Cookbook device",
-        "size": "desktop"
-      }
-    ]
-  },
-  {
-    "id": "08-zine",
-    "name": "Lo-fi: Zine",
-    "note": "Bold and Journal mixed: outlines, shadows and a floating dock with fashion serifs and pull quotes.",
-    "shots": [
-      {
-        "file": "phone-01-welcome.png",
-        "label": "Welcome",
-        "size": "phone"
-      },
-      {
-        "file": "phone-02-library.png",
-        "label": "Library",
-        "size": "phone"
-      },
-      {
-        "file": "phone-03-add-a-recipe.png",
-        "label": "Add a recipe",
-        "size": "phone"
-      },
-      {
-        "file": "phone-04-recipe.png",
-        "label": "Recipe",
-        "size": "phone"
-      },
-      {
-        "file": "phone-05-cook-mode.png",
-        "label": "Cook mode",
-        "size": "phone"
-      },
-      {
-        "file": "phone-06-community.png",
-        "label": "Community",
-        "size": "phone"
-      },
-      {
-        "file": "phone-07-community-recipe.png",
-        "label": "Community recipe",
-        "size": "phone"
-      },
-      {
-        "file": "phone-08-profile.png",
-        "label": "Profile",
-        "size": "phone"
-      },
-      {
-        "file": "phone-09-cookbook-device.png",
-        "label": "Cookbook device",
-        "size": "phone"
-      },
-      {
-        "file": "desktop-01-welcome.png",
-        "label": "Welcome",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-02-library.png",
-        "label": "Library",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-03-add-a-recipe.png",
-        "label": "Add a recipe",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-04-recipe.png",
-        "label": "Recipe",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-05-cook-mode.png",
-        "label": "Cook mode",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-06-community.png",
-        "label": "Community",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-07-community-recipe.png",
-        "label": "Community recipe",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-08-profile.png",
-        "label": "Profile",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-09-cookbook-device.png",
-        "label": "Cookbook device",
-        "size": "desktop"
-      }
-    ]
-  },
-  {
-    "id": "09-mid-century",
-    "name": "Lo-fi: Mid-Century",
-    "note": "Mid-century Americana: diner signage, starbursts, ringed buttons, and ticket-stub cards.",
-    "shots": [
-      {
-        "file": "phone-01-welcome.png",
-        "label": "Welcome",
-        "size": "phone"
-      },
-      {
-        "file": "phone-02-library.png",
-        "label": "Library",
-        "size": "phone"
-      },
-      {
-        "file": "phone-03-add-a-recipe.png",
-        "label": "Add a recipe",
-        "size": "phone"
-      },
-      {
-        "file": "phone-04-recipe.png",
-        "label": "Recipe",
-        "size": "phone"
-      },
-      {
-        "file": "phone-05-cook-mode.png",
-        "label": "Cook mode",
-        "size": "phone"
-      },
-      {
-        "file": "phone-06-community.png",
-        "label": "Community",
-        "size": "phone"
-      },
-      {
-        "file": "phone-07-community-recipe.png",
-        "label": "Community recipe",
-        "size": "phone"
-      },
-      {
-        "file": "phone-08-profile.png",
-        "label": "Profile",
-        "size": "phone"
-      },
-      {
-        "file": "phone-09-cookbook-device.png",
-        "label": "Cookbook device",
-        "size": "phone"
-      },
-      {
-        "file": "desktop-01-welcome.png",
-        "label": "Welcome",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-02-library.png",
-        "label": "Library",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-03-add-a-recipe.png",
-        "label": "Add a recipe",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-04-recipe.png",
-        "label": "Recipe",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-05-cook-mode.png",
-        "label": "Cook mode",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-06-community.png",
-        "label": "Community",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-07-community-recipe.png",
-        "label": "Community recipe",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-08-profile.png",
-        "label": "Profile",
-        "size": "desktop"
-      },
-      {
-        "file": "desktop-09-cookbook-device.png",
-        "label": "Cookbook device",
-        "size": "desktop"
-      }
-    ]
-  },
-  {
     "id": "10-bistro",
     "name": "Lo-fi: Bistro",
-    "note": "A boutique French café: script menus, a striped awning, a chalkboard cook mode, and little wiggles.",
+    "note": "A boutique French caf\u00e9: script menus, a striped awning, a chalkboard cook mode, and little wiggles.",
     "shots": [
       {
         "file": "phone-01-welcome.png",
@@ -1000,6 +418,875 @@
       {
         "file": "desktop-09-cookbook-device.png",
         "label": "Cookbook device",
+        "size": "desktop"
+      }
+    ]
+  },
+  {
+    "id": "11-midfi",
+    "name": "Midfi",
+    "note": "The \"Midfi cleaned\" page of the Al Dente Figma file: Discover, Events, Saved and My Kitchen, notifications, friends and an account page, in cream, tomato, plum and mustard with Fraunces over DM Sans.",
+    "shots": [
+      {
+        "file": "phone-01-welcome.png",
+        "label": "Welcome",
+        "size": "phone"
+      },
+      {
+        "file": "phone-02-discover.png",
+        "label": "Discover",
+        "size": "phone"
+      },
+      {
+        "file": "phone-03-events.png",
+        "label": "Events",
+        "size": "phone"
+      },
+      {
+        "file": "phone-04-event.png",
+        "label": "Event",
+        "size": "phone"
+      },
+      {
+        "file": "phone-05-recipe.png",
+        "label": "Recipe",
+        "size": "phone"
+      },
+      {
+        "file": "phone-06-cook-mode.png",
+        "label": "Cook mode",
+        "size": "phone"
+      },
+      {
+        "file": "phone-07-add-a-recipe.png",
+        "label": "Add a recipe",
+        "size": "phone"
+      },
+      {
+        "file": "phone-08-saved.png",
+        "label": "Saved",
+        "size": "phone"
+      },
+      {
+        "file": "phone-09-kitchen.png",
+        "label": "My Kitchen",
+        "size": "phone"
+      },
+      {
+        "file": "phone-10-notifications.png",
+        "label": "Notifications",
+        "size": "phone"
+      },
+      {
+        "file": "phone-11-account.png",
+        "label": "Account",
+        "size": "phone"
+      },
+      {
+        "file": "desktop-01-welcome.png",
+        "label": "Welcome",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-02-discover.png",
+        "label": "Discover",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-03-events.png",
+        "label": "Events",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-04-event.png",
+        "label": "Event",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-05-recipe.png",
+        "label": "Recipe",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-06-cook-mode.png",
+        "label": "Cook mode",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-07-add-a-recipe.png",
+        "label": "Add a recipe",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-08-saved.png",
+        "label": "Saved",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-09-kitchen.png",
+        "label": "My Kitchen",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-10-notifications.png",
+        "label": "Notifications",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-11-account.png",
+        "label": "Account",
+        "size": "desktop"
+      }
+    ]
+  },
+  {
+    "id": "12-classic",
+    "name": "Classic, in the Midfi look",
+    "note": "The earlier structure (Recipes, Cookbook, Community, Profile) restyled with Midfi's colors, type and cards. A second layout, switched in Settings.",
+    "shots": [
+      {
+        "file": "phone-01-welcome.png",
+        "label": "Welcome",
+        "size": "phone"
+      },
+      {
+        "file": "phone-02-library.png",
+        "label": "Library",
+        "size": "phone"
+      },
+      {
+        "file": "phone-03-add-a-recipe.png",
+        "label": "Add a recipe",
+        "size": "phone"
+      },
+      {
+        "file": "phone-04-recipe.png",
+        "label": "Recipe",
+        "size": "phone"
+      },
+      {
+        "file": "phone-05-cook-mode.png",
+        "label": "Cook mode",
+        "size": "phone"
+      },
+      {
+        "file": "phone-06-community.png",
+        "label": "Community",
+        "size": "phone"
+      },
+      {
+        "file": "phone-07-community-recipe.png",
+        "label": "Community recipe",
+        "size": "phone"
+      },
+      {
+        "file": "phone-08-profile.png",
+        "label": "Profile",
+        "size": "phone"
+      },
+      {
+        "file": "phone-09-cookbook-device.png",
+        "label": "Cookbook device",
+        "size": "phone"
+      },
+      {
+        "file": "desktop-01-welcome.png",
+        "label": "Welcome",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-02-library.png",
+        "label": "Library",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-03-add-a-recipe.png",
+        "label": "Add a recipe",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-04-recipe.png",
+        "label": "Recipe",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-05-cook-mode.png",
+        "label": "Cook mode",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-06-community.png",
+        "label": "Community",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-07-community-recipe.png",
+        "label": "Community recipe",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-08-profile.png",
+        "label": "Profile",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-09-cookbook-device.png",
+        "label": "Cookbook device",
+        "size": "desktop"
+      }
+    ]
+  },
+  {
+    "id": "13-bistro",
+    "name": "Bistro, in the shared palette",
+    "note": "Classic's screens as a French caf\u00e9 menu (Baskerville, script titles, framed cards, a chalkboard cook mode, a magazine Community) in Midfi's colors. A burger menu switches layout and light or dark from any screen.",
+    "shots": [
+      {
+        "file": "phone-01-welcome.png",
+        "label": "Welcome",
+        "size": "phone"
+      },
+      {
+        "file": "phone-02-library.png",
+        "label": "Library",
+        "size": "phone"
+      },
+      {
+        "file": "phone-03-add-a-recipe.png",
+        "label": "Add a recipe",
+        "size": "phone"
+      },
+      {
+        "file": "phone-04-recipe.png",
+        "label": "Recipe",
+        "size": "phone"
+      },
+      {
+        "file": "phone-05-cook-mode.png",
+        "label": "Cook mode",
+        "size": "phone"
+      },
+      {
+        "file": "phone-06-community.png",
+        "label": "Community",
+        "size": "phone"
+      },
+      {
+        "file": "phone-07-community-recipe.png",
+        "label": "Community recipe",
+        "size": "phone"
+      },
+      {
+        "file": "phone-08-profile.png",
+        "label": "Profile",
+        "size": "phone"
+      },
+      {
+        "file": "phone-09-cookbook-device.png",
+        "label": "Cookbook device",
+        "size": "phone"
+      },
+      {
+        "file": "desktop-01-welcome.png",
+        "label": "Welcome",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-02-library.png",
+        "label": "Library",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-03-add-a-recipe.png",
+        "label": "Add a recipe",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-04-recipe.png",
+        "label": "Recipe",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-05-cook-mode.png",
+        "label": "Cook mode",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-06-community.png",
+        "label": "Community",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-07-community-recipe.png",
+        "label": "Community recipe",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-08-profile.png",
+        "label": "Profile",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-09-cookbook-device.png",
+        "label": "Cookbook device",
+        "size": "desktop"
+      }
+    ]
+  },
+  {
+    "id": "14-cozy-first-pass",
+    "name": "Cozy, first pass",
+    "note": "Midfi's screens with Bistro's touches: plum accent, bold rounded Fraunces, script page titles, menu-card recipe cards on round plates, Roman-numeral steps, a handwritten cook mode, and wooden shelves.",
+    "shots": [
+      {
+        "file": "phone-01-welcome.png",
+        "label": "Welcome",
+        "size": "phone"
+      },
+      {
+        "file": "phone-02-discover.png",
+        "label": "Discover",
+        "size": "phone"
+      },
+      {
+        "file": "phone-03-events.png",
+        "label": "Events",
+        "size": "phone"
+      },
+      {
+        "file": "phone-04-event.png",
+        "label": "Event",
+        "size": "phone"
+      },
+      {
+        "file": "phone-05-recipe.png",
+        "label": "Recipe",
+        "size": "phone"
+      },
+      {
+        "file": "phone-06-cook-mode.png",
+        "label": "Cook mode",
+        "size": "phone"
+      },
+      {
+        "file": "phone-07-add-a-recipe.png",
+        "label": "Add a recipe",
+        "size": "phone"
+      },
+      {
+        "file": "phone-08-saved.png",
+        "label": "Saved",
+        "size": "phone"
+      },
+      {
+        "file": "phone-09-kitchen.png",
+        "label": "My Kitchen",
+        "size": "phone"
+      },
+      {
+        "file": "phone-10-notifications.png",
+        "label": "Notifications",
+        "size": "phone"
+      },
+      {
+        "file": "phone-11-account.png",
+        "label": "Account",
+        "size": "phone"
+      },
+      {
+        "file": "phone-12-community.png",
+        "label": "Community",
+        "size": "phone"
+      },
+      {
+        "file": "desktop-01-welcome.png",
+        "label": "Welcome",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-02-discover.png",
+        "label": "Discover",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-03-events.png",
+        "label": "Events",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-04-event.png",
+        "label": "Event",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-05-recipe.png",
+        "label": "Recipe",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-06-cook-mode.png",
+        "label": "Cook mode",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-07-add-a-recipe.png",
+        "label": "Add a recipe",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-08-saved.png",
+        "label": "Saved",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-09-kitchen.png",
+        "label": "My Kitchen",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-10-notifications.png",
+        "label": "Notifications",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-11-account.png",
+        "label": "Account",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-12-community.png",
+        "label": "Community",
+        "size": "desktop"
+      }
+    ]
+  },
+  {
+    "id": "15-cozy",
+    "name": "Cozy",
+    "note": "Everything Midfi and Classic could do, in one sleeker, cozier Bistro look: Lora, plum, round corners, a sticky top bar and a footer. Community (Friends, Groups, Events), Recipes, Cookbook and Profile, with sign-up, messages, groups you can start, dinner parties with +1s, and privacy settings.",
+    "shots": [
+      {
+        "file": "phone-01-opening.png",
+        "label": "Opening page",
+        "size": "phone"
+      },
+      {
+        "file": "phone-02-sign-up.png",
+        "label": "Sign up",
+        "size": "phone"
+      },
+      {
+        "file": "phone-03-community-friends.png",
+        "label": "Community: Friends feed",
+        "size": "phone"
+      },
+      {
+        "file": "phone-04-community-groups.png",
+        "label": "Community: Groups, with dinner parties",
+        "size": "phone"
+      },
+      {
+        "file": "phone-05-community-dinner.png",
+        "label": "Community: a dinner party",
+        "size": "phone"
+      },
+      {
+        "file": "phone-06-community-events.png",
+        "label": "Community: Events",
+        "size": "phone"
+      },
+      {
+        "file": "phone-07-dinner.png",
+        "label": "A dinner party (+1s welcome)",
+        "size": "phone"
+      },
+      {
+        "file": "phone-08-community-search.png",
+        "label": "Community: search",
+        "size": "phone"
+      },
+      {
+        "file": "phone-09-post.png",
+        "label": "A post with comments",
+        "size": "phone"
+      },
+      {
+        "file": "phone-10-find-groups.png",
+        "label": "Find groups",
+        "size": "phone"
+      },
+      {
+        "file": "phone-11-new-group.png",
+        "label": "New group",
+        "size": "phone"
+      },
+      {
+        "file": "phone-12-recipes.png",
+        "label": "Recipes",
+        "size": "phone"
+      },
+      {
+        "file": "phone-13-recipe.png",
+        "label": "Recipe",
+        "size": "phone"
+      },
+      {
+        "file": "phone-14-recipe-long.png",
+        "label": "Recipe with long steps",
+        "size": "phone"
+      },
+      {
+        "file": "phone-15-cook-mode.png",
+        "label": "Cook mode",
+        "size": "phone"
+      },
+      {
+        "file": "phone-16-add-menu.png",
+        "label": "The + menu",
+        "size": "phone"
+      },
+      {
+        "file": "phone-17-add-a-recipe.png",
+        "label": "Add a recipe",
+        "size": "phone"
+      },
+      {
+        "file": "phone-18-messages.png",
+        "label": "Messages",
+        "size": "phone"
+      },
+      {
+        "file": "phone-19-conversation.png",
+        "label": "A conversation",
+        "size": "phone"
+      },
+      {
+        "file": "phone-20-notifications.png",
+        "label": "Notifications",
+        "size": "phone"
+      },
+      {
+        "file": "phone-21-cookbook.png",
+        "label": "Cookbook",
+        "size": "phone"
+      },
+      {
+        "file": "phone-22-profile.png",
+        "label": "Profile",
+        "size": "phone"
+      },
+      {
+        "file": "phone-23-settings.png",
+        "label": "Settings: appearance, privacy, notifications",
+        "size": "phone"
+      },
+      {
+        "file": "desktop-01-opening.png",
+        "label": "Opening page",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-02-sign-up.png",
+        "label": "Sign up",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-03-community-friends.png",
+        "label": "Community: Friends feed",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-04-community-groups.png",
+        "label": "Community: Groups, with dinner parties",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-05-community-dinner.png",
+        "label": "Community: a dinner party",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-06-community-events.png",
+        "label": "Community: Events",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-07-dinner.png",
+        "label": "A dinner party (+1s welcome)",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-08-community-search.png",
+        "label": "Community: search",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-09-post.png",
+        "label": "A post with comments",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-10-find-groups.png",
+        "label": "Find groups",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-11-new-group.png",
+        "label": "New group",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-12-recipes.png",
+        "label": "Recipes",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-13-recipe.png",
+        "label": "Recipe",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-14-recipe-long.png",
+        "label": "Recipe with long steps",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-15-cook-mode.png",
+        "label": "Cook mode",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-16-add-menu.png",
+        "label": "The + menu",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-17-add-a-recipe.png",
+        "label": "Add a recipe",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-18-messages.png",
+        "label": "Messages",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-19-conversation.png",
+        "label": "A conversation",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-20-notifications.png",
+        "label": "Notifications",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-21-cookbook.png",
+        "label": "Cookbook",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-22-profile.png",
+        "label": "Profile",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-23-settings.png",
+        "label": "Settings: appearance, privacy, notifications",
+        "size": "desktop"
+      }
+    ]
+  },
+  {
+    "id": "16-accounts",
+    "name": "Accounts",
+    "note": "Real accounts on the live site: sign up with a username and password and you go straight to setting up your own profile. Each account has its own profile, groups, friends, dinners and likes, and posts carry its name. Log in from any device; log out from Settings. Passwords are saved hashed on the server, replacing the shared invite code.",
+    "shots": [
+      {
+        "file": "phone-01-opening.png",
+        "label": "Opening page",
+        "size": "phone"
+      },
+      {
+        "file": "phone-02-sign-up.png",
+        "label": "Sign up: username and password",
+        "size": "phone"
+      },
+      {
+        "file": "phone-03-log-in.png",
+        "label": "Log in",
+        "size": "phone"
+      },
+      {
+        "file": "phone-04-settings-logged-in.png",
+        "label": "Settings: logged in, with Log out",
+        "size": "phone"
+      },
+      {
+        "file": "phone-05-set-up-your-profile.png",
+        "label": "Right after signing up: set up your profile",
+        "size": "phone"
+      },
+      {
+        "file": "phone-06-your-profile.png",
+        "label": "Your own profile",
+        "size": "phone"
+      },
+      {
+        "file": "desktop-01-opening.png",
+        "label": "Opening page",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-02-sign-up.png",
+        "label": "Sign up: username and password",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-03-log-in.png",
+        "label": "Log in",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-04-settings-logged-in.png",
+        "label": "Settings: logged in, with Log out",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-05-set-up-your-profile.png",
+        "label": "Right after signing up: set up your profile",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-06-your-profile.png",
+        "label": "Your own profile",
+        "size": "desktop"
+      }
+    ]
+  },
+  {
+    "id": "17-dark-mode-contrast",
+    "name": "Darker, higher-contrast dark mode",
+    "note": "Dark mode on a darker, near-black cocoa page with brighter cream text: every text color at least 7:1 (WCAG AAA), dividers, outlines and icons at least 3:1, and a cream ring around plum buttons and chosen chips so they stand out from the page. Each screen before and after.",
+    "shots": [
+      {
+        "file": "phone-01a-community-before.png",
+        "label": "Community, before",
+        "size": "phone"
+      },
+      {
+        "file": "phone-01b-community-after.png",
+        "label": "Community, after",
+        "size": "phone"
+      },
+      {
+        "file": "phone-02a-recipes-before.png",
+        "label": "Recipes, before",
+        "size": "phone"
+      },
+      {
+        "file": "phone-02b-recipes-after.png",
+        "label": "Recipes, after",
+        "size": "phone"
+      },
+      {
+        "file": "phone-03a-recipe-before.png",
+        "label": "Recipe, before",
+        "size": "phone"
+      },
+      {
+        "file": "phone-03b-recipe-after.png",
+        "label": "Recipe, after",
+        "size": "phone"
+      },
+      {
+        "file": "phone-04a-cook-mode-before.png",
+        "label": "Cook mode, before",
+        "size": "phone"
+      },
+      {
+        "file": "phone-04b-cook-mode-after.png",
+        "label": "Cook mode, after",
+        "size": "phone"
+      },
+      {
+        "file": "phone-05a-account-before.png",
+        "label": "Account, before",
+        "size": "phone"
+      },
+      {
+        "file": "phone-05b-account-after.png",
+        "label": "Account, after",
+        "size": "phone"
+      },
+      {
+        "file": "phone-06a-settings-before.png",
+        "label": "Settings, before",
+        "size": "phone"
+      },
+      {
+        "file": "phone-06b-settings-after.png",
+        "label": "Settings, after",
+        "size": "phone"
+      },
+      {
+        "file": "desktop-01a-community-before.png",
+        "label": "Community, before",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-01b-community-after.png",
+        "label": "Community, after",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-02a-recipes-before.png",
+        "label": "Recipes, before",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-02b-recipes-after.png",
+        "label": "Recipes, after",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-03a-recipe-before.png",
+        "label": "Recipe, before",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-03b-recipe-after.png",
+        "label": "Recipe, after",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-04a-cook-mode-before.png",
+        "label": "Cook mode, before",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-04b-cook-mode-after.png",
+        "label": "Cook mode, after",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-05a-account-before.png",
+        "label": "Account, before",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-05b-account-after.png",
+        "label": "Account, after",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-06a-settings-before.png",
+        "label": "Settings, before",
+        "size": "desktop"
+      },
+      {
+        "file": "desktop-06b-settings-after.png",
+        "label": "Settings, after",
         "size": "desktop"
       }
     ]

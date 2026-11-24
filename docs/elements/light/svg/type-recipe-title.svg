@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="386.56" height="72" viewBox="0 0 386.56 72">
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(.32,0,0,.32,0,0)" d="M0 0H1208.3496V225H0Z" clip-rule="evenodd"/>
+</clipPath>
+</defs>
+<path d="M0 0H387V72H0Z" fill="#f8efdd"/>
+<g clip-path="url(#clip_1)">
+<text fill="#2a211e" xml:space="preserve" transform="matrix(1 0 0 1 16 16)" font-size="34" font-family="Type3 (4 0 R)"><tspan y="32" x="17.9375 50.339494 61.117494 77.26749 96.17148 104.77347 126.63547 147.17147 160.87346 174.57546 192.52745 208.50745 217.10944 237.10144 254.57744 264.84544 295.78544 314.68943">Miso Butter Salmon</tspan></text>
+</g>
+</svg>

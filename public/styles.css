@@ -1,79 +1,173 @@
 /*
   Al Dente
-  Layout and components follow the wireframe in wireframe/. Phones get a bottom tab
-  bar; from 768px the tabs become a left sidebar, and from 1024px the library shows
-  more columns. Every color, font, and radius is a token on :root, so a new visual
-  style only needs new token values.
+  Shared look and the Classic layout. Phones get a bottom tab bar; from 768px the
+  tabs become a left sidebar, and from 1024px the library shows more columns.
 
-  For now the look is lo-fi black and white, like the wireframe, until the group
-  picks a visual style. Pictures are gray placeholders, and decorative emoji are
-  hidden with CSS (the markup keeps them), so restyling means editing this file.
+  Four layouts, chosen from the burger menu or Settings → Layout, all use the
+  palette at the top of this file: the Midfi Figma file's cream paper, tomato for
+  actions, plum for dinners and mustard for highlights, in light and dark
+  (Settings → Appearance, or the device). Classic is the earlier screen structure
+  (Recipes, Cookbook, Community, Profile) styled by the component rules below;
+  midfi.css adds the Midfi layout's screens and gives Midfi and Classic their
+  finishing touches in Fraunces and DM Sans. Bistro has Classic's screens and the
+  Bistro section at the end of this file: a French café menu in Baskerville and
+  script, with a magazine-column Community. Cozy has Midfi's screens, restyled in
+  cozy.css with plum, bold rounded type and round corners.
 */
 
 :root {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #e6e6e6;
-  --ink: #111111;
-  --ink-soft: #575757;
-  --line: #e6e6e6;
-  --line-strong: #a6a6a6;
-  --accent: #111111;
-  --accent-ink: #ffffff;
-  --accent-soft: #e6e6e6;
-  --herb: #111111;
-  --herb-soft: #e6e6e6;
-  --scrim: rgb(17 17 17 / 0.5);
-  --shadow: none;
-  --radius: 8px;
-  --serif: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mf-bg: #f8efdd;
+  --mf-card: #fffaef;
+  --mf-sand: #f0e3cc;
+  --mf-photo: #ebddc4;
+  --mf-photo-icon: #877a6d;
+  --mf-line: #eadfc9;
+  --mf-line-2: #ddcfb7;
+  --mf-ink: #2a211e;
+  --mf-soft: #6f6359;
+  --mf-soft-2: #5f544a;
+  --mf-chev: #b3a594;
+  --mf-tomato: #c2442a;
+  --mf-tomato-ink: #a83a22;
+  --mf-tomato-tint: #fbede7;
+  --mf-tomato-tint-2: #f6ddd6;
+  --mf-plum: #733048;
+  --mf-plum-ink: #733048;
+  --mf-plum-tint: #f4e6eb;
+  --mf-plum-tint-2: #eedce2;
+  --mf-mustard: #e3aa4a;
+  --mf-mustard-ink: #8a5a12;
+  --mf-mustard-tint: #fbf1dd;
+  --mf-mustard-tint-2: #f7e6c4;
+  --mf-mustard-on-plum: #e8b55c;
+  --mf-green: #516e36;
+  --mf-on-green: #ffffff;
+  /* The outline of anything you type in: 3:1 against the page and the field. */
+  --mf-field: #8a7d70;
+  --mf-green-tint: #e7eedf;
+  --mf-on-color: #ffffff;
+  --mf-sheet-shadow: 0 -4px 16px rgb(90 58 30 / 0.08);
+  --mf-card-shadow: 0 3px 6px rgb(90 58 30 / 0.16);
+  --mf-soft-shadow: 0 2px 8px rgb(90 58 30 / 0.07);
+  --mf-serif: "Fraunces", ui-serif, Georgia, serif;
+  --mf-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mf-gutter: 24px;
+
+  /* The component rules below read these. */
+  --bg: var(--mf-bg);
+  --surface: var(--mf-card);
+  --surface-2: var(--mf-sand);
+  --ink: var(--mf-ink);
+  --ink-soft: var(--mf-soft);
+  --line: var(--mf-line);
+  --line-strong: var(--mf-line-2);
+  --field-line: var(--mf-field);
+  /* Text and small marks; Midfi buttons fill with the brighter --mf-tomato. */
+  --accent: var(--mf-tomato-ink);
+  --accent-ink: #fff;
+  --accent-soft: var(--mf-tomato-tint);
+  --herb: var(--mf-green);
+  --herb-soft: var(--mf-green-tint);
+  --brass: var(--mf-mustard-ink);
+  --radius: 14px;
+  --serif: var(--mf-serif);
+  --sans: var(--mf-sans);
   --nav-h: 64px;
   --safe-b: env(safe-area-inset-bottom, 0px);
   --dock-gap: 0px;
+  --scrim: rgb(42 33 30 / 0.4);
+  --shadow: 0 3px 6px rgb(90 58 30 / 0.12);
   color-scheme: light;
 }
 
-/* Dark tokens follow the device, unless Settings picks Light or Dark (data-theme on <html>). */
+/* Dark mode: near-black cocoa paper and bright cream ink. Text is at least 7:1 against
+   what's behind it (WCAG AAA), and dividers, outlines and icons at least 3:1. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #111111;
-    --surface: #1c1c1c;
-    --surface-2: #2e2e2e;
-    --ink: #f2f2f2;
-    --ink-soft: #a6a6a6;
-    --line: #2e2e2e;
-    --line-strong: #575757;
-    --accent: #f2f2f2;
-    --accent-ink: #111111;
-    --accent-soft: #2e2e2e;
-    --herb: #f2f2f2;
-    --herb-soft: #2e2e2e;
+    --mf-bg: #100c09;
+    --mf-card: #1a1410;
+    --mf-sand: #272019;
+    --mf-photo: #342b23;
+    --mf-photo-icon: #b9a994;
+    --mf-line: #76695c;
+    --mf-line-2: #918272;
+    --mf-ink: #fff7ea;
+    --mf-soft: #e6d9c4;
+    --mf-soft-2: #e6d9c4;
+    --mf-chev: #c9b9a2;
+    --mf-tomato: #c84a2e;
+    --mf-tomato-ink: #f08b70;
+    --mf-tomato-tint: #3b2420;
+    --mf-tomato-tint-2: #4a2a23;
+    --mf-plum: #7a3150;
+    --mf-plum-ink: #e3a0b9;
+    --mf-plum-tint: #46263a;
+    --mf-plum-tint-2: #52293f;
+    --mf-mustard-ink: #f9d592;
+    --mf-mustard-tint: #352a15;
+    --mf-mustard-tint-2: #45361a;
+    --mf-mustard-on-plum: #ffe7b3;
+    --mf-green: #b4d494;
+    --mf-green-tint: #1f2a1b;
+    --mf-on-green: #100c09;
+    --mf-field: #c9b9a2;
+    /* Light coral reads on dark paper; what sits on it is dark. */
+    --accent: var(--mf-tomato-ink);
+    --accent-ink: #100c09;
+    --mf-sheet-shadow: 0 -4px 16px rgb(0 0 0 / 0.35);
+    --mf-card-shadow: 0 3px 8px rgb(0 0 0 / 0.4);
+    --mf-soft-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
     --scrim: rgb(0 0 0 / 0.6);
-    --shadow: none;
+    --shadow: 0 3px 8px rgb(0 0 0 / 0.4);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #111111;
-  --surface: #1c1c1c;
-  --surface-2: #2e2e2e;
-  --ink: #f2f2f2;
-  --ink-soft: #a6a6a6;
-  --line: #2e2e2e;
-  --line-strong: #575757;
-  --accent: #f2f2f2;
-  --accent-ink: #111111;
-  --accent-soft: #2e2e2e;
-  --herb: #f2f2f2;
-  --herb-soft: #2e2e2e;
+  --mf-bg: #100c09;
+  --mf-card: #1a1410;
+  --mf-sand: #272019;
+  --mf-photo: #342b23;
+  --mf-photo-icon: #b9a994;
+  --mf-line: #76695c;
+  --mf-line-2: #918272;
+  --mf-ink: #fff7ea;
+  --mf-soft: #e6d9c4;
+  --mf-soft-2: #e6d9c4;
+  --mf-chev: #c9b9a2;
+  --mf-tomato: #c84a2e;
+  --mf-tomato-ink: #f08b70;
+  --mf-tomato-tint: #3b2420;
+  --mf-tomato-tint-2: #4a2a23;
+  --mf-plum: #7a3150;
+  --mf-plum-ink: #e3a0b9;
+  --mf-plum-tint: #46263a;
+  --mf-plum-tint-2: #52293f;
+  --mf-mustard-ink: #f9d592;
+  --mf-mustard-tint: #352a15;
+  --mf-mustard-tint-2: #45361a;
+  --mf-mustard-on-plum: #ffe7b3;
+  --mf-green: #b4d494;
+  --mf-green-tint: #1f2a1b;
+  --mf-on-green: #100c09;
+  --mf-field: #c9b9a2;
+  /* Light coral reads on dark paper; what sits on it is dark. */
+  --accent: var(--mf-tomato-ink);
+  --accent-ink: #100c09;
+  --mf-sheet-shadow: 0 -4px 16px rgb(0 0 0 / 0.35);
+  --mf-card-shadow: 0 3px 8px rgb(0 0 0 / 0.4);
+  --mf-soft-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
   --scrim: rgb(0 0 0 / 0.6);
-  --shadow: none;
+  --shadow: 0 3px 8px rgb(0 0 0 / 0.4);
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+/* The public view: visitors don't see controls that change things, and the editor
+   doesn't see what's only for visitors (data-mode on <html>, set in core.js). */
+:root[data-mode="view"] [data-edit],
+:root:not([data-mode="view"]) [data-view-only] { display: none !important; }
+::selection { background: var(--accent-soft); color: var(--ink); }
 
 body {
   margin: 0;
@@ -169,6 +263,8 @@ body.is-focus .nav { display: none; }
 .tab svg { width: 24px; height: 24px; flex: none; }
 .tab.is-active { color: var(--accent); font-weight: 700; }
 
+/* The burger that opens the layout picker (layout-menu.js). Midfi's sits in its
+   header instead (midfi.css); both use these bars. */
 .burger {
   flex: none;
   display: flex;
@@ -181,31 +277,35 @@ body.is-focus .nav { display: none; }
   border: 0;
   background: none;
   color: var(--ink-soft);
+  font: inherit;
   font-size: 12px;
   font-weight: 500;
+  cursor: pointer;
 }
-.burger-bars { display: flex; flex-direction: column; justify-content: center; gap: 4px; width: 22px; height: 24px; }
+.burger-bars { display: flex; flex-direction: column; justify-content: center; gap: 4px; width: 20px; height: 24px; }
 .burger-bars span { height: 2px; border-radius: 1px; background: currentColor; transition: transform 0.2s, opacity 0.2s; }
+.is-open .burger-bars span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.is-open .burger-bars span:nth-child(2) { opacity: 0; }
+.is-open .burger-bars span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 .burger.is-open { color: var(--ink); }
-.burger.is-open .burger-bars span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-.burger.is-open .burger-bars span:nth-child(2) { opacity: 0; }
-.burger.is-open .burger-bars span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-.burger-label { font: inherit; }
+
+/* The picker: one row per layout, with an "Aa" in that layout's type. */
 .layout-menu {
   position: fixed;
   z-index: 45;
-  right: 12px;
-  bottom: calc(var(--nav-h) + var(--safe-b) + var(--dock-gap) + 8px);
   display: flex;
   flex-direction: column;
   gap: 8px;
   width: min(360px, calc(100vw - 24px));
+  /* Short phones scroll the menu instead of losing its top. */
+  max-height: calc(100dvh - var(--nav-h) - var(--safe-b) - 32px);
+  overflow-y: auto;
   padding: 14px;
-  border: 2px solid var(--ink);
-  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
   background: var(--surface);
+  box-shadow: 0 8px 28px rgb(42 33 30 / 0.18);
 }
-body.is-focus .layout-menu { display: none; }
 .layout-pick {
   display: flex;
   align-items: center;
@@ -213,30 +313,32 @@ body.is-focus .layout-menu { display: none; }
   width: 100%;
   padding: 10px;
   border: 1.5px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 14px;
   background: var(--surface);
+  color: var(--ink);
+  font: inherit;
   text-align: left;
+  cursor: pointer;
 }
 .layout-pick:hover { border-color: var(--ink-soft); }
-.layout-pick.is-active { border: 2px solid var(--ink); background: var(--surface-2); }
+.layout-pick.is-active { border-color: var(--accent); background: var(--accent-soft); }
+.layout-pick .small { line-height: 1.35; }
+.layout-menu .label:not(:first-child) { margin-top: 6px; }
+.layout-menu .seg > * { padding-inline: 4px; white-space: nowrap; }
 .layout-sample {
   flex: none;
   display: grid;
   place-items: center;
   width: 52px;
   height: 52px;
-  border: 1.5px solid var(--line-strong);
-  border-radius: 8px;
-  background: var(--surface);
-  font-size: 22px;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 24px;
 }
-.layout-sample-classic { font-weight: 600; }
-.layout-sample-editorial { border-radius: 2px; font-family: ui-serif, "New York", Georgia, serif; font-size: 26px; font-style: italic; }
-.layout-sample-journal { border: 1px solid var(--ink); border-radius: 50%; font-family: "Didot", "Bodoni 72", ui-serif, Georgia, serif; font-size: 26px; font-style: italic; }
-.layout-sample-zine { border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font-family: "Didot", "Bodoni 72", ui-serif, Georgia, serif; font-size: 26px; font-style: italic; font-weight: 700; }
-.layout-sample-midcentury { border: 2px solid var(--ink); border-radius: 18px 18px 18px 5px; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); font-family: "Futura", "Avenir Next", "Century Gothic", sans-serif; font-weight: 700; }
-.layout-sample-bistro { border: 1px solid var(--ink); border-radius: 2px; outline: 1px solid var(--ink); outline-offset: -5px; font-family: "Snell Roundhand", "Apple Chancery", cursive; font-size: 26px; }
-.layout-sample-bold { border: 2.5px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--ink); font-size: 24px; font-weight: 900; letter-spacing: -0.05em; }
+.layout-sample-midfi { font-family: "Fraunces", ui-serif, Georgia, serif; }
+.layout-sample-classic { font-family: "DM Sans", system-ui, sans-serif; font-weight: 600; }
+.layout-sample-bistro { border: 1px solid var(--ink); border-radius: 2px; outline: 1px solid var(--accent); outline-offset: -5px; color: var(--accent); font-family: "Snell Roundhand", "Pinyon Script", "Apple Chancery", cursive; font-size: 26px; }
 
 /* ---------- Screens and top bar ---------- */
 
@@ -272,6 +374,50 @@ body.is-focus .screen { min-height: 100dvh; }
 .link.strong { color: var(--accent); font-weight: 700; }
 .link:disabled { opacity: 0.45; }
 
+/* The back arrow app.js adds to pages that don't have one. */
+.topbar-back { display: grid; flex: none; place-items: center; width: 40px; height: 40px; margin-left: -8px; border-radius: 50%; color: var(--ink); }
+.topbar-back svg { width: 22px; height: 22px; }
+.topbar-back:hover { background: var(--surface-2); }
+
+/* ---------- The opening page and signing up (start.js) ---------- */
+
+.start { display: grid; place-items: center; min-height: 100dvh; padding: 48px 24px calc(48px + var(--safe-b)); }
+.start-card { display: flex; flex-direction: column; align-items: center; width: min(380px, 100%); text-align: center; }
+.start-logo { width: 156px; height: 70px; background: var(--ink); -webkit-mask: url(/midfi/logo.png) center / contain no-repeat; mask: url(/midfi/logo.png) center / contain no-repeat; }
+.start-kicker { margin-top: 18px; color: var(--ink-soft); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.start-title { margin-top: 28px; color: var(--ink); font: 700 34px/1.15 var(--serif); letter-spacing: -0.01em; }
+.start-lead { max-width: 30ch; margin-top: 12px; color: var(--ink-soft); font-size: 17px; line-height: 1.5; }
+.start-actions { display: flex; flex-direction: column; gap: 12px; width: 100%; margin-top: 36px; text-align: left; }
+.start-actions .btn { width: 100%; min-height: 52px; }
+.start-actions .btn-text { min-height: 44px; }
+.start-actions .field { display: flex; flex-direction: column; gap: 6px; }
+.start-actions .small { text-align: center; }
+
+/* A photo of what someone cooked, in a post. */
+.post-photo { display: flex; flex-direction: column; gap: 8px; }
+.post-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; background: var(--surface-2); }
+
+/* A setting you switch on or off (Settings → Privacy and Notifications). */
+.setting-row { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.setting-row .row-sub { display: block; }
+
+/* The footer under the main pages. */
+.app-footer { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 24px 36px; color: var(--ink-soft); font-size: 14px; text-align: center; }
+body.is-focus .app-footer, body:has(.start) .app-footer { display: none; }
+.app-footer-logo { width: 84px; height: 38px; background: currentColor; -webkit-mask: url(/midfi/logo.png) center / contain no-repeat; mask: url(/midfi/logo.png) center / contain no-repeat; }
+.app-footer-tag { font-style: italic; }
+.app-footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-top: 4px; }
+.app-footer-links a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.app-footer-small { font-size: 12.5px; }
+
+/* A photo in a comment, and the composer's photo button and preview. */
+.comment-photo img { max-width: 260px; aspect-ratio: 4 / 3; margin-top: 6px; border-radius: 14px; }
+.composer { flex-wrap: wrap; }
+.comment-photo-pick { flex: none; min-width: 48px; padding: 0 12px; }
+.comment-photo-preview { display: flex; align-items: center; gap: 10px; width: 100%; }
+.comment-photo-preview[hidden] { display: none; }
+.comment-photo-preview img { width: 64px; height: 48px; object-fit: cover; border-radius: 10px; }
+
 /* ---------- Buttons ---------- */
 
 .btn {
@@ -297,7 +443,8 @@ body.is-focus .screen { min-height: 100dvh; }
 .btn-text:hover { border-color: transparent; background: var(--surface-2); }
 .btn-sm { min-height: 36px; padding: 0 14px; font-size: 14px; }
 .btn.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-.btn:disabled { opacity: 0.45; pointer-events: none; }
+.btn:disabled,
+.btn.is-disabled { opacity: 0.45; pointer-events: none; }
 
 /* ---------- Form fields ---------- */
 
@@ -306,7 +453,7 @@ body.is-focus .screen { min-height: 100dvh; }
   width: 100%;
   min-height: 48px;
   padding: 0 14px;
-  border: 1.5px solid var(--line-strong);
+  border: 1.5px solid var(--field-line);
   border-radius: 10px;
   background: var(--surface);
   outline: none;
@@ -314,7 +461,7 @@ body.is-focus .screen { min-height: 100dvh; }
 }
 textarea.input { padding: 12px 14px; line-height: 1.5; resize: vertical; }
 .input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.input::placeholder { color: var(--ink-soft); opacity: 0.7; }
+.input::placeholder { color: var(--ink-soft); }
 .search { border-radius: 999px; }
 .search-wrap { padding: 12px 16px 10px; }
 
@@ -402,7 +549,7 @@ input[type="radio"] { flex: none; width: 20px; height: 20px; margin: 0; accent-c
   font-weight: 600;
   white-space: nowrap;
 }
-.stars { color: var(--accent); letter-spacing: 1px; }
+.stars { color: var(--brass); letter-spacing: 1px; }
 .cat-tools { padding: 10px 16px 0; }
 
 /* ---------- Recipe cards and thumbnails ---------- */
@@ -424,18 +571,26 @@ input[type="radio"] { flex: none; width: 20px; height: 20px; margin: 0; accent-c
   border-radius: var(--radius);
   font-size: 0;
 }
+/* Without a photo, a plate: a rim drawn inside the box, with the recipe's first letter on it. */
 .thumb,
 .big-emoji,
 .hero-art {
   background-color: var(--surface-2);
-  background-image:
-    linear-gradient(to top right, transparent calc(50% - 1px), var(--line-strong) calc(50% - 1px), var(--line-strong) calc(50% + 1px), transparent calc(50% + 1px)),
-    linear-gradient(to bottom right, transparent calc(50% - 1px), var(--line-strong) calc(50% - 1px), var(--line-strong) calc(50% + 1px), transparent calc(50% + 1px));
+  background-image: radial-gradient(closest-side, transparent calc(78% - 1px), var(--line-strong) calc(78% - 1px), var(--line-strong) 78%, transparent calc(78% + 1px));
+}
+.thumb::before {
+  content: attr(data-initial);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 44px;
+  font-style: italic;
+  line-height: 1;
 }
 .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.thumb img,
-.avatar img,
-.upload img { filter: grayscale(1); }
 .thumb-card { width: 100%; aspect-ratio: 4 / 3; }
 .thumb-hero { width: 100%; height: 200px; }
 .thumb-hero:not(:has(img)) { height: 140px; }
@@ -443,6 +598,10 @@ input[type="radio"] { flex: none; width: 20px; height: 20px; margin: 0; accent-c
 .thumb-md { width: 64px; height: 64px; border-radius: 6px; }
 .thumb-sm { width: 48px; height: 48px; border-radius: 6px; }
 .thumb-square { width: 100%; aspect-ratio: 1; }
+.thumb-card::before { font-size: 56px; }
+.thumb-hero::before { font-size: 88px; }
+.thumb-md::before { font-size: 30px; }
+.thumb-sm::before { font-size: 24px; }
 
 .fab {
   position: fixed;
@@ -612,6 +771,16 @@ input[type="radio"] { flex: none; width: 20px; height: 20px; margin: 0; accent-c
 .amt { padding: 0 3px; border-radius: 4px; background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 .eink .amt { padding: 0; background: none; font-weight: 800; }
 
+/* From a video or post: the three places a recipe can be, and sorting its lines. */
+.source-option { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.video-preview { width: 100%; max-height: 360px; border-radius: 8px; background: #000; }
+.sort-list { display: flex; flex-direction: column; }
+.sort-row { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.sort-row.is-skip .sort-text { color: var(--ink-soft); text-decoration: line-through; }
+.sort-row.is-ingredient .sort-text { font-weight: 600; }
+.seg-sm { align-self: flex-start; }
+.seg.seg-sm > * { min-height: 32px; padding: 0 12px; font-size: 12px; }
+
 /* Steps | Ingredients tabs on phones; wider screens show both columns. */
 .recipe-tabs { width: 100%; max-width: 420px; }
 @media (max-width: 767px) {
@@ -722,6 +891,8 @@ input[type="radio"] { flex: none; width: 20px; height: 20px; margin: 0; accent-c
 /* ---------- Community ---------- */
 
 .posts { display: flex; flex-direction: column; gap: 20px; }
+/* Visitors see how many likes a post has without a button to like it. */
+.like-count { display: inline-flex; align-items: center; min-height: 36px; padding: 0 6px; color: var(--ink-soft); }
 .post { display: flex; flex-direction: column; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
 .caption { white-space: pre-line; }
 /* Tappable author and recipe areas; the buttons beside them stay separate. */
@@ -792,7 +963,7 @@ input[type="radio"] { flex: none; width: 20px; height: 20px; margin: 0; accent-c
 
 .star-input { display: flex; gap: 2px; }
 .star-input button { width: 40px; height: 40px; padding: 0; border: 0; background: none; color: var(--line-strong); font-size: 28px; line-height: 1; }
-.star-input button.is-on { color: var(--accent); }
+.star-input button.is-on { color: var(--brass); }
 .star-input button:hover { transform: scale(1.1); }
 .collection-row { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 
@@ -842,6 +1013,9 @@ input[type="radio"] { flex: none; width: 20px; height: 20px; margin: 0; accent-c
 .progress { flex: 1; display: flex; gap: 6px; }
 .progress span { flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
 .progress span.on { background: var(--accent); }
+.signin { justify-content: center; }
+.signin .display { color: var(--accent); }
+#signin-error:empty { display: none; }
 
 /* ---------- Profile and settings ---------- */
 
@@ -1000,9 +1174,12 @@ body:has(.cook-foot) .toast { bottom: calc(96px + var(--safe-b)); }
   .tab { flex: none; flex-direction: row; justify-content: flex-start; gap: 12px; padding: 10px 12px; border-radius: 10px; font-size: 15px; }
   .tab:hover { background: var(--surface-2); }
   .tab.is-active { background: var(--accent-soft); }
+  .nav-signin { margin-top: auto; }
   .burger { flex-direction: row; justify-content: flex-start; gap: 12px; width: auto; margin-top: auto; padding: 10px 12px; border-radius: 10px; font-size: 15px; }
+  .burger-bars { width: 24px; padding: 0 2px; }
   .burger:hover { background: var(--surface-2); }
-  .layout-menu { right: auto; bottom: 16px; left: 232px; }
+  /* Visitors also have Sign in at the bottom, which already pushes both down. */
+  :root[data-mode="view"] .burger { margin-top: 0; }
 
   .screen,
   body.is-focus .screen { min-height: 100dvh; }
@@ -1061,7 +1238,6 @@ body:has(.cook-foot) .toast { bottom: calc(96px + var(--safe-b)); }
 @media (min-width: 1024px) {
   body { padding-left: 240px; }
   .nav { width: 240px; }
-  .layout-menu { left: 252px; }
   .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
@@ -1076,544 +1252,218 @@ body:has(.cook-foot) .toast { bottom: calc(96px + var(--safe-b)); }
   .spinner, .timer.is-done, .sheet, .record.is-recording, .eink.refresh { animation: none; }
 }
 
-/* ==========================================================================
-   Layouts, chosen from the burger menu in the tab bar (data-layout on <html>).
-   Classic is everything above. Editorial and Bold only override it, all in
-   black and white, and every animation is skipped for reduced motion.
-   ========================================================================== */
-
-/* ---------- Editorial: magazine type, numbered lists, hairline rules ---------- */
-
-:root[data-layout="editorial"] {
-  --serif: ui-serif, "New York", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --radius: 2px;
-}
-:root[data-layout="editorial"] .page-title { font-size: 40px; font-weight: 600; letter-spacing: -0.02em; }
-:root[data-layout="editorial"] .h1 { font-size: clamp(34px, 7vw, 58px); font-weight: 600; line-height: 1.04; }
-:root[data-layout="editorial"] .h2 { font-weight: 600; }
-:root[data-layout="editorial"] .display { font-size: 60px; font-weight: 600; font-style: italic; }
-:root[data-layout="editorial"] :is(.label, .eyebrow, .group-name) { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
-:root[data-layout="editorial"] .topbar { border-bottom-color: var(--ink); backdrop-filter: none; background: var(--bg); }
-:root[data-layout="editorial"] .btn { border-width: 1px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
-:root[data-layout="editorial"] .btn-sm { font-size: 11px; }
-
-/* Collections and filters read as underlined section links, not pills. */
-:root[data-layout="editorial"] .chips { gap: 20px; }
-:root[data-layout="editorial"] .chip { min-height: 34px; padding: 0 1px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--ink-soft); }
-:root[data-layout="editorial"] :is(.chip.is-active, .chip:has(input:checked)) { background: none; color: var(--ink); border-bottom-color: var(--ink); }
-:root[data-layout="editorial"] .chip-dashed { border-bottom: 2px dashed var(--line-strong); }
-
-/* The library becomes a numbered index. */
-:root[data-layout="editorial"] .cards { grid-template-columns: 1fr; gap: 0; counter-reset: recipe; }
-:root[data-layout="editorial"] .card {
-  display: grid;
-  grid-template-columns: 52px minmax(0, 1fr) 88px;
-  align-content: start;
-  column-gap: 16px;
-  row-gap: 4px;
-  padding: 18px 0;
-  border-top: 1px solid var(--ink);
-  counter-increment: recipe;
-}
-:root[data-layout="editorial"] .card::before { content: counter(recipe, decimal-leading-zero); grid-row: 1 / span 3; font-family: var(--serif); font-size: 30px; font-style: italic; line-height: 1; }
-:root[data-layout="editorial"] .card .thumb { grid-column: 3; grid-row: 1 / span 3; width: 88px; height: 88px; aspect-ratio: auto; border-radius: 0; }
-:root[data-layout="editorial"] :is(.card-title, .card-meta, .card-flag) { grid-column: 2; }
-:root[data-layout="editorial"] .card-title { font-family: var(--serif); font-size: 22px; font-weight: 600; }
-:root[data-layout="editorial"] .card:hover .card-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-
-/* Text-only tabs with a rule over the active one. */
-:root[data-layout="editorial"] :is(.tab, .burger) svg { display: none; }
-:root[data-layout="editorial"] :is(.tab, .burger) { position: relative; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
-:root[data-layout="editorial"] .burger-bars { width: 18px; }
-:root[data-layout="editorial"] .tab.is-active { color: var(--ink); }
-:root[data-layout="editorial"] .tab.is-active::after { content: ""; position: absolute; top: 0; left: 28%; right: 28%; height: 3px; background: var(--ink); }
-
-:root[data-layout="editorial"] .step-num { width: 34px; background: none; color: var(--ink); font-family: var(--serif); font-size: 24px; font-style: italic; }
-:root[data-layout="editorial"] .steps li { border-width: 0 0 0 3px; border-radius: 0; padding-left: 14px; }
-:root[data-layout="editorial"] .steps li.current { border-color: var(--ink); background: none; box-shadow: none; }
-:root[data-layout="editorial"] .post { border-bottom-color: var(--ink); }
-:root[data-layout="editorial"] .post .author .row-title { font-family: var(--serif); font-size: 18px; font-style: italic; }
-:root[data-layout="editorial"] .caption.h3 { font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.25; }
-:root[data-layout="editorial"] :is(.box-card, .stats, .hero-art, .big-emoji) { border-radius: 0; }
-:root[data-layout="editorial"] .sheet { border-radius: 0; }
-:root[data-layout="editorial"] .layout-menu { border-width: 1px; }
-
-@media (min-width: 768px) {
-  :root[data-layout="editorial"] .nav { counter-reset: tab; border-right-color: var(--ink); }
-  :root[data-layout="editorial"] .nav-brand { font-family: var(--serif); font-size: 32px; font-style: italic; font-weight: 600; }
-  :root[data-layout="editorial"] :is(.tab, .burger) { padding: 14px 4px; border-bottom: 1px solid var(--line); border-radius: 0; background: none; font-size: 12px; }
-  :root[data-layout="editorial"] .tab { counter-increment: tab; }
-  :root[data-layout="editorial"] .tab::before { content: counter(tab, decimal-leading-zero); color: var(--ink-soft); font-family: var(--serif); font-size: 15px; font-style: italic; letter-spacing: 0; text-transform: none; }
-  :root[data-layout="editorial"] :is(.tab, .burger):hover,
-  :root[data-layout="editorial"] .tab.is-active { background: none; }
-  :root[data-layout="editorial"] .tab.is-active::after { top: auto; bottom: -1px; left: 0; right: 0; height: 2px; }
-  :root[data-layout="editorial"] .detail-cols > :first-child { border: 0; border-top: 1px solid var(--ink); border-radius: 0; background: none; box-shadow: none; padding: 16px 0 0; }
-}
-@media (min-width: 1024px) {
-  :root[data-layout="editorial"] .cards { grid-template-columns: 1fr 1fr; column-gap: 48px; }
-}
-
-/* ---------- Bold: heavy type, thick outlines, hard shadows, a floating dock ---------- */
-
-:root:is([data-layout="bold"], [data-layout="zine"]) {
-  --radius: 14px;
-  --hard: 4px 4px 0 var(--ink);
-  --hard-sm: 2px 2px 0 var(--ink);
-}
-:root:is([data-layout="bold"], [data-layout="zine"]) .page-title { font-size: 46px; font-weight: 900; letter-spacing: -0.045em; line-height: 0.95; }
-:root:is([data-layout="bold"], [data-layout="zine"]) .h1 { font-size: clamp(36px, 9vw, 66px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.96; }
-:root:is([data-layout="bold"], [data-layout="zine"]) .h2 { font-weight: 850; letter-spacing: -0.02em; }
-:root:is([data-layout="bold"], [data-layout="zine"]) .display { font-size: 72px; font-weight: 900; letter-spacing: -0.055em; }
-:root:is([data-layout="bold"], [data-layout="zine"]) .eyebrow { display: inline-block; align-self: flex-start; padding: 2px 8px; background: var(--ink); color: var(--bg); }
-:root:is([data-layout="bold"], [data-layout="zine"]) .topbar { border-bottom: 2.5px solid var(--ink); backdrop-filter: none; background: var(--bg); }
-
-/* Outlined controls with hard shadows that press down when tapped. */
-:root:is([data-layout="bold"], [data-layout="zine"]) :is(.btn, .chip, .input, .stepper, .seg) { border-width: 2.5px; border-color: var(--ink); }
-:root:is([data-layout="bold"], [data-layout="zine"]) .btn { box-shadow: var(--hard); font-weight: 800; transition: transform 0.12s cubic-bezier(0.3, 0.7, 0.4, 1.6), box-shadow 0.12s; }
-:root:is([data-layout="bold"], [data-layout="zine"]) .btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); background: var(--surface); }
-:root:is([data-layout="bold"], [data-layout="zine"]) .btn-primary:hover { background: var(--ink); }
-:root:is([data-layout="bold"], [data-layout="zine"]) .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
-:root:is([data-layout="bold"], [data-layout="zine"]) :is(.btn-text, .btn-text:hover, .btn:disabled) { transform: none; box-shadow: none; }
-:root:is([data-layout="bold"], [data-layout="zine"]) .btn-text { border-color: transparent; }
-:root:is([data-layout="bold"], [data-layout="zine"]) .chip { box-shadow: var(--hard-sm); font-weight: 750; transition: transform 0.12s, box-shadow 0.12s; }
-:root:is([data-layout="bold"], [data-layout="zine"]) :is(.chip.is-active, .chip:has(input:checked)) { transform: translate(2px, 2px); box-shadow: none; }
-:root:is([data-layout="bold"], [data-layout="zine"]) .input:focus { box-shadow: var(--hard); }
-
-/* Cards and panels get the same outline-and-shadow treatment. */
-:root:is([data-layout="bold"], [data-layout="zine"]) .cards { gap: 22px 16px; }
-:root:is([data-layout="bold"], [data-layout="zine"]) .card {
-  padding: 10px 10px 14px;
-  border: 2.5px solid var(--ink);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--hard);
-  transition: transform 0.18s cubic-bezier(0.3, 0.7, 0.4, 1.4), box-shadow 0.18s;
-}
-:root:is([data-layout="bold"], [data-layout="zine"]) .card:hover { transform: translate(-2px, -3px) rotate(-1deg); box-shadow: 7px 8px 0 var(--ink); }
-:root:is([data-layout="bold"], [data-layout="zine"]) .card:nth-child(even):hover { transform: translate(-2px, -3px) rotate(1deg); }
-:root:is([data-layout="bold"], [data-layout="zine"]) .card .thumb { border: 2px solid var(--ink); border-radius: 8px; }
-:root:is([data-layout="bold"], [data-layout="zine"]) .card-title { font-size: 18px; font-weight: 850; letter-spacing: -0.01em; }
-:root:is([data-layout="bold"], [data-layout="zine"]) :is(.mini-card, .box-card, .source, .collection-row, .stats, .check-row, .notes) { border: 2.5px solid var(--ink); border-radius: var(--radius); box-shadow: var(--hard); }
-:root:is([data-layout="bold"], [data-layout="zine"]) .callout { border-width: 2.5px; border-color: var(--ink); }
-:root:is([data-layout="bold"], [data-layout="zine"]) .stat + .stat { border-left: 2.5px solid var(--ink); }
-:root:is([data-layout="bold"], [data-layout="zine"]) .posts { gap: 24px; }
-:root:is([data-layout="bold"], [data-layout="zine"]) .post { padding: 16px; border: 2.5px solid var(--ink); border-radius: 18px; background: var(--surface); box-shadow: 5px 5px 0 var(--ink); }
-:root:is([data-layout="bold"], [data-layout="zine"]) .post .mini-card { border-width: 2px; box-shadow: none; }
-:root:is([data-layout="bold"], [data-layout="zine"]) .avatar { border: 2px solid var(--ink); }
-:root:is([data-layout="bold"], [data-layout="zine"]) :is(.thumb-hero, .thumb-banner, .hero-art) { border: 2.5px solid var(--ink); box-shadow: var(--hard); }
-:root:is([data-layout="bold"], [data-layout="zine"]) .step-num { border-radius: 10px; background: var(--ink); color: var(--bg); font-weight: 900; }
-:root:is([data-layout="bold"], [data-layout="zine"]) .steps li { border-width: 2.5px; }
-:root:is([data-layout="bold"], [data-layout="zine"]) .steps li.current { border-color: var(--ink); background: var(--ink); color: var(--bg); box-shadow: 5px 5px 0 var(--line-strong); }
-:root:is([data-layout="bold"], [data-layout="zine"]) .steps li.current .step-num { background: var(--bg); color: var(--ink); }
-:root:is([data-layout="bold"], [data-layout="zine"]) .cook-step { border: 2.5px solid var(--ink); border-radius: 18px; box-shadow: var(--hard); }
-:root:is([data-layout="bold"], [data-layout="zine"]) .cook-step p { font-weight: 650; }
-:root:is([data-layout="bold"], [data-layout="zine"]) .banner { border: 2.5px solid var(--ink); border-left-width: 8px; border-radius: var(--radius); }
-:root:is([data-layout="bold"], [data-layout="zine"]) .fab { border-radius: 18px; box-shadow: 4px 4px 0 var(--line-strong); transition: transform 0.15s; }
-:root:is([data-layout="bold"], [data-layout="zine"]) .fab:hover { transform: rotate(90deg); }
-:root:is([data-layout="bold"], [data-layout="zine"]) .toast { border: 2.5px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--line-strong); transition: opacity 0.2s, transform 0.35s cubic-bezier(0.3, 0.7, 0.4, 1.6); }
-:root:is([data-layout="bold"], [data-layout="zine"]) .sheet { border: 2.5px solid var(--ink); border-bottom: 0; }
-:root:is([data-layout="bold"], [data-layout="zine"]) .layout-menu { border-width: 2.5px; box-shadow: var(--hard); }
-:root:is([data-layout="bold"], [data-layout="zine"]) .layout-pick { border-width: 2px; }
-:root:is([data-layout="bold"], [data-layout="zine"]) .layout-pick.is-active { border-color: var(--ink); background: var(--ink); color: var(--bg); }
-:root:is([data-layout="bold"], [data-layout="zine"]) .layout-pick.is-active :is(.muted, .pill) { color: var(--bg); }
-:root:is([data-layout="bold"], [data-layout="zine"]) .layout-pick.is-active .pill { background: transparent; border: 1.5px solid var(--bg); }
-
-/* Phones: the tab bar floats as a rounded dock above the bottom edge. */
-@media (max-width: 767px) {
-  :root:is([data-layout="bold"], [data-layout="zine"]) { --dock-gap: 20px; }
-  :root:is([data-layout="bold"], [data-layout="zine"]) .nav {
-    left: 12px;
-    right: 12px;
-    bottom: calc(10px + var(--safe-b));
-    height: var(--nav-h);
-    gap: 2px;
-    padding: 6px;
-    border: 2.5px solid var(--ink);
-    border-radius: 22px;
-    box-shadow: var(--hard);
-  }
-  :root:is([data-layout="bold"], [data-layout="zine"]) :is(.tab, .burger) { border-radius: 15px; font-weight: 700; transition: background 0.2s, color 0.2s; }
-  :root:is([data-layout="bold"], [data-layout="zine"]) .tab.is-active { background: var(--ink); color: var(--bg); }
-  :root:is([data-layout="bold"], [data-layout="zine"]) .burger { width: 50px; }
-}
-@media (min-width: 768px) {
-  :root:is([data-layout="bold"], [data-layout="zine"]) .nav { border-right: 2.5px solid var(--ink); }
-  :root:is([data-layout="bold"], [data-layout="zine"]) .nav-brand { font-size: 30px; font-weight: 900; letter-spacing: -0.05em; }
-  :root:is([data-layout="bold"], [data-layout="zine"]) :is(.tab, .burger) { border: 2.5px solid transparent; font-weight: 750; }
-  :root:is([data-layout="bold"], [data-layout="zine"]) :is(.tab, .burger):hover { border-color: var(--ink); background: var(--surface); box-shadow: var(--hard-sm); }
-  :root:is([data-layout="bold"], [data-layout="zine"]) .tab.is-active { border-color: var(--ink); background: var(--ink); color: var(--bg); box-shadow: 4px 4px 0 var(--line-strong); }
-  :root:is([data-layout="bold"], [data-layout="zine"]) .sheet { border-bottom: 2.5px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
-  :root:is([data-layout="bold"], [data-layout="zine"]) .detail-cols > :first-child { border: 2.5px solid var(--ink); box-shadow: var(--hard); }
-}
-
-/* ---------- Motion for Editorial and Bold ---------- */
+/* ---------- Motion ----------
+   Every animation is skipped when the device asks for reduced motion. */
 
 /* The tab bar stays put while the screen behind it changes. */
 .nav { view-transition-name: nav; }
 
+/* Cards and posts arrive one after another when a screen opens. */
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-layout="editorial"]::view-transition-old(root) { animation: fade-out 0.16s ease-in both; }
-  :root[data-layout="editorial"]::view-transition-new(root) { animation: rise-in 0.36s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  :root:is([data-layout="bold"], [data-layout="zine"])::view-transition-old(root) { animation: shrink-out 0.18s ease-in both; }
-  :root:is([data-layout="bold"], [data-layout="zine"])::view-transition-new(root) { animation: spring-in 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.25) both; }
-
-  /* Cards and posts arrive one after another when a screen opens. */
-  :root[data-layout="editorial"] .entering :is(.card, .post) { animation: rise-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  :root:is([data-layout="bold"], [data-layout="zine"]) .entering :is(.card, .post, .cook-step, .stat) { animation: pop-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.35) both; }
   .entering :is(.card, .post, .cook-step, .stat):nth-child(2) { animation-delay: 50ms; }
   .entering :is(.card, .post, .cook-step, .stat):nth-child(3) { animation-delay: 100ms; }
   .entering :is(.card, .post, .cook-step, .stat):nth-child(4) { animation-delay: 150ms; }
   .entering :is(.card, .post, .cook-step, .stat):nth-child(5) { animation-delay: 200ms; }
   .entering :is(.card, .post, .cook-step, .stat):nth-child(n + 6) { animation-delay: 250ms; }
-
-  :root:is([data-layout="bold"], [data-layout="zine"]) .sheet { animation: sheet-spring 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
-  :root:is([data-layout="bold"], [data-layout="zine"]) .big-check { animation: pop-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.6) both; }
-  :root:is([data-layout="bold"], [data-layout="zine"]) .layout-menu:not([hidden]) { animation: pop-in 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
 }
 @keyframes fade-out { to { opacity: 0; } }
-@keyframes rise-in { from { opacity: 0; transform: translateY(10px); } }
-@keyframes shrink-out { to { opacity: 0; transform: scale(0.97); } }
-@keyframes spring-in { from { opacity: 0; transform: translateY(28px) scale(0.98); } }
-@keyframes pop-in { from { opacity: 0; transform: translateY(14px) scale(0.94); } }
-@keyframes sheet-spring { from { transform: translateY(60px); } }
 
-/* Editorial on phones: five text-only items need tighter letters, and the burger drops its label. */
-@media (max-width: 767px) {
-  :root[data-layout="editorial"] :is(.tab, .burger) { font-size: 9.5px; letter-spacing: 0.08em; }
-  :root[data-layout="editorial"] .burger-label { display: none; }
-}
+/* ---------- Bistro: a boutique French café, script menus and playful touches ----------
+   The Bistro layout: Classic's screens as a café menu, in the shared palette. Cozy
+   uses these rules for its Classic screens too, and cozy.css trims the flourishes.
+   Every rule starts with :root:is(bistro, cozy) to outrank the component rules
+   above; midfi.css leaves Bistro alone and skips Cozy's shared screens.
+   Apple devices use their own Baskerville, Snell Roundhand and
+   Chalkduster; everywhere else gets the close Google Fonts matches loaded in
+   index.html (Libre Baskerville, Pinyon Script, Patrick Hand). A browser only
+   downloads a web font when the fonts before it in the list are missing. */
 
-/* ---------- Journal: an airy lifestyle-magazine look, a little eclectic ---------- */
-
-:root:is([data-layout="journal"], [data-layout="zine"]) {
-  --serif: "Didot", "Bodoni 72", "Bodoni MT", ui-serif, Georgia, serif;
-  --radius: 0px;
-  --track: 0.22em;
-}
-:root:is([data-layout="journal"], [data-layout="zine"]) :is(.page-title, .h1, .h2, .display, .card-title, .nav-brand) { font-family: var(--serif); font-weight: 400; letter-spacing: 0; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .page-title { font-size: 34px; font-style: italic; text-align: center; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .h1 { font-size: clamp(38px, 8.5vw, 68px); line-height: 1.04; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .display { font-size: 66px; font-style: italic; }
-:root:is([data-layout="journal"], [data-layout="zine"]) :is(.label, .eyebrow, .group-name, .card-meta) { font-size: 10px; font-weight: 600; letter-spacing: var(--track); text-transform: uppercase; color: var(--ink-soft); }
-:root:is([data-layout="journal"], [data-layout="zine"]) .topbar { border-bottom-color: var(--ink); backdrop-filter: none; background: var(--bg); }
-:root:is([data-layout="journal"], [data-layout="zine"]) .btn { border-width: 1px; min-height: 46px; font-size: 11px; font-weight: 600; letter-spacing: var(--track); text-transform: uppercase; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .btn-sm { min-height: 34px; font-size: 10px; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .btn:not(.btn-primary, .btn-text):hover { background: var(--ink); color: var(--bg); }
-:root:is([data-layout="journal"], [data-layout="zine"]) input.input { border-width: 0 0 1px; padding: 0 2px; background: transparent; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .search { font-family: var(--serif); font-size: 19px; font-style: italic; text-align: center; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .input:focus { border-color: var(--ink); box-shadow: none; }
-
-/* Filters as small capitals divided by hairlines; tags as outlined stamps. */
-:root:is([data-layout="journal"], [data-layout="zine"]) .chips { gap: 0; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .chip { min-height: 30px; padding: 0 12px; border: 0; border-radius: 0; background: none; color: var(--ink-soft); font-size: 10px; letter-spacing: var(--track); text-transform: uppercase; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .chip + .chip { border-left: 1px solid var(--line-strong); }
-:root:is([data-layout="journal"], [data-layout="zine"]) :is(.chip.is-active, .chip:has(input:checked)) { background: none; color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
-:root:is([data-layout="journal"], [data-layout="zine"]) :is(.pill, .card-flag, .tag-check, .tag) { padding: 2px 9px; border: 1px solid var(--ink); border-radius: 999px; background: none; color: var(--ink); font-size: 9px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
-
-/* The library as a magazine mosaic: a feature every fifth story, staggered and portrait tiles between. */
-:root:is([data-layout="journal"], [data-layout="zine"]) .cards { gap: 36px 18px; grid-auto-flow: dense; counter-reset: story; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .card { gap: 8px; counter-increment: story; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .card::before { content: "No. " counter(story, decimal-leading-zero); order: 1; font-size: 10px; letter-spacing: var(--track); text-transform: uppercase; color: var(--ink-soft); }
-:root:is([data-layout="journal"], [data-layout="zine"]) .card-title { order: 2; font-size: 22px; line-height: 1.15; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .card-meta { order: 3; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .card-flag { order: 4; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .card .thumb { border-radius: 0; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .card:nth-child(5n + 1) { grid-column: 1 / -1; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .card:nth-child(5n + 1) .thumb { aspect-ratio: 16 / 10; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .card:nth-child(5n + 1) .card-title { font-size: 34px; font-style: italic; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .card:nth-child(5n + 3) { margin-top: 52px; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .card:nth-child(5n + 4) .thumb { aspect-ratio: 3 / 4; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .card:hover .card-title { font-style: italic; }
-
-/* Recipe pages: centered headline, ruled section heads, big italic step numbers. */
-:root:is([data-layout="journal"], [data-layout="zine"]) .detail > .stack-sm { align-items: center; text-align: center; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .detail .h1 { font-style: italic; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .detail .section > .h2 { display: flex; align-items: center; gap: 14px; font-size: 26px; font-style: italic; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .detail .section > .h2::after { content: ""; flex: 1; height: 1px; background: var(--ink); }
-:root:is([data-layout="journal"], [data-layout="zine"]) .ingredients label { border-bottom: 1px dotted var(--line-strong); }
-:root:is([data-layout="journal"], [data-layout="zine"]) .step-num { width: auto; min-width: 30px; height: auto; background: none; color: var(--ink); font-family: var(--serif); font-size: 30px; font-style: italic; line-height: 1; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .steps li { padding: 16px 4px; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .steps li.current { border-top: 2px solid var(--ink); background: none; box-shadow: none; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .steps li.current p::before { content: "Now — "; font-size: 10px; letter-spacing: var(--track); text-transform: uppercase; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .banner { border: 3px double var(--ink); background: none; }
-:root:is([data-layout="journal"], [data-layout="zine"]) :is(.box-card, .stats, .mini-card, .source, .collection-row) { border-color: var(--ink); border-width: 1px; border-radius: 0; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .cook-step { border-width: 1px; border-color: var(--ink); border-radius: 0; background: var(--surface); }
-:root:is([data-layout="journal"], [data-layout="zine"]) .cook-step p { font-family: var(--serif); font-size: 24px; }
-
-/* Community posts read like pull quotes. */
-:root:is([data-layout="journal"], [data-layout="zine"]) .post { gap: 14px; padding-bottom: 32px; border-bottom-color: var(--ink); }
-:root:is([data-layout="journal"], [data-layout="zine"]) .author .row-title { font-size: 10px; letter-spacing: var(--track); text-transform: uppercase; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .post .caption { font-family: var(--serif); font-size: 21px; line-height: 1.35; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .post .caption:not(.h3)::first-letter { float: left; margin: 4px 8px 0 0; font-size: 58px; line-height: 0.78; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .post .caption.h3 { font-size: 28px; font-style: italic; font-weight: 400; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .post .caption.h3::before { content: "“"; display: block; height: 30px; font-size: 64px; line-height: 1; }
-:root:is([data-layout="journal"], [data-layout="zine"]) :is(.sheet, .layout-menu, .toast) { border-radius: 0; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .layout-menu { border-width: 1px; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .toast { font-size: 11px; letter-spacing: var(--track); text-transform: uppercase; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .fab { border-radius: 0; }
-
-/* Phones: small-capital tabs; the current one switches to italic serif. */
-:root:is([data-layout="journal"], [data-layout="zine"]) .tab svg { display: none; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .tab { font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; }
-:root:is([data-layout="journal"], [data-layout="zine"]) .tab.is-active { font-family: var(--serif); font-size: 15px; font-style: italic; font-weight: 400; letter-spacing: 0; text-transform: none; }
-@media (max-width: 767px) {
-  :root:is([data-layout="journal"], [data-layout="zine"]) .burger-label { display: none; }
-}
-
-/* Wider screens: a centered masthead across the top instead of a sidebar. */
-@media (min-width: 768px) {
-  :root:is([data-layout="journal"], [data-layout="zine"]) body { padding-top: 72px; padding-left: 0; }
-  :root:is([data-layout="journal"], [data-layout="zine"]) body.is-focus { padding-top: 0; }
-  :root:is([data-layout="journal"], [data-layout="zine"]) .nav {
-    top: 0;
-    right: 0;
-    bottom: auto;
-    width: auto;
-    height: 72px;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 30px;
-    padding: 0 32px;
-    border-right: 0;
-    border-bottom: 1px solid var(--ink);
-  }
-  :root:is([data-layout="journal"], [data-layout="zine"]) .nav-brand { position: absolute; left: 32px; padding: 0; font-size: 30px; font-style: italic; }
-  :root:is([data-layout="journal"], [data-layout="zine"]) .tab { padding: 6px 0; border-radius: 0; background: none; font-size: 11px; }
-  :root:is([data-layout="journal"], [data-layout="zine"]) .tab.is-active { background: none; font-size: 19px; }
-  :root:is([data-layout="journal"], [data-layout="zine"]) .tab:hover { background: none; text-decoration: underline; text-underline-offset: 6px; }
-  :root:is([data-layout="journal"], [data-layout="zine"]) .burger { position: absolute; right: 20px; margin: 0; font-size: 10px; letter-spacing: var(--track); text-transform: uppercase; }
-  :root:is([data-layout="journal"], [data-layout="zine"]) .burger:hover { background: none; }
-  :root:is([data-layout="journal"], [data-layout="zine"]) .topbar { top: 72px; }
-  :root:is([data-layout="journal"], [data-layout="zine"]) body.is-focus .topbar { top: 0; }
-  :root:is([data-layout="journal"], [data-layout="zine"]) .screen { min-height: calc(100dvh - 72px); }
-  :root:is([data-layout="journal"], [data-layout="zine"]) .layout-menu { top: 80px; right: 20px; bottom: auto; left: auto; }
-  :root:is([data-layout="journal"], [data-layout="zine"]) .card:nth-child(5n + 1) { grid-column: span 2; grid-row: span 2; }
-  :root:is([data-layout="journal"], [data-layout="zine"]) .detail-cols > :first-child { top: 156px; padding: 0 32px 0 0; border: 0; border-right: 1px solid var(--ink); background: none; box-shadow: none; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  :root:is([data-layout="journal"], [data-layout="zine"])::view-transition-old(root) { animation: fade-out 0.3s ease both; }
-  :root:is([data-layout="journal"], [data-layout="zine"])::view-transition-new(root) { animation: rise-in 0.6s cubic-bezier(0.25, 0.6, 0.2, 1) both; }
-  :root:is([data-layout="journal"], [data-layout="zine"]) .entering :is(.card, .post) { animation: rise-in 0.8s cubic-bezier(0.25, 0.6, 0.2, 1) both; }
-}
-
-/* ---------- Zine: Bold and Journal mixed ----------
-   Zine gets every Bold and Journal rule above. Where they disagree Journal wins by
-   coming later, and these rules settle the cases that should lean Bold. */
-
-:root[data-layout="zine"] .page-title { font-size: 40px; font-weight: 700; }
-:root[data-layout="zine"] .h1 { font-weight: 700; }
-:root[data-layout="zine"] .btn { border-width: 2.5px; }
-:root[data-layout="zine"] input.input { border-width: 0 0 2.5px; }
-:root[data-layout="zine"] :is(.box-card, .stats, .mini-card, .source, .collection-row, .cook-step, .layout-menu) { border-width: 2.5px; }
-:root[data-layout="zine"] .chips { gap: 8px; }
-:root[data-layout="zine"] :is(.chip, .chip + .chip) { padding: 0 14px; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--surface); color: var(--ink); }
-:root[data-layout="zine"] :is(.chip.is-active, .chip:has(input:checked)) { background: var(--ink); color: var(--bg); text-decoration: none; }
-:root[data-layout="zine"] .steps li { border: 2.5px solid transparent; }
-:root[data-layout="zine"] .steps li.current { border-color: var(--ink); background: var(--ink); color: var(--bg); box-shadow: 5px 5px 0 var(--line-strong); }
-@media (min-width: 768px) {
-  :root[data-layout="zine"] .nav { border-right: 0; border-bottom-width: 2.5px; }
-  :root[data-layout="zine"] .tab { padding: 6px 12px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  :root[data-layout="zine"]::view-transition-old(root) { animation: shrink-out 0.18s ease-in both; }
-  :root[data-layout="zine"]::view-transition-new(root) { animation: spring-in 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.25) both; }
-  :root[data-layout="zine"] .entering :is(.card, .post, .cook-step, .stat) { animation: pop-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.35) both; }
-}
-
-/* ---------- Mid-Century: Americana diner signage, atomic shapes, ticket-stub cards ---------- */
-
-:root[data-layout="midcentury"] {
-  --serif: "Futura", "Avenir Next", "Century Gothic", "Trebuchet MS", system-ui, sans-serif;
-  --script: "Brush Script MT", "Snell Roundhand", "Segoe Script", cursive;
-  --radius: 18px;
-  /* A ring around signage-style buttons: a gap in the page color, then an ink line. */
-  --ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink);
-  --kidney: 22px 22px 22px 6px;
-  --starburst: polygon(50.0% 0.0%, 60.1% 12.3%, 75.0% 6.7%, 77.6% 22.4%, 93.3% 25.0%, 87.7% 39.9%, 100.0% 50.0%, 87.7% 60.1%, 93.3% 75.0%, 77.6% 77.6%, 75.0% 93.3%, 60.1% 87.7%, 50.0% 100.0%, 39.9% 87.7%, 25.0% 93.3%, 22.4% 77.6%, 6.7% 75.0%, 12.3% 60.1%, 0.0% 50.0%, 12.3% 39.9%, 6.7% 25.0%, 22.4% 22.4%, 25.0% 6.7%, 39.9% 12.3%);
-}
-/* Dotted like a 1950s laminate countertop. */
-:root[data-layout="midcentury"] body { background-image: radial-gradient(var(--line-strong) 0.8px, transparent 1.3px); background-size: 16px 16px; }
-:root[data-layout="midcentury"] :is(.page-title, .h1, .h2, .card-title) { font-family: var(--serif); font-weight: 700; }
-:root[data-layout="midcentury"] .page-title { font-size: 30px; letter-spacing: 0.08em; text-transform: uppercase; }
-:root[data-layout="midcentury"] .h1 { font-size: clamp(32px, 7.5vw, 56px); line-height: 1.05; letter-spacing: 0.01em; }
-:root[data-layout="midcentury"] :is(.display, .nav-brand) { font-family: var(--script); font-weight: 400; letter-spacing: 0; }
-:root[data-layout="midcentury"] .display { font-size: 78px; }
-:root[data-layout="midcentury"] .eyebrow { font-family: var(--script); font-size: 26px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink); }
-:root[data-layout="midcentury"] .label { font-family: var(--serif); letter-spacing: 0.06em; text-transform: uppercase; }
-:root[data-layout="midcentury"] .topbar { border-bottom: 6px double var(--ink); backdrop-filter: none; background: var(--bg); }
-:root[data-layout="midcentury"] .btn { border-width: 2px; border-radius: 999px; box-shadow: var(--ring); font-family: var(--serif); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-:root[data-layout="midcentury"] .btn-sm { font-size: 11px; }
-:root[data-layout="midcentury"] :is(.btn-text, .btn:disabled) { box-shadow: none; }
-:root[data-layout="midcentury"] .chip { font-family: var(--serif); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
-:root[data-layout="midcentury"] :is(.chip.is-active, .chip:has(input:checked)) { box-shadow: var(--ring); }
-:root[data-layout="midcentury"] :is(.pill, .card-flag, .tag, .tag-check) { border: 1.5px solid var(--ink); border-radius: 999px; font-family: var(--serif); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
-
-/* Cards are ticket stubs: a kidney-shaped outline with a dashed tear line. */
-:root[data-layout="midcentury"] .card { padding: 10px 10px 14px; border: 2px solid var(--ink); border-radius: var(--kidney); background: var(--surface); transition: transform 0.25s cubic-bezier(0.3, 0.7, 0.3, 1.3); }
-:root[data-layout="midcentury"] .card .thumb { border-radius: 14px 14px 4px 4px; }
-:root[data-layout="midcentury"] .card-title { padding-top: 10px; border-top: 2px dashed var(--ink); font-size: 16px; letter-spacing: 0.03em; text-transform: uppercase; }
-:root[data-layout="midcentury"] .card:hover { transform: rotate(-1.5deg) scale(1.02); }
-:root[data-layout="midcentury"] .card:nth-child(3n + 2):hover { transform: rotate(1.5deg) scale(1.02); }
-:root[data-layout="midcentury"] :is(.mini-card, .box-card, .source, .collection-row, .stats, .notes, .check-row, .banner, .layout-menu) { border: 2px solid var(--ink); border-radius: var(--kidney); background: var(--surface); }
-:root[data-layout="midcentury"] .post { padding: 16px; border: 2px solid var(--ink); border-radius: 26px 26px 26px 8px; background: var(--surface); }
-:root[data-layout="midcentury"] .post .mini-card { border-style: dashed; }
-:root[data-layout="midcentury"] :is(.thumb-hero, .thumb-banner) { border: 2px solid var(--ink); border-radius: 40px 40px 40px 10px; }
-:root[data-layout="midcentury"] .detail .section > .h2 { font-size: 20px; letter-spacing: 0.08em; text-transform: uppercase; }
-:root[data-layout="midcentury"] .detail .section > .h2::before { content: "★ "; font-size: 0.7em; vertical-align: 0.15em; }
-:root[data-layout="midcentury"] .step-num { background: var(--ink); color: var(--bg); box-shadow: var(--ring); font-family: var(--serif); }
-:root[data-layout="midcentury"] .steps li.current { border: 2px solid var(--ink); background: var(--surface); box-shadow: none; }
-:root[data-layout="midcentury"] .steps li.done .step-num { background: var(--surface-2); color: var(--ink); box-shadow: none; }
-:root[data-layout="midcentury"] .cook-step { border-width: 2px; border-color: var(--ink); border-radius: 26px 26px 26px 8px; }
-:root[data-layout="midcentury"] .cook-step p { font-family: var(--serif); }
-:root[data-layout="midcentury"] .amt { border: 1.5px solid var(--ink); border-radius: 999px; background: var(--surface); padding: 0 6px; }
-/* Starbursts: the add button, the big checkmark, and the welcome illustration. */
-:root[data-layout="midcentury"] :is(.fab, .big-check, .hero-art) { border-radius: 0; clip-path: var(--starburst); }
-:root[data-layout="midcentury"] .fab { width: 70px; height: 70px; transition: transform 0.3s cubic-bezier(0.3, 0.7, 0.3, 1.4); }
-:root[data-layout="midcentury"] .fab:hover { transform: rotate(30deg); }
-:root[data-layout="midcentury"] .big-check { width: 96px; height: 96px; }
-:root[data-layout="midcentury"] .hero-art { aspect-ratio: 1; flex: none; width: min(100%, 320px); min-height: 0; align-self: center; }
-:root[data-layout="midcentury"] .sheet { border-top: 6px double var(--ink); border-radius: 30px 30px 0 0; }
-:root[data-layout="midcentury"] .toast { border-radius: 999px; box-shadow: var(--ring); font-family: var(--serif); letter-spacing: 0.04em; }
-
-:root[data-layout="midcentury"] .nav { border-top: 6px double var(--ink); }
-:root[data-layout="midcentury"] :is(.tab, .burger) { font-family: var(--serif); font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-:root[data-layout="midcentury"] .tab svg { width: 32px; height: 32px; padding: 4px; border-radius: 50%; }
-:root[data-layout="midcentury"] .tab.is-active { color: var(--ink); }
-:root[data-layout="midcentury"] .tab.is-active svg { background: var(--ink); color: var(--bg); box-shadow: var(--ring); }
-@media (min-width: 768px) {
-  :root[data-layout="midcentury"] .nav { border-top: 0; border-right: 6px double var(--ink); }
-  :root[data-layout="midcentury"] .nav-brand { font-size: 44px; }
-  :root[data-layout="midcentury"] :is(.tab, .burger) { font-size: 13px; }
-  :root[data-layout="midcentury"] .tab.is-active { background: none; }
-  :root[data-layout="midcentury"] .detail-cols > :first-child { border: 2px solid var(--ink); border-radius: 26px 26px 26px 8px; box-shadow: none; }
-  :root[data-layout="midcentury"] .sheet { border: 2px solid var(--ink); border-top: 6px double var(--ink); border-radius: 30px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  :root[data-layout="midcentury"]::view-transition-old(root) { animation: fade-out 0.2s ease both; }
-  :root[data-layout="midcentury"]::view-transition-new(root) { animation: swing-in 0.5s cubic-bezier(0.3, 0.8, 0.3, 1.25) both; }
-  :root[data-layout="midcentury"] .entering :is(.card, .post, .cook-step, .stat) { animation: swing-in 0.55s cubic-bezier(0.3, 0.8, 0.3, 1.3) both; }
-  :root[data-layout="midcentury"] .big-check { animation: starburst-in 0.7s cubic-bezier(0.3, 0.8, 0.3, 1.4) both; }
-}
-@keyframes swing-in { from { opacity: 0; transform: translateY(16px) rotate(-2.5deg); } }
-@keyframes starburst-in { from { opacity: 0; transform: rotate(-90deg) scale(0.4); } }
-
-/* ---------- Bistro: a boutique French café, script menus and playful touches ---------- */
-
-:root[data-layout="bistro"] {
-  --serif: "Baskerville", "Baskerville Old Face", "Didot", ui-serif, Georgia, serif;
-  --script: "Snell Roundhand", "Apple Chancery", "Brush Script MT", cursive;
-  --chalk: "Chalkduster", "Chalkboard SE", "Bradley Hand", "Marker Felt", cursive;
+:root:is([data-layout="bistro"], [data-layout="cozy"]) {
+  --serif: "Baskerville", "Libre Baskerville", "Baskerville Old Face", ui-serif, Georgia, serif;
+  --script: "Snell Roundhand", "Pinyon Script", "Apple Chancery", cursive;
+  --chalk: "Chalkduster", "Patrick Hand", "Chalkboard SE", "Bradley Hand", cursive;
   --radius: 999px;
-  /* A wavy line, used as a mask so it takes the text color in light and dark mode. */
-  --squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='6' viewBox='0 0 20 6'%3E%3Cpath d='M0 3 Q5 0 10 3 T20 3' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E");
 }
-:root[data-layout="bistro"] :is(.page-title, .display, .nav-brand) { font-family: var(--script); font-weight: 400; letter-spacing: 0; }
-:root[data-layout="bistro"] .page-title { font-size: 40px; line-height: 1.1; }
-:root[data-layout="bistro"] .display { font-size: 72px; }
-:root[data-layout="bistro"] :is(.h1, .h2, .card-title) { font-family: var(--serif); font-weight: 400; font-style: italic; }
-:root[data-layout="bistro"] .h1 { font-size: clamp(34px, 8vw, 58px); line-height: 1.05; }
-:root[data-layout="bistro"] .eyebrow { font-family: var(--script); font-size: 28px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink); }
-:root[data-layout="bistro"] :is(.label, .group-name, .card-meta) { font-family: var(--serif); font-size: 14px; font-variant: small-caps; letter-spacing: 0.12em; text-transform: lowercase; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) :is(.page-title, .display, .nav-brand) { font-family: var(--script); font-weight: 400; letter-spacing: 0; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .page-title { font-size: 40px; line-height: 1.1; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .display { font-size: 72px; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .nav-brand { color: var(--accent); }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) :is(.h1, .h2, .card-title) { font-family: var(--serif); font-weight: 400; font-style: italic; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .h1 { font-size: clamp(34px, 8vw, 58px); line-height: 1.05; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .eyebrow { font-family: var(--script); font-size: 28px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--accent); }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) :is(.label, .group-name, .card-meta) { font-family: var(--serif); font-size: 14px; font-variant: small-caps; letter-spacing: 0.12em; text-transform: lowercase; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .group-name { color: var(--herb); }
 
-/* A striped awning with a scalloped valance across the top bar. */
-:root[data-layout="bistro"] .topbar { padding-top: 30px; border-bottom: 1px solid var(--ink); backdrop-filter: none; background: var(--bg); }
-:root[data-layout="bistro"] .topbar::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 22px;
-  background:
-    radial-gradient(circle at 9px 12px, var(--ink) 8.5px, transparent 9px) 0 0 / 36px 22px repeat-x,
-    repeating-linear-gradient(90deg, var(--ink) 0 18px, transparent 18px 36px) 0 0 / 100% 12px no-repeat;
-}
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .topbar { border-bottom: 1px solid var(--ink); backdrop-filter: none; background: var(--bg); }
 
-:root[data-layout="bistro"] .btn { border-width: 1.5px; font-family: var(--serif); font-size: 17px; font-style: italic; font-weight: 600; transition: transform 0.15s; }
-:root[data-layout="bistro"] .btn-sm { font-size: 14px; }
-:root[data-layout="bistro"] .btn:active { transform: scale(0.94); }
-:root[data-layout="bistro"] .chip { font-family: var(--serif); font-size: 15px; font-style: italic; }
-:root[data-layout="bistro"] :is(.pill, .card-flag, .tag, .tag-check) { font-family: var(--serif); font-size: 13px; font-variant: small-caps; letter-spacing: 0.08em; text-transform: lowercase; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .btn { border-width: 1.5px; font-family: var(--serif); font-size: 17px; font-style: italic; font-weight: 600; transition: transform 0.15s, background 0.15s; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .btn-sm { font-size: 14px; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .btn:active { transform: scale(0.94); }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .btn.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .chip { font-family: var(--serif); font-size: 15px; font-style: italic; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) :is(.chip.is-active, .chip:has(input:checked)) { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) :is(.pill, .card-flag, .tag, .tag-check) { font-family: var(--serif); font-size: 13px; font-variant: small-caps; letter-spacing: 0.08em; text-transform: lowercase; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .input:focus { border-color: var(--accent); }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .seg { border-color: var(--ink); }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .seg > .is-active { background: var(--accent); color: var(--accent-ink); }
 
-/* Recipe cards are framed like menu cards. */
-:root[data-layout="bistro"] .card { align-items: center; padding: 12px 12px 18px; border: 1px solid var(--ink); outline: 1px solid var(--ink); outline-offset: -6px; background: var(--surface); text-align: center; }
-:root[data-layout="bistro"] .card-title { font-size: 19px; }
-:root[data-layout="bistro"] .card-meta::before { content: "— "; }
-:root[data-layout="bistro"] .card-meta::after { content: " —"; }
-:root[data-layout="bistro"] :is(.box-card, .mini-card, .source, .collection-row, .stats, .notes) { border-radius: 4px; border-color: var(--ink); }
-:root[data-layout="bistro"] .banner { border: 3px double var(--ink); border-radius: 4px; background: none; font-family: var(--serif); font-style: italic; }
-:root[data-layout="bistro"] .post .author .row-title { font-family: var(--script); font-size: 24px; font-weight: 400; }
-:root[data-layout="bistro"] .post .caption { font-family: var(--serif); font-size: 18px; font-style: italic; }
-:root[data-layout="bistro"] .detail .section > .h2 { font-family: var(--script); font-size: 34px; font-style: normal; }
-:root[data-layout="bistro"] .detail .section > .h2::before { content: "~ "; }
-:root[data-layout="bistro"] .detail .section > .h2::after { content: " ~"; }
+/* Recipe cards are framed like menu cards: an ink rule with a rouge one inside it. */
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .card { align-items: center; padding: 12px 12px 18px; border: 1px solid var(--ink); outline: 1px solid var(--accent); outline-offset: -6px; background: var(--surface); text-align: center; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .card-title { font-size: 19px; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .card-meta::before { content: "— "; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .card-meta::after { content: " —"; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .thumb::before { font-family: var(--script); font-style: normal; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) :is(.box-card, .mini-card, .stats, .notes) { border-radius: 4px; border-color: var(--ink); }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .notes { background: var(--herb-soft); }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .banner { border: 3px double var(--accent); border-radius: 4px; background: var(--accent-soft); font-family: var(--serif); font-style: italic; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .post .author .row-title { font-family: var(--script); font-size: 24px; font-weight: 400; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .post .caption { font-family: var(--serif); font-size: 18px; font-style: italic; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .detail .section > .h2 { font-family: var(--script); font-size: 34px; font-style: normal; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .detail .section > .h2::before { content: "~ "; color: var(--accent); }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .detail .section > .h2::after { content: " ~"; color: var(--accent); }
 
 /* Steps numbered I, II, III, with a "fait!" stamp when done. */
-:root[data-layout="bistro"] #steps { counter-reset: etape; }
-:root[data-layout="bistro"] .steps li { position: relative; border-radius: 4px; counter-increment: etape; }
-:root[data-layout="bistro"] .steps li .step-num { width: auto; min-width: 32px; background: none; color: var(--ink); font-size: 0; }
-:root[data-layout="bistro"] .steps li .step-num::before { content: counter(etape, upper-roman) "."; font-family: var(--serif); font-size: 19px; font-style: italic; }
-:root[data-layout="bistro"] .steps li.done .step-num::after { content: none; }
-:root[data-layout="bistro"] .steps li.done::after { content: "fait!"; position: absolute; top: 4px; right: 10px; font-family: var(--script); font-size: 24px; transform: rotate(-10deg); }
-:root[data-layout="bistro"] .steps li.current { border-color: var(--ink); background: var(--surface); box-shadow: none; }
-:root[data-layout="bistro"] .amt { border-bottom: 1px solid var(--ink); border-radius: 0; background: none; font-style: italic; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) #steps { counter-reset: etape; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .steps li { position: relative; border-radius: 4px; counter-increment: etape; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .steps li .step-num { width: auto; min-width: 32px; background: none; color: var(--accent); font-size: 0; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .steps li .step-num::before { content: counter(etape, upper-roman) "."; font-family: var(--serif); font-size: 19px; font-style: italic; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .steps li.done .step-num::after { content: none; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .steps li.done { padding-right: 64px; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .steps li.done::after { content: "fait!"; position: absolute; top: 4px; right: 10px; color: var(--accent); font-family: var(--script); font-size: 24px; transform: rotate(-10deg); }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .steps li.current { border-color: var(--accent); background: var(--surface); box-shadow: none; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .amt { border-bottom: 1px solid var(--accent); border-radius: 0; background: none; font-style: italic; }
 
-/* The welcome screen and cook mode become a chalkboard menu. */
-:root[data-layout="bistro"] :is(.cook, .screen:has(.hero-art)) {
-  --bg: #161616;
-  --surface: #1c1c1c;
-  --surface-2: #2c2c2c;
-  --ink: #f2f2f2;
-  --ink-soft: #b8b8b8;
-  --line: #3a3a3a;
-  --line-strong: #6a6a6a;
-  --accent: #f2f2f2;
-  --accent-ink: #161616;
-  --accent-soft: #2c2c2c;
-  --herb: #f2f2f2;
-  --herb-soft: #2c2c2c;
+/* The welcome screen and cook mode become a chalkboard, the day's menu, in the
+   palette's dark colors whatever the theme. */
+:root:is([data-layout="bistro"], [data-layout="cozy"]) :is(.cook, .screen:has(.hero-art)) {
+  --bg: #1b1613;
+  --surface: #25201b;
+  --surface-2: #312923;
+  --ink: #f3ebe0;
+  --ink-soft: #b3a594;
+  --line: #362e27;
+  --line-strong: #7d7064;
+  --accent: #f08b70;
+  --accent-ink: #1b1613;
+  --accent-soft: #3b2420;
+  --herb: #6f8f4e;
+  --herb-soft: #263022;
+  --brass: #f0c47a;
   background: var(--bg);
   color: var(--ink);
 }
-:root[data-layout="bistro"] .cook .cook-step { border: 1.5px dashed var(--line-strong); border-radius: 6px; background: transparent; }
-:root[data-layout="bistro"] .cook :is(.cook-step p, .step-num, .page-title, .display) { font-family: var(--chalk); }
-:root[data-layout="bistro"] .cook .cook-step p { font-size: 22px; }
-:root[data-layout="bistro"] .cook .step-num { border: 1.5px solid var(--ink); background: none; color: var(--ink); }
-:root[data-layout="bistro"] .screen:has(.hero-art) .display { font-family: var(--chalk); font-size: 56px; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .cook .cook-step { border: 1.5px dashed var(--line-strong); border-radius: 6px; background: transparent; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .cook :is(.cook-step p, .step-num, .page-title, .display) { font-family: var(--chalk); }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .cook .cook-step p { font-size: 22px; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .cook .step-num { border: 1.5px solid var(--accent); background: none; color: var(--accent); }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .cook .cook-step b { background: none; color: var(--accent); }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .screen:has(.hero-art) .display { font-family: var(--chalk); font-size: 56px; }
 
-/* Tabs: the current one gets a moving squiggle underline. */
-:root[data-layout="bistro"] :is(.tab, .burger) { position: relative; font-family: var(--serif); font-size: 13px; font-style: italic; }
-:root[data-layout="bistro"] .tab.is-active { color: var(--ink); }
-:root[data-layout="bistro"] .tab.is-active::after {
-  content: "";
-  position: absolute;
-  bottom: 6px;
-  left: 22%;
-  right: 22%;
-  height: 6px;
-  background: currentColor;
-  -webkit-mask: var(--squiggle) 0 50% / 20px 6px repeat-x;
-  mask: var(--squiggle) 0 50% / 20px 6px repeat-x;
-}
+/* Everything reads in Baskerville, like a printed menu. Only the e-ink simulator keeps
+   its own sans, because it stands in for real hardware. */
+:root:is([data-layout="bistro"], [data-layout="cozy"]) body { font-family: var(--serif); font-size: 17px; }
+/* Baskerville's small letters run short, so small text steps up a size to stay readable. */
+:root:is([data-layout="bistro"], [data-layout="cozy"]) :is(.small, .hint) { font-size: 15px; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .row-sub { font-size: 14px; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .list-row { font-size: 16px; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .pad.narrow { gap: 24px; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .h3 { font-family: var(--serif); font-size: 21px; font-style: italic; font-weight: 400; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .topbar-title { font-size: 19px; font-style: italic; font-weight: 400; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .link { font-style: italic; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .input::placeholder { font-style: italic; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .toast { font-style: italic; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .stat > span { font-variant: small-caps; letter-spacing: 0.1em; text-transform: lowercase; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) :is(.avatar, .shape-circle:not(.shape-dashed)) { background: var(--accent-soft); color: var(--accent); font-family: var(--serif); font-style: italic; font-weight: 400; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .avatar.is-you { background: var(--accent); color: var(--accent-ink); }
+
+/* A menu needs no icons, so the plain squares standing in for emoji are left out. */
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .shape:not(.shape-circle, .shape-dashed) { display: none; }
+
+/* Boxes holding a few lines of text get small corners; the pill shape is for buttons. */
+:root:is([data-layout="bistro"], [data-layout="cozy"]) :is(.callout, .check-row, .dropzone, .source-option, .unsure) { border-radius: 6px; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .skel-card { border-radius: 0; }
+
+/* Recipe pictures sit on oval plates. A recipe page without a photo gets one round plate. */
+:root:is([data-layout="bistro"], [data-layout="cozy"]) :is(.thumb-card, .big-emoji) { border-radius: 50%; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .thumb-hero:not(:has(img)) { align-self: center; width: 168px; height: 168px; border-radius: 50%; }
+
+/* A recipe opens like a menu: its title, times and description centered. Where it
+   came from and its collection are ruled lines, not boxes. */
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .detail > .stack-sm { align-items: center; text-align: center; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .detail > .stack-sm > .row-wrap { justify-content: center; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .detail > .stack-sm > .lead { max-width: 60ch; font-size: 18px; font-style: italic; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) :is(.source, .collection-row) { padding-inline: 0; border-width: 1px 0; border-color: var(--line-strong); border-radius: 0; background: none; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .source + .collection-row { border-top: 0; }
+
+/* Tabs and the layout menu: italic serif, the current one in tomato. */
+:root:is([data-layout="bistro"], [data-layout="cozy"]) :is(.tab, .burger) { position: relative; font-family: var(--serif); font-size: 13px; font-style: italic; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .tab.is-active { color: var(--accent); font-weight: 700; }
+/* The layout picker: a small card with square corners. */
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .layout-menu { border-color: var(--ink); border-radius: 4px; box-shadow: none; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .layout-pick { border-radius: 4px; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .layout-pick .row-title { font-style: italic; }
+
 @media (min-width: 768px) {
-  :root[data-layout="bistro"] .topbar { padding-top: 34px; }
-  :root[data-layout="bistro"] .nav-brand { font-size: 40px; }
-  :root[data-layout="bistro"] :is(.tab, .burger) { font-size: 17px; }
-  :root[data-layout="bistro"] .tab.is-active { background: none; }
-  :root[data-layout="bistro"] .tab.is-active::after { bottom: 2px; left: 48px; right: auto; width: 90px; }
-  :root[data-layout="bistro"] .detail-cols > :first-child { border: 1px solid var(--ink); outline: 1px solid var(--ink); outline-offset: -6px; border-radius: 0; box-shadow: none; }
+  :root:is([data-layout="bistro"], [data-layout="cozy"]) .nav-brand { font-size: 40px; }
+  :root:is([data-layout="bistro"], [data-layout="cozy"]) :is(.tab, .burger) { font-size: 17px; }
+  :root:is([data-layout="bistro"], [data-layout="cozy"]) :is(.tab, .burger):hover { background: none; color: var(--ink); }
+  :root:is([data-layout="bistro"], [data-layout="cozy"]) .tab.is-active { background: none; color: var(--accent); }
+  :root:is([data-layout="bistro"], [data-layout="cozy"]) .detail-cols > :first-child { border: 1px solid var(--ink); outline: 1px solid var(--accent); outline-offset: -6px; border-radius: 0; box-shadow: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-layout="bistro"] :is(.btn, .card, .chip):hover { animation: wiggle 0.45s ease-in-out; }
-  :root[data-layout="bistro"] .tab.is-active::after { animation: squiggle 1.4s linear infinite; }
-  :root[data-layout="bistro"] .steps li.done::after { animation: stamp 0.35s cubic-bezier(0.3, 0.8, 0.3, 1.6) both; }
-  :root[data-layout="bistro"]::view-transition-old(root) { animation: fade-out 0.2s ease both; }
-  :root[data-layout="bistro"]::view-transition-new(root) { animation: menu-turn 0.5s cubic-bezier(0.25, 0.7, 0.25, 1) both; }
-  :root[data-layout="bistro"] .entering :is(.card, .post, .cook-step, .stat) { animation: place-card 0.55s cubic-bezier(0.3, 0.8, 0.3, 1.2) both; }
+  :root:is([data-layout="bistro"], [data-layout="cozy"]) :is(.btn, .card, .chip):hover { animation: wiggle 0.45s ease-in-out; }
+  :root:is([data-layout="bistro"], [data-layout="cozy"]) .tab:hover svg { animation: wiggle 0.45s ease-in-out; }
+  :root:is([data-layout="bistro"], [data-layout="cozy"]) .steps li.done::after { animation: stamp 0.35s cubic-bezier(0.3, 0.8, 0.3, 1.6) both; }
+  :root:is([data-layout="bistro"], [data-layout="cozy"])::view-transition-old(root) { animation: fade-out 0.2s ease both; }
+  :root:is([data-layout="bistro"], [data-layout="cozy"])::view-transition-new(root) { animation: menu-turn 0.5s cubic-bezier(0.25, 0.7, 0.25, 1) both; }
+  :root:is([data-layout="bistro"], [data-layout="cozy"]) .entering :is(.card, .post, .cook-step, .stat) { animation: place-card 0.55s cubic-bezier(0.3, 0.8, 0.3, 1.2) both; }
 }
 @keyframes wiggle { 25% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.3deg); } 75% { transform: rotate(-0.6deg); } }
-@keyframes squiggle { to { -webkit-mask-position: 20px 50%; mask-position: 20px 50%; } }
 @keyframes stamp { from { opacity: 0; transform: rotate(-30deg) scale(1.8); } }
 @keyframes menu-turn { from { opacity: 0; transform: perspective(1200px) rotateY(-10deg) translateX(24px); transform-origin: left center; } }
 @keyframes place-card { from { opacity: 0; transform: translateY(-14px) rotate(-3deg); } }
+
+/* ---------- Bistro's Community: a lifestyle-magazine column ----------
+   A centered title, filters as small capitals between hairlines, bylines in
+   tracked small caps, captions with a rouge drop cap, questions as pull quotes,
+   and recipes in plain square boxes. */
+
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community .page-title { text-align: center; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community .feed-note { font-family: var(--serif); font-style: italic; text-align: center; }
+
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community .chips { gap: 0; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community .chip { min-height: 30px; padding: 0 14px; border: 0; border-radius: 0; background: none; color: var(--ink-soft); font-size: 15px; font-style: normal; font-variant: small-caps; letter-spacing: 0.14em; text-transform: lowercase; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community .chip + .chip { border-left: 1px solid var(--line-strong); }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community .chip.is-active { background: none; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community .chip:hover { color: var(--ink); }
+
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community .posts { gap: 36px; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community .post { gap: 16px; padding-bottom: 36px; border-bottom: 1px solid var(--ink); }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community .post:last-child { border-bottom: 0; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community .author .row-title { font-family: var(--serif); font-size: 15px; font-weight: 700; font-variant: small-caps; letter-spacing: 0.16em; text-transform: lowercase; }
+
+/* Captions read like the start of a story. */
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community :is(.post, #post) > .caption { font-family: var(--serif); font-size: 21px; font-style: normal; line-height: 1.45; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community :is(.post, #post) > .caption:not(.h3)::first-letter { float: left; margin: 7px 10px 0 0; color: var(--accent); font-size: 62px; line-height: 0.78; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community :is(.post, #post) > .caption.h3 { font-size: 27px; font-style: italic; font-weight: 400; line-height: 1.3; text-align: center; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community :is(.post, #post) > .caption.h3::before { content: "“"; display: block; height: 34px; color: var(--accent); font-size: 68px; line-height: 1; }
+
+/* Photos as plain rectangles, recipes in square boxes with an italic title. */
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community :is(.post, #post) > a > .thumb-card,
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community #post > .thumb-card { border-radius: 2px; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community :is(.mini-card, .box-card, .stats) { border: 1px solid var(--ink); border-radius: 0; background: var(--surface); }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community :is(.mini-card, .box-card) .row-title { font-family: var(--serif); font-size: 18px; font-style: italic; font-weight: 400; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community :is(.mini-card, .box-card) .thumb { border-radius: 2px; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community :is(.pill, .tag-check) { min-height: 0; padding: 2px 10px; border: 1px solid currentColor; border-radius: 999px; background: none; color: var(--ink); font-size: 12px; letter-spacing: 0.14em; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community .tag-check { color: var(--accent); }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community .btn { border-width: 1px; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community .btn:not(.btn-primary, .btn-text, .is-on):hover { background: var(--ink); color: var(--bg); }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community .comments .caption { font-family: var(--serif); }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community .comments a.strong { font-family: var(--serif); font-variant: small-caps; letter-spacing: 0.12em; text-transform: lowercase; }
+
+/* A person's recipes as a small mosaic, the first one large. */
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community .thumbs { gap: 12px; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community .thumbs .thumb { border-radius: 2px; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community .thumbs .thumb-link:first-child:not(:only-child) { grid-column: span 2; grid-row: span 2; }
+:root:is([data-layout="bistro"], [data-layout="cozy"]) .community .thumbs .thumb-link .strong { font-family: var(--serif); font-style: italic; font-weight: 400; }

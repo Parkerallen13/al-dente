@@ -1,7 +1,7 @@
 // Community: the feed, a post with comments, writing a post, and finding communities.
 import {
   app, state, api, refreshLibrary, loadCommunities, communityNames, saveProfile, navigate, esc, toast, plural, ago,
-  openSheet, confirmDialog, thumbHtml, avatar, stars, dietaryFlags, dietaryBanner,
+  openSheet, confirmDialog, thumbHtml, avatar, stars, dietaryFlags, dietaryBanner, isLayout, downscaleImage,
 } from "./core.js";
 import { timePills, recipeBodyHtml, wireRecipeBody } from "./recipe.js";
 
@@ -20,20 +20,20 @@ export async function renderFeed() {
   const mine = communities.filter((c) => joined().includes(c.id));
 
   app.innerHTML = `
-    <section class="screen">
+    <section class="screen community">
       <header class="topbar">
         <h1 class="page-title grow">Community</h1>
-        <a class="btn btn-sm btn-primary wide-only" href="/community/new" data-link>+ New post</a>
+        <a class="btn btn-sm btn-primary wide-only" href="/community/new" data-link data-edit>+ New post</a>
       </header>
       <div class="chips chips-top narrow" role="group" aria-label="Communities">
         ${[{ id: "all", name: "All" }, ...mine].map((c) => `<button class="chip ${c.id === state.community ? "is-active" : ""}" type="button" data-community="${esc(c.id)}" aria-pressed="${c.id === state.community}">${esc(c.name)}</button>`).join("")}
-        <a class="chip chip-dashed" href="/community/find" data-link>+ Find communities</a>
+        <a class="chip chip-dashed" href="/community/find" data-link data-edit>+ Find communities</a>
       </div>
       <div class="pad pad-fab narrow">
-        <p class="small muted">Posts are kept on this computer for now. The ones marked Sample are examples.</p>
+        <p class="small muted feed-note">${state.editor ? "Posts are kept on this computer for now. The ones marked Sample are examples." : "The posts marked Sample are examples."}</p>
         <div class="posts" id="posts"></div>
       </div>
-      <a class="fab narrow-only" href="/community/new" data-link aria-label="New post">+</a>
+      <a class="fab narrow-only" href="/community/new" data-link aria-label="New post" data-edit>+</a>
     </section>`;
 
   const draw = () => {
@@ -41,8 +41,8 @@ export async function renderFeed() {
     document.getElementById("posts").innerHTML =
       shown.map((p) => postHtml(p, names)).join("") ||
       (mine.length
-        ? `<div class="center-stack"><p class="muted">No posts here yet. Be the first.</p><a class="btn btn-primary" href="/community/new" data-link>+ New post</a></div>`
-        : `<div class="center-stack"><p class="muted">Join a community to see what people are cooking.</p><a class="btn btn-primary" href="/community/find" data-link>Find communities</a></div>`);
+        ? `<div class="center-stack"><p class="muted">No posts here yet.<span data-edit> Be the first.</span></p><a class="btn btn-primary" href="/community/new" data-link data-edit>+ New post</a></div>`
+        : `<div class="center-stack"><p class="muted">${state.editor ? "Join a community to see what people are cooking." : "No posts yet."}</p><a class="btn btn-primary" href="/community/find" data-link data-edit>Find communities</a></div>`);
   };
   draw();
 
@@ -59,15 +59,16 @@ export async function renderFeed() {
   document.getElementById("posts").addEventListener("click", (e) => postActions(e, posts, names));
 }
 
-function postHtml(post, names) {
-  return `<article class="post">
+export function postHtml(post, names) {
+  return `<article class="post ${post.kind ? `post-${esc(post.kind)}` : ""}">
     ${postHead(post, names)}
-    ${post.recipe?.image ? `<a href="/community/post/${post.id}" data-link>${thumbHtml(post.recipe, "card")}</a>` : ""}
+    ${post.photo ? `<a class="post-photo" href="/community/post/${post.id}" data-link><img src="${esc(post.photo)}" alt="${esc(post.recipe?.title ? `${post.author.name}'s ${post.recipe.title}` : `What ${post.author.name} cooked`)}"></a>`
+      : post.recipe?.image ? `<a href="/community/post/${post.id}" data-link>${thumbHtml(post.recipe, "card")}</a>` : ""}
     ${postBody(post)}
     ${post.recipe ? recipeMini(post) : ""}
     <div class="row">
       ${likeButton(post)}
-      <a class="btn btn-sm" href="/community/post/${post.id}" data-link>${post.kind === "question" ? "Answers" : "Comments"}${post.comments.length ? ` · ${post.comments.length}` : ""}</a>
+      <a class="btn btn-sm" href="/community/post/${post.id}" data-link>${post.kind === "question" ? "Replies" : "Comments"}${post.comments.length ? ` · ${post.comments.length}` : ""}</a>
     </div>
   </article>`;
 }
@@ -82,13 +83,13 @@ function postHead(post, names, extra = "") {
 
 function postBody(post) {
   const kind =
-    post.kind === "question" ? `<span class="pill self-start">Question</span>`
-    : post.kind === "made" ? `<div class="row"><span class="pill">Made it</span>${stars(post.rating)}</div>`
+    post.kind === "made" ? `<div class="row"><span class="pill">Made it</span>${stars(post.rating)}</div>`
     : "";
   return `${kind}${post.caption ? `<p class="caption ${post.kind === "question" ? "h3" : ""}">${esc(post.caption)}</p>` : ""}`;
 }
 
 function likeButton(post) {
+  if (!state.editor) return `<span class="like-count small" aria-label="${plural(post.likes, "like")}">♡ ${post.likes}</span>`;
   return `<button class="btn btn-sm ${post.liked ? "is-on" : ""}" type="button" data-like="${post.id}" aria-pressed="${post.liked}" aria-label="${post.liked ? "Unlike" : "Like"}, ${post.likes} likes">${post.liked ? "♥" : "♡"} ${post.likes}</button>`;
 }
 
@@ -107,11 +108,12 @@ function saveButton(post, { big = false } = {}) {
   const own = post.author.you ? state.recipes.find((r) => r.id === post.recipeId) : null;
   const copy = state.recipes.find((r) => r.source?.postId === post.id);
   const size = big ? "" : "btn-sm";
-  if (own || copy) return `<a class="btn ${size}" href="/recipe/${(own || copy).id}" data-link>${own ? "Open" : "Saved ✓"}</a>`;
+  if (own || copy) return `<a class="btn ${size}" href="/recipe/${(own || copy).id}" data-link>${own || !state.editor ? "Open" : "Saved ✓"}</a>`;
+  if (!state.editor) return "";
   return `<button class="btn ${size} ${big ? "btn-primary" : ""}" type="button" data-save="${post.id}">${big ? "Save to Library" : "Save"}</button>`;
 }
 
-async function postActions(e, posts, names) {
+export async function postActions(e, posts, names) {
   const button = e.target.closest("[data-like], [data-save]");
   if (!button) return;
   const post = posts.find((p) => p.id === (button.dataset.like ?? button.dataset.save));
@@ -145,11 +147,11 @@ export async function renderPost(id) {
   const flags = r ? dietaryFlags(r) : [];
 
   app.innerHTML = `
-    <section class="screen">
+    <section class="screen community">
       <header class="topbar"><a class="link" href="/community" data-link>‹ Community</a><div class="topbar-title">${esc(names[post.community] ?? "")}</div></header>
       <div class="pad narrow" id="post">
-        ${postHead(post, names, post.author.you ? `<button class="u small danger" type="button" id="delete-post">Delete</button>` : "")}
-        ${r?.image ? thumbHtml(r, "card") : ""}
+        ${postHead(post, names, post.author.you ? `<button class="u small danger" type="button" id="delete-post" data-edit>Delete</button>` : "")}
+        ${post.photo ? `<div class="post-photo"><img src="${esc(post.photo)}" alt="${esc(r?.title ? `${post.author.name}'s ${r.title}` : `What ${post.author.name} cooked`)}"></div>` : r?.image ? thumbHtml(r, "card") : ""}
         ${postBody(post)}
         ${r ? `<div class="box-card">
           <a class="mini-link" href="/community/post/${post.id}/recipe" data-link>${thumbHtml(r, "md")}<span class="row-text grow"><span class="row-title">${esc(r.title)}</span><span class="row-sub">${[r.yield, r.totalTime].filter(Boolean).map(esc).join(" · ")}</span></span><span class="chev" aria-hidden="true">›</span></a>
@@ -159,17 +161,19 @@ export async function renderPost(id) {
           <a class="btn" href="/community/post/${post.id}/recipe" data-link>See the full recipe</a>
           ${saveButton(post, { big: true })}
         </div>` : ""}
-        <div class="row">${likeButton(post)}<span class="small muted">${plural(post.comments.length, post.kind === "question" ? "answer" : "comment")}</span></div>
+        <div class="row">${likeButton(post)}<span class="small muted">${plural(post.comments.length, post.kind === "question" ? "reply" : "comment")}</span></div>
         <section class="section">
-          <h2 class="h3">${post.kind === "question" ? "Answers" : "Comments"}</h2>
+          <h2 class="h3">${post.kind === "question" ? "Replies" : "Comments"}</h2>
           ${post.comments.length ? `<ul class="comments">${post.comments.map((c) => `<li><a href="${authorHref(c.author)}" data-link aria-label="${esc(c.author.name)}'s profile">${avatar(c.author, "sm")}</a>
-            <span class="row-text grow"><span class="small"><a class="strong" href="${authorHref(c.author)}" data-link>${esc(c.author.name)}</a>${c.author.name === post.author.name ? " · Author" : ""} · ${ago(c.createdAt)}</span><p class="caption">${esc(c.text)}</p></span></li>`).join("")}</ul>`
-          : `<p class="muted">Nothing yet. Start the conversation.</p>`}
+            <span class="row-text grow"><span class="small"><a class="strong" href="${authorHref(c.author)}" data-link>${esc(c.author.name)}</a>${c.author.name === post.author.name ? " · Author" : ""} · ${ago(c.createdAt)}</span>${c.text ? `<p class="caption">${esc(c.text)}</p>` : ""}${c.photo ? `<span class="post-photo comment-photo"><img src="${esc(c.photo)}" alt="${esc(c.author.name)}'s photo" loading="lazy"></span>` : ""}</span></li>`).join("")}</ul>`
+          : `<p class="muted">Nothing yet.<span data-edit> Start the conversation.</span></p>`}
         </section>
       </div>
-      <form class="composer" id="comment-form">
-        <input class="input grow" name="text" placeholder="${post.kind === "question" ? "Add an answer" : "Add a comment"}" aria-label="Add a comment" maxlength="1000" autocomplete="off" required>
+      <form class="composer" id="comment-form" data-edit>
+        <label class="btn comment-photo-pick" aria-label="Add a photo"><span aria-hidden="true">📷</span><input type="file" accept="image/*" id="comment-photo-file" hidden></label>
+        <input class="input grow" name="text" placeholder="${post.kind === "question" ? "Add a reply" : "Add a comment"}" aria-label="Add a comment" maxlength="1000" autocomplete="off">
         <button class="btn btn-primary" type="submit">Post</button>
+        <span class="comment-photo-preview" id="comment-photo-preview" hidden><img alt="Your photo"><button class="u small" type="button" id="comment-photo-remove">Remove</button></span>
       </form>
     </section>`;
 
@@ -181,19 +185,38 @@ export async function renderPost(id) {
     navigate("/community");
   });
 
+  // A comment can carry a photo, shrunk in the browser first.
+  let photo = null;
+  const preview = document.getElementById("comment-photo-preview");
+  document.getElementById("comment-photo-file").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      photo = await downscaleImage(file, 1000, 0.8);
+      preview.querySelector("img").src = photo;
+      preview.hidden = false;
+    } catch (err) {
+      toast(err.message);
+    }
+  });
+  document.getElementById("comment-photo-remove").addEventListener("click", () => {
+    photo = null;
+    preview.hidden = true;
+  });
+
   const form = document.getElementById("comment-form");
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const text = form.elements.text.value.trim();
-    if (!text) return;
-    form.querySelector("button").disabled = true;
+    if (!text && !photo) return;
+    form.querySelector('[type="submit"]').disabled = true;
     try {
-      await api(`/api/community/posts/${post.id}/comments`, { method: "POST", body: { text } });
+      await api(`/api/community/posts/${post.id}/comments`, { method: "POST", body: { text, photo } });
       await renderPost(id);
       window.scrollTo(0, document.body.scrollHeight);
     } catch (err) {
       toast(err.message);
-      form.querySelector("button").disabled = false;
+      form.querySelector('[type="submit"]').disabled = false;
     }
   });
 }
@@ -213,7 +236,7 @@ export async function renderNewPost() {
     <form class="screen" id="post-form">
       <header class="topbar">
         <a class="link" href="/community" data-link>Cancel</a>
-        <div class="topbar-title center">New post</div>
+        <div class="topbar-title center">Share</div>
         <button class="link strong" type="submit">Post</button>
       </header>
       <div class="pad narrow">
@@ -221,9 +244,12 @@ export async function renderNewPost() {
           ${mine.map((c) => `<label class="chip"><input type="radio" name="community" value="${esc(c.id)}" ${c.id === preselected ? "checked" : ""}>${esc(c.name)}</label>`).join("")}
         </div></div>
         <div class="field"><span class="label">Recipe</span><div id="picked"></div></div>
-        <label class="check-row"><input type="checkbox" name="made" ${params.get("made") ? "checked" : ""}><span>I made this</span></label>
+        <div class="field"><span class="label">Photo of what you cooked</span>
+          <label class="btn self-start" id="photo-pick">Add a photo<input type="file" accept="image/*" id="post-photo" hidden></label>
+          <div class="post-photo" id="photo-preview" hidden><img alt="Your photo"><button class="u small" type="button" id="photo-remove">Remove</button></div></div>
+        ${params.get("made") ? `<input type="hidden" name="made" value="1">` : ""}
         <label class="field"><span class="label">Caption</span>
-          <textarea class="input" name="caption" rows="4" maxlength="2000" placeholder="A tip, a swap, how it turned out, or a question"></textarea></label>
+          <textarea class="input" name="caption" rows="4" maxlength="2000" placeholder="What you cooked, a tip, a swap, a hot take: anything cooking-related"></textarea></label>
         <p class="hint">Posts are kept on this computer. Sharing with other people needs accounts, which Al Dente doesn't have yet. Your private notes on a recipe aren't shared.</p>
         <button class="btn btn-primary" type="submit">Post</button>
       </div>
@@ -254,22 +280,43 @@ export async function renderNewPost() {
     });
   });
 
+  // The photo is shrunk in the browser first, so posts stay quick to load.
+  let photo = null;
+  const preview = document.getElementById("photo-preview");
+  document.getElementById("post-photo").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      photo = await downscaleImage(file, 1200, 0.82);
+      preview.querySelector("img").src = photo;
+      preview.hidden = false;
+      document.getElementById("photo-pick").hidden = true;
+    } catch (err) {
+      toast(err.message);
+    }
+  });
+  document.getElementById("photo-remove").addEventListener("click", () => {
+    photo = null;
+    preview.hidden = true;
+    document.getElementById("photo-pick").hidden = false;
+  });
+
   const form = document.getElementById("post-form");
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = new FormData(form);
     const caption = f.get("caption").trim();
-    if (!caption && !picked) return toast("Add a caption or a recipe.");
+    if (!caption && !picked && !photo) return toast("Add a caption, a photo or a recipe.");
     const buttons = form.querySelectorAll('[type="submit"]');
     buttons.forEach((b) => { b.disabled = true; });
     try {
       await api("/api/community/posts", {
         method: "POST",
-        body: { community: f.get("community"), caption, recipeId: picked?.id ?? null, made: f.has("made") },
+        body: { community: f.get("community"), caption, recipeId: picked?.id ?? null, made: f.has("made"), photo },
       });
       state.community = "all";
-      toast("Posted");
-      navigate("/community");
+      toast("Shared. Chef's kiss.");
+      navigate(isLayout("cozy") ? "/" : "/community");
     } catch (err) {
       toast(err.message);
       buttons.forEach((b) => { b.disabled = false; });
@@ -277,29 +324,44 @@ export async function renderNewPost() {
   });
 }
 
+// Search the groups, near you first, and join or leave any of them.
 export async function renderFindCommunities() {
   const { communities, posts } = await api("/api/community");
   state.communities = communities;
-  const draw = () => {
-    document.getElementById("communities").innerHTML = communities
-      .map((c) => {
-        const count = posts.filter((p) => p.community === c.id).length;
-        const isIn = joined().includes(c.id);
-        return `<div class="list-row"><span class="shape shape-circle" aria-hidden="true">${esc(c.name[0])}</span>
-          <span class="row-text grow"><span class="row-title">${esc(c.name)}</span><span class="row-sub">${plural(count, "post")}</span></span>
-          <button class="btn btn-sm ${isIn ? "is-on" : "btn-primary"}" type="button" data-join="${esc(c.id)}" aria-pressed="${isIn}">${isIn ? "Joined ✓" : "Join"}</button></div>`;
-      })
-      .join("");
+  let q = "";
+  const row = (c) => {
+    const count = posts.filter((p) => p.community === c.id).length;
+    const isIn = joined().includes(c.id);
+    // Local groups name their neighborhood; nobody's distance is shown.
+    const where = c.area ?? "";
+    return `<div class="list-row"><span class="shape shape-circle" aria-hidden="true">${esc(c.name[0])}</span>
+      <span class="row-text grow"><span class="row-title">${esc(c.name)}</span>
+        <span class="row-sub">${esc(c.about ?? "")}</span>
+        <span class="row-sub">${[where, plural(c.members ?? 0, "member"), count ? plural(count, "post") : ""].filter(Boolean).map(esc).join(" · ")}</span></span>
+      <button class="btn btn-sm ${isIn ? "is-on" : "btn-primary"}" type="button" data-join="${esc(c.id)}" aria-pressed="${isIn}">${isIn ? "Joined ✓" : "Join"}</button></div>`;
   };
+  const draw = () => {
+    const hits = communities.filter((c) => !q || `${c.name} ${c.about ?? ""}`.toLowerCase().includes(q));
+    const sorted = [...hits].sort((a, b) => (a.distance ?? 99) - (b.distance ?? 99));
+    document.getElementById("communities").innerHTML = sorted.length ? `<div class="list">${sorted.map(row).join("")}</div>` : `<p class="muted">No groups match “${esc(q)}”.</p>`;
+  };
+  // In Cozy you come here from Profile, so that's where back goes.
+  const cozy = isLayout("cozy");
   app.innerHTML = `
-    <section class="screen">
-      <header class="topbar"><a class="link" href="/community" data-link>‹ Community</a><div class="topbar-title">Find communities</div></header>
+    <section class="screen community">
+      <header class="topbar"><a class="link" href="${cozy ? "/profile" : "/community"}" data-link>‹ ${cozy ? "Profile" : "Community"}</a><div class="topbar-title">Find groups</div></header>
       <div class="pad narrow">
-        <p class="muted">Join a community to see its posts in your feed and to post there.</p>
-        <div class="list" id="communities"></div>
+        <p class="muted">Join a group to see its posts in your feed and to post there.</p>
+        <input class="input search" id="find-q" type="search" placeholder="Search groups" aria-label="Search groups">
+        <a class="btn self-start" href="/community/create" data-link data-edit>+ Create a group</a>
+        <div class="stack" id="communities"></div>
       </div>
     </section>`;
   draw();
+  document.getElementById("find-q").addEventListener("input", (e) => {
+    q = e.target.value.trim().toLowerCase();
+    draw();
+  });
   document.getElementById("communities").addEventListener("click", async (e) => {
     const button = e.target.closest("[data-join]");
     if (!button) return;
@@ -307,6 +369,33 @@ export async function renderFindCommunities() {
     const next = joined().includes(id) ? joined().filter((c) => c !== id) : [...joined(), id];
     await saveProfile({ joined: next });
     draw();
+  });
+}
+
+// Starting a group: a name and what it's about. Where it meets is up to each event. You join it right away.
+export function renderCreateCommunity() {
+  app.innerHTML = `
+    <form class="screen" id="create-community">
+      <header class="topbar"><a class="link" href="/community/find" data-link>Cancel</a><div class="topbar-title center">New group</div><span class="spacer"></span></header>
+      <div class="pad narrow">
+        <p class="muted">Gather people around something you love to cook. You can post in it as soon as it's made.</p>
+        <label class="field"><span class="label">Name</span><input class="input" name="name" maxlength="60" required placeholder="Northside Noodle Club"></label>
+        <label class="field"><span class="label">What's it about?</span><textarea class="input" name="about" rows="3" maxlength="200" placeholder="Hand-pulled noodles, dumplings, and anyone who wants to learn"></textarea></label>
+        <button class="btn btn-primary" type="submit">Create group</button>
+      </div>
+    </form>`;
+  const form = document.getElementById("create-community");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = new FormData(form);
+    try {
+      const c = await api("/api/community/communities", { method: "POST", body: { name: f.get("name"), about: f.get("about"), local: true } });
+      state.profile = await api("/api/profile");
+      toast(`${c.name} is open for business`);
+      navigate("/community/find");
+    } catch (err) {
+      toast(err.message);
+    }
   });
 }
 
@@ -319,7 +408,7 @@ export async function renderCommunityRecipe(id) {
   const names = communityNames();
 
   app.innerHTML = `
-    <article class="screen">
+    <article class="screen community">
       <header class="topbar"><a class="link" href="/community/post/${post.id}" data-link>‹ Post</a><span class="topbar-title"></span></header>
       <div class="pad detail">
         ${thumbHtml(r, "hero")}
@@ -364,7 +453,7 @@ export async function renderPerson(name) {
   const sample = [...theirs, ...commentedOn].every((p) => p.sample);
 
   app.innerHTML = `
-    <section class="screen">
+    <section class="screen community">
       <header class="topbar"><a class="link" href="/community" data-link>‹ Community</a><div class="topbar-title">${esc(name)}</div></header>
       <div class="pad narrow" id="person">
         <div class="row">

@@ -3,6 +3,12 @@ export const app = document.getElementById("app");
 
 export const state = {
   ai: null,
+  // False for visitors to the public view: they can look around but not change anything.
+  editor: true,
+  // True on the live site, where changing things needs an account (log in at /signin).
+  publicView: false,
+  // Who's logged in on the live site, or null.
+  username: null,
   profile: null,
   categories: [],
   recipes: [],
@@ -31,7 +37,17 @@ export async function api(path, options = {}) {
   });
   if (res.status === 204) return null;
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+  if (!res.ok) {
+    const error = new Error(data.error || `Request failed (${res.status})`);
+    error.status = res.status;
+    error.data = data;
+    // Signed out (or never signed in): switch to the view-only screens.
+    if (res.status === 401 && data.signIn && state.editor) {
+      state.editor = false;
+      applyTheme();
+    }
+    throw error;
+  }
   return data;
 }
 
@@ -39,8 +55,24 @@ export async function refreshLibrary() {
   [state.recipes, state.categories] = await Promise.all([api("/api/recipes"), api("/api/categories")]);
 }
 
-export async function loadStatus() {
-  if (state.ai === null) state.ai = (await api("/api/status")).ai;
+export async function loadStatus({ fresh = false } = {}) {
+  if (state.ai !== null && !fresh) return;
+  const status = await api("/api/status");
+  state.ai = status.ai;
+  state.editor = status.editor !== false;
+  state.publicView = Boolean(status.publicView);
+  state.username = status.username ?? null;
+}
+
+// Someone signed up, logged in or logged out: fresh status, their profile, and
+// nothing kept from whoever was using the app before.
+export async function loadAccount() {
+  await loadStatus({ fresh: true });
+  state.profile = await api("/api/profile");
+  if (!state.editor) Object.assign(state.profile, visitorLooks());
+  state.social = null;
+  state.communities = [];
+  applyTheme();
 }
 
 export async function loadCommunities() {
@@ -50,23 +82,65 @@ export async function loadCommunities() {
 export const communityNames = () => Object.fromEntries(state.communities.map((c) => [c.id, c.name]));
 
 export async function saveProfile(changes) {
+  // Visitors can only change how the app looks to them, and that stays in their browser.
+  if (!state.editor) {
+    const keys = Object.keys(changes);
+    if (!keys.length || keys.some((k) => !LOOKS.includes(k))) throw Object.assign(new Error("Log in to make changes."), { status: 401 });
+    state.profile = { ...state.profile, ...changes };
+    try {
+      for (const k of keys) localStorage.setItem(`al-dente-${k}`, changes[k]);
+    } catch {
+      // Storage is off; the choice lasts until the page is closed.
+    }
+    applyTheme();
+    return state.profile;
+  }
   state.profile = await api("/api/profile", { method: "PATCH", body: changes });
   applyTheme();
   return state.profile;
 }
 
-// The layouts offered in the Layout menu. Bold, Journal and Zine are still styled in
-// styles.css; add their ids here to offer them again.
-export const LAYOUTS_OFFERED = ["classic", "editorial", "midcentury", "bistro"];
+// The settings that only change how the app looks, which visitors may pick for themselves.
+const LOOKS = ["theme", "layout"];
+// The app's one layout, Cozy. Earlier ones (Midfi, Classic, Bistro and seven lo-fi
+// layouts) are kept as screenshots in docs/versions. "screens" names the set of screens
+// it's built on: Midfi's (with Classic's screens reached from its tabs and menus).
+// With more than one, the burger menu and Settings would offer a choice.
+export const LAYOUTS = [
+  { id: "cozy", name: "Cozy", screens: "midfi", about: "Community, Recipes, Cookbook and Profile, in Lora and plum." },
+];
 
-// Theme (light/dark) and layout are attributes on <html> that styles.css keys off.
-// A saved layout that isn't offered any more shows as Classic.
+// A visitor's own Light/Dark and layout choices, not the editor's. With no layout
+// saved, a visitor sees the layout the editor picked.
+export function visitorLooks() {
+  const read = (k) => {
+    try {
+      return localStorage.getItem(`al-dente-${k}`);
+    } catch {
+      return null;
+    }
+  };
+  const layout = read("layout");
+  return {
+    theme: read("theme") || "system",
+    layout: LAYOUTS.some((l) => l.id === layout) ? layout : state.profile?.layout || LAYOUTS[0].id,
+  };
+}
+
+// True when the chosen layout is this one (for the few screens that differ by layout).
+export const isLayout = (id) => document.documentElement.dataset.layout === id;
+
+// Theme (light/dark), layout, the layout's set of screens (midfi or classic) and mode
+// (edit or view) are attributes on <html> that the stylesheets key off.
 export function applyTheme() {
   const root = document.documentElement;
   const theme = state.profile?.theme;
   if (theme === "light" || theme === "dark") root.dataset.theme = theme;
   else delete root.dataset.theme;
-  root.dataset.layout = LAYOUTS_OFFERED.includes(state.profile?.layout) ? state.profile.layout : "classic";
+  const layout = LAYOUTS.find((l) => l.id === state.profile?.layout) ?? LAYOUTS[0];
+  root.dataset.layout = layout.id;
+  root.dataset.screens = layout.screens;
+  root.dataset.mode = state.editor ? "edit" : "view";
 }
 
 // ---------------------------------------------------------------------------
@@ -80,6 +154,8 @@ export function setRouter(fn) {
 }
 
 export function navigate(path, { replace = false } = {}) {
+  // Midfi back buttons use history only once you've moved within the app.
+  if (!replace) state.navigated = true;
   history[replace ? "replaceState" : "pushState"](null, "", path);
   router();
 }
@@ -88,6 +164,15 @@ export function navigate(path, { replace = false } = {}) {
 // here, and it runs when you leave the screen.
 export function onLeave(fn) {
   cleanup = fn;
+}
+
+// Adds a cleanup next to one the screen already registered, so both run.
+export function alsoOnLeave(fn) {
+  const before = cleanup;
+  cleanup = () => {
+    before?.();
+    fn();
+  };
 }
 
 export function leave() {
@@ -159,10 +244,12 @@ export function emojiFor(r) {
   return table.find(([re]) => re.test(text))?.[1] ?? "🍽️";
 }
 
-// Emoji shows until the photo loads, and stays if the photo fails.
+// The recipe's first letter stays until the photo loads, and stays if the photo
+// fails. The emoji stays in the markup but styles.css hides it.
 export function thumbHtml(r, size) {
   const img = r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
-  return `<span class="thumb thumb-${size}" aria-hidden="true">${emojiFor(r)}${img}</span>`;
+  const initial = (r.title || "").trim().match(/\p{L}|\p{N}/u)?.[0]?.toUpperCase() ?? "";
+  return `<span class="thumb thumb-${size}" aria-hidden="true" data-initial="${esc(initial)}">${emojiFor(r)}${img}</span>`;
 }
 
 export function avatar(author, size = "") {
@@ -173,7 +260,7 @@ export function avatar(author, size = "") {
 
 // Downscale an image in the browser and re-encode it as JPEG. Keeps uploads small
 // and converts formats (like iPhone HEIC in Safari) into something every browser reads.
-export async function downscaleImage(file, max) {
+export async function downscaleImage(file, max, quality = 0.88) {
   let bitmap;
   try {
     bitmap = await createImageBitmap(file);
@@ -185,7 +272,7 @@ export async function downscaleImage(file, max) {
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
   canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL("image/jpeg", 0.88);
+  return canvas.toDataURL("image/jpeg", quality);
 }
 
 // ---------------------------------------------------------------------------

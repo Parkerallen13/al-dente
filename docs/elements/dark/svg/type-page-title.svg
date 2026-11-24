@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="386.56" height="69.44" viewBox="0 0 386.56 69.44">
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(.32,0,0,.32,0,0)" d="M0 0H1208.3496V216.65039H0Z" clip-rule="evenodd"/>
+</clipPath>
+</defs>
+<path d="M0 0H387V69H0Z" fill="#121212"/>
+<path d="M0 0H387V69H0Z" fill="#231b15"/>
+<g clip-path="url(#clip_1)">
+<text fill="#f7ecd8" xml:space="preserve" transform="matrix(1 0 0 1 16 16)" font-size="32" font-family="Type3 (4 0 R)"><tspan y="29" x="0 21.696 39.488008 68.608 97.56799 117.02399 137.12 147.13599 160.03199">Community</tspan></text>
+</g>
+</svg>

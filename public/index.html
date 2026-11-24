@@ -5,10 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Al Dente</title>
   <link rel="icon" href="/icons/icon-192.png" />
+  <!-- Fraunces (headings) and DM Sans (everything else), from the Midfi Figma file.
+       Bistro adds Libre Baskerville, Pinyon Script and Patrick Hand, and Cozy adds Lora; a browser only
+       downloads a font when a page uses it. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&family=Patrick+Hand&family=Pinyon+Script&display=swap" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/midfi.css" />
+  <link rel="stylesheet" href="/cozy.css" />
   <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
   <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-  <meta name="theme-color" content="#111111" />
+  <meta name="theme-color" content="#f8efdd" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#100c09" media="(prefers-color-scheme: dark)" />
 </head>
 <body>
   <!-- Bottom tab bar on phones, left sidebar from 768px (see styles.css). -->
@@ -30,14 +39,37 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
       Profile
     </a>
-    <button class="burger" type="button" aria-label="Layout" aria-expanded="false" aria-controls="layout-menu">
+    <!-- Only visitors to the public view see this (data-view-only). -->
+    <a class="tab nav-signin" href="/signin" data-link data-view-only>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4" /><path d="m10.8 12.2 9.2-9.2M16 7l3 3M14 9l2 2" /></svg>
+      Sign in
+    </a>
+    <button class="burger" type="button" data-layout-menu aria-label="Appearance" aria-expanded="false" aria-controls="layout-menu">
       <span class="burger-bars" aria-hidden="true"><span></span><span></span><span></span></span>
       <span class="burger-label">Layout</span>
     </button>
   </nav>
-  <div class="layout-menu" id="layout-menu" role="dialog" aria-label="Choose a layout" hidden></div>
+
+  <!-- The Midfi layout's tab bar, filled in by app.js. -->
+  <nav class="mf-nav" aria-label="Main"></nav>
+
+  <!-- The layout picker the burger buttons open (layout-menu.js). -->
+  <div class="layout-menu" id="layout-menu" role="dialog" aria-label="Appearance" hidden></div>
 
   <main id="app"></main>
+
+  <!-- Under the main pages (hidden on focused ones like cook mode; see styles.css). -->
+  <footer class="app-footer">
+    <span class="app-footer-logo" role="img" aria-label="al Dente"></span>
+    <p class="app-footer-tag">Firm to the bite, soft on the soul.</p>
+    <nav class="app-footer-links" aria-label="Footer">
+      <a href="/settings" data-link>Settings</a>
+      <a href="/settings#privacy" data-link>Privacy</a>
+      <a href="/settings#notifications" data-link>Notifications</a>
+      <a href="/cookbook" data-link>Kitchen cookbook</a>
+    </nav>
+    <p class="app-footer-small">© 2026 al Dente · Made with too much garlic</p>
+  </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 

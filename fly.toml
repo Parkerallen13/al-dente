@@ -1,5 +1,7 @@
 # Fly.io config. `fly launch` fills in app and primary_region; secrets
-# (APP_PASSWORD, ANTHROPIC_API_KEY) are set with `fly secrets set`, never here.
+# (ANTHROPIC_API_KEY) are set with `fly secrets set`, never here.
+# ACCOUNTS=on: visitors can look around, and changing things needs an account
+# (a username and password, saved in /data/accounts.json).
 app = "al-dente"
 primary_region = "dfw"
 
@@ -8,6 +10,7 @@ primary_region = "dfw"
 [env]
   PORT = "8080"
   DATA_DIR = "/data"
+  ACCOUNTS = "on"
 
 # One disk for recipes, posts and the profile. A volume belongs to one machine,
 # so the app runs as a single machine.

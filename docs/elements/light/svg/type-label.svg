@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="386.56" height="46.72" viewBox="0 0 386.56 46.72">
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(.32,0,0,.32,0,0)" d="M0 0H1208.3496V145.84961H0Z" clip-rule="evenodd"/>
+</clipPath>
+</defs>
+<path d="M0 0H387V47H0Z" fill="#f8efdd"/>
+<g clip-path="url(#clip_1)">
+<text fill="#5f544a" xml:space="preserve" transform="matrix(1 0 0 1 16 16)" font-size="12" font-family="Type3 (4 0 R)"><tspan y="11" x="0 9.619995 14.775986 24.727967 34.679948 42.87993 51.599916 55.47589 63.15587 71.72386 80.44385 88.92383 94.07982 102.2798">DINNER PARTIES</tspan></text>
+</g>
+</svg>
