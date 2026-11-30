@@ -3,7 +3,7 @@
 // edited recipes, and the "Nice work!" screen after cook mode.
 import { app, state, api, esc, plural, toast, navigate, onLeave, savePreview, confirmDialog, promptDialog, downscaleImage, dietaryFlags, loadStatus, isLayout } from "../core.js";
 import { splitIngredient, scaleAmount, amountsFor, stepHtml, starInput, wireStars, collectionSheet } from "../recipe.js";
-import { importFile } from "../fileimport.js";
+import { importFile, FILE_TYPES } from "../fileimport.js";
 import {
   loadSocial, getRecipe, isSaved, toggleSave, isMine, timesCooked, toMinutes, minutesOf, fmtMinutes, levelOf, servingsOf, person, you,
   avatar, photo, icon, topbar, socialChange, splash, sheet,
@@ -269,75 +269,83 @@ export async function renderAddRecipe() {
   await loadStatus();
   app.innerHTML = `
     <section class="mf-screen mf-focus">
-      ${topbar("New Recipe", { action: `<a class="mf-link" href="/" data-link>Cancel</a>` })}
-      <h1 class="mf-title">How do you want to add it?</h1>
-      <p class="mf-sub">Bring in a recipe from anywhere. You can edit everything before you share it.</p>
-      <div class="mf-upload">
-        <span class="mf-tile tile-solid">${icon("camera")}</span>
-        <h2 class="mf-h2">Upload a photo</h2>
-        <p class="mf-small">Snap a recipe card or a cookbook page. We'll pull out the ingredients and steps for you.</p>
-        <div class="mf-upload-btns">
-          <label class="mf-btn mf-btn-primary mf-btn-sm">${icon("camera", 18)} Take photo<input type="file" accept="image/*" capture="environment" id="take" hidden></label>
-          <label class="mf-btn mf-btn-light mf-btn-sm">${icon("photo", 18)} From library<input type="file" accept="image/*" multiple id="library" hidden></label>
-        </div>
-      </div>
-      <p class="mf-divider"><span>Or add it another way</span></p>
-      <div class="mf-options">
-        <a class="mf-option" href="/add/manual" data-link><span class="mf-tile tile-mustard">${icon("pencil")}</span>
-          <span><span class="mf-h3">Write it in</span><span class="mf-small">Type the ingredients and steps yourself.</span></span>${icon("chev")}</a>
-        <label class="mf-option"><span class="mf-tile tile-tomato">${icon("pdf")}</span>
-          <span><span class="mf-h3">Import from a PDF</span><span class="mf-small">Pick a PDF from Files and we'll fill in the recipe.</span></span>${icon("chev")}
-          <input type="file" accept="application/pdf" id="pdf" hidden></label>
-        <a class="mf-option" href="/add/link" data-link><span class="mf-tile tile-plum">${icon("link")}</span>
-          <span><span class="mf-h3">Paste a link</span><span class="mf-small">Grab a recipe from a blog or cooking site.</span></span>${icon("chev")}</a>
-        ${isLayout("cozy") ? [
-          ["/add/file", "pdf", "tile-sand", "Import a file", "PDF, Word, saved web page, text or photo. Read without AI."],
-          ["/add/video", "video", "tile-tomato", "From a video or post", "Instagram, TikTok, YouTube: the caption, on-screen text, or what's said."],
-          ["/add/guided/photo", "camera", "tile-sand", "Scan it step by step", "Scan the ingredients, then the steps. Works without AI."],
-          ["/add/guided/voice", "mic", "tile-green", "Record a voice memo", "Say the ingredients, then the steps."],
-          ["/add/guided/text", "text", "tile-mustard", "Paste text", "Paste the ingredients, then the steps."],
-          ["/add/generate", "wand", "tile-plum", "Generate a recipe", "Pick a cuisine and diet, and AI dreams one up."],
-        ].map(([href, ic, tile, title, sub]) => `<a class="mf-option" href="${href}" data-link><span class="mf-tile ${tile}">${icon(ic)}</span>
-          <span><span class="mf-h3">${title}</span><span class="mf-small">${sub}</span></span>${icon("chev")}</a>`).join("") : ""}
-      </div>
-      <p class="mf-footnote">${icon("lock")} Recipes stay private until you share them.</p>
+      ${topbar("New Recipe", { action: `<a class="mf-link" href="/library" data-link>Cancel</a>` })}
+      <h1 class="mf-title">Add a recipe</h1>
+      <p class="mf-sub">Drop in a file, or choose one. You can check and edit everything before it's saved.</p>
+      <label class="add-drop" id="add-drop">
+        <span class="mf-tile tile-solid">${icon("pdf")}</span>
+        <span class="add-drop-title">Drop a recipe file here</span>
+        <span class="add-drop-or">or</span>
+        <span class="mf-btn mf-btn-primary mf-btn-sm">Find a file</span>
+        <span class="add-drop-types">PDF · Word (.docx) · photo or screenshot · saved web page (.html) · .txt or .md</span>
+        <input type="file" id="add-file" accept="${FILE_TYPES}" multiple hidden>
+      </label>
+      <p class="add-status" id="add-status" role="status" aria-live="polite"></p>
+      <p class="add-alt">No file? <a class="mf-link" href="/add/link" data-link>Paste a link</a> or <a class="mf-link" href="/add/manual" data-link>type it in</a>.</p>
     </section>`;
 
-  const read = async (files, kind) => {
-    if (!files.length) return;
-    // Without an AI key, photos go through the on-device scanner (ingredients, then steps).
-    if (!state.ai) {
-      // Read on this device instead, like any imported file.
-      if (kind === "pdf") {
-        const stop = splash("Reading your PDF");
+  const drop = document.getElementById("add-drop");
+  const input = document.getElementById("add-file");
+  const status = document.getElementById("add-status");
+  let busy = false;
+  const isImage = (f) => f.type.startsWith("image/") || /\.(png|jpe?g|webp|bmp|gif)$/i.test(f.name);
+  const isPdf = (f) => f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+
+  const read = async (files) => {
+    if (busy || !files.length) return;
+    busy = true;
+    drop.classList.add("is-busy");
+    status.textContent = "";
+    try {
+      // With an AI key, photos and PDFs go to Claude, which reads them in one step (several
+      // photos of one recipe too). Everything else, and everything without a key, is read here.
+      if (state.ai && files.every((f) => isImage(f) || isPdf(f))) {
+        const stop = splash(files.some(isPdf) ? "Reading your PDF" : "Reading your photo");
         try {
-          await importFile(files[0]);
-        } catch (err) {
-          toast(err.message, 5000);
+          const data = await filesToData(files);
+          const recipe = await api("/api/extract", { method: "POST", body: { files: data } });
+          if (isImage(files[0])) state.mfOriginal = `data:image/jpeg;base64,${data[0].data}`;
+          savePreview(recipe);
+          navigate("/preview");
         } finally {
           stop();
         }
-        return;
+      } else {
+        if (files.length > 1) toast("One file at a time here. Reading the first one.");
+        await importFile(files[0], (msg) => { status.textContent = msg; });
       }
-      toast("Scan the ingredients first, then the steps");
-      return navigate("/add/guided/photo");
-    }
-    const stop = splash(kind === "pdf" ? "Reading your PDF" : "Reading your photo");
-    try {
-      const data = await filesToData(files);
-      const recipe = await api("/api/extract", { method: "POST", body: { files: data } });
-      if (kind === "photo") state.mfOriginal = `data:image/jpeg;base64,${data[0].data}`;
-      savePreview(recipe);
-      navigate("/preview");
     } catch (err) {
-      toast(err.message, 5000);
-    } finally {
-      stop();
+      status.textContent = err.message || String(err);
     }
+    busy = false;
+    drop.classList.remove("is-busy", "is-over");
   };
-  document.getElementById("take").addEventListener("change", (e) => read(e.target.files, "photo"));
-  document.getElementById("library").addEventListener("change", (e) => read(e.target.files, "photo"));
-  document.getElementById("pdf").addEventListener("change", (e) => read(e.target.files, "pdf"));
+
+  input.addEventListener("change", () => {
+    read([...input.files]);
+    input.value = "";
+  });
+  // The whole window takes a drop, so just missing the box doesn't open the file in the tab.
+  const over = (e) => {
+    e.preventDefault();
+    drop.classList.add("is-over");
+  };
+  const out = (e) => {
+    if (!e.relatedTarget) drop.classList.remove("is-over");
+  };
+  const dropped = (e) => {
+    e.preventDefault();
+    drop.classList.remove("is-over");
+    read([...(e.dataTransfer?.files ?? [])]);
+  };
+  window.addEventListener("dragover", over);
+  window.addEventListener("dragleave", out);
+  window.addEventListener("drop", dropped);
+  onLeave(() => {
+    window.removeEventListener("dragover", over);
+    window.removeEventListener("dragleave", out);
+    window.removeEventListener("drop", dropped);
+  });
 }
 
 // ---------------------------------------------------------------------------

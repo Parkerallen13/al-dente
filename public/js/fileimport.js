@@ -3,7 +3,7 @@
 // recipe card when they have one), plain text and Markdown, and photos (Tesseract).
 // A web page's recipe card becomes a recipe right away; anything else goes to
 // "Sort the lines" so you can mark the ingredients and steps.
-import { app, toast, navigate, savePreview, onLeave } from "./core.js";
+import { navigate, savePreview } from "./core.js";
 
 const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
 const PDF_WORKER = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -293,7 +293,12 @@ export async function readRecipeFile(file, say) {
 
 // Reads the file, then opens the review screen or "Sort the lines".
 export async function importFile(file, say = () => {}) {
-  const result = await readRecipeFile(file, say);
+  let result;
+  try {
+    result = await readRecipeFile(file, say);
+  } finally {
+    stopOcr(); // the text reader holds a few megabytes; start it fresh next time
+  }
   if (result.recipe) {
     savePreview(result.recipe);
     return navigate("/preview");
@@ -302,65 +307,4 @@ export async function importFile(file, say = () => {}) {
   if (!text) throw new Error("No text was found in this file.");
   sessionStorage.setItem("al-dente-gathered", JSON.stringify({ text, title: result.title ?? "", url: "", fileName: file.name, unsure: Boolean(result.unsure) }));
   navigate("/add/file/sort");
-}
-
-export function renderFileImport() {
-  app.innerHTML = `
-    <section class="screen">
-      <header class="topbar"><a class="link" href="/add" data-link>Cancel</a><div class="topbar-title">Import a file</div></header>
-      <div class="pad narrow grow">
-        <div class="stack-sm"><h1 class="h1">Import a file</h1>
-          <p class="muted">Read on this device, no AI needed. A saved web page with a recipe card comes in ready to review; anything else, you sort into ingredients and steps.</p></div>
-        <label class="dropzone" id="file-drop">
-          <span class="strong">Drop a file here, or tap to choose</span>
-          <span class="hint">PDF · photos (JPG, PNG) · Word (.docx) · saved web pages (.html) · .txt · .md</span>
-          <input type="file" id="file-in" accept="${FILE_TYPES}" hidden>
-        </label>
-        <p class="small muted" id="file-status" role="status" aria-live="polite"></p>
-        <p class="hint">Photos and scanned PDFs are read by Tesseract, which downloads a few megabytes the first time. Printed text works best; handwriting usually needs fixing.</p>
-      </div>
-    </section>`;
-  const drop = document.getElementById("file-drop");
-  const input = document.getElementById("file-in");
-  const status = document.getElementById("file-status");
-  let busy = false;
-  const go = async (files) => {
-    if (busy || !files?.length) return;
-    if (files.length > 1) toast("One file at a time. Importing the first one.");
-    busy = true;
-    drop.classList.add("drag");
-    try {
-      await importFile(files[0], (msg) => { status.textContent = msg; });
-    } catch (err) {
-      status.textContent = err.message || String(err);
-    }
-    busy = false;
-    drop.classList.remove("drag");
-  };
-  input.addEventListener("change", () => {
-    go([...input.files]);
-    input.value = "";
-  });
-  const over = (e) => {
-    e.preventDefault();
-    drop.classList.add("drag");
-  };
-  const out = (e) => {
-    e.preventDefault();
-    if (!busy) drop.classList.remove("drag");
-  };
-  const dropped = (e) => {
-    e.preventDefault();
-    go([...(e.dataTransfer?.files ?? [])]);
-  };
-  // The whole window takes a drop, so missing the box doesn't open the file in the tab.
-  window.addEventListener("dragover", over);
-  window.addEventListener("dragleave", out);
-  window.addEventListener("drop", dropped);
-  onLeave(() => {
-    window.removeEventListener("dragover", over);
-    window.removeEventListener("dragleave", out);
-    window.removeEventListener("drop", dropped);
-    stopOcr();
-  });
 }

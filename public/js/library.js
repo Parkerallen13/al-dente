@@ -117,7 +117,6 @@ function addSheet() {
   const rows = [
     ["/add/link", "🔗", "Paste a link", "Websites, Instagram, TikTok, YouTube"],
     ["/add/video", "🎬", "From a video or post", "Instagram, TikTok, YouTube: the caption, on-screen text, or what's said"],
-    ["/add/file", "📄", "Import a file", "PDF, Word, saved web page, text or photo, read without AI"],
     ["/add/guided/photo", "📷", "Scan a recipe", "Cookbook pages, cards, screenshots: scan the ingredients, then the steps"],
     ["/add/guided/voice", "🎙️", "Record a voice memo", "Say the ingredients, then the steps"],
     ["/add/guided/text", "📝", "Paste text", "Paste the ingredients, then the steps"],

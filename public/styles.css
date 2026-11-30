@@ -1440,3 +1440,73 @@ body:has(.cook-foot) .toast { bottom: calc(96px + var(--safe-b)); }
 .ble-list .row-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .ble-acts { flex: none; gap: 6px; }
 .btn.btn-danger { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- Recipes tab (recipes.js) ----------
+   A plain list of every recipe, and the chosen one as a printed page. The page keeps
+   paper colors in dark mode too, like a PDF viewer. */
+.rx-wrap { display: grid; gap: 16px; padding: 0 16px 32px; }
+.rx-list { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.rx-items { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.rx-item { display: flex; flex-direction: column; gap: 2px; padding: 12px 10px; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.rx-item:hover { background: var(--surface); }
+.rx-item.is-on { background: var(--surface-2); box-shadow: inset 3px 0 0 var(--ink); }
+.rx-item-title { font-weight: 600; line-height: 1.3; }
+.rx-item-meta { color: var(--ink-soft); font-size: 14px; }
+.rx-empty { padding: 16px 10px; color: var(--ink-soft); }
+.rx-doc { min-width: 0; }
+.rx-blank { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 16px; text-align: center; }
+.rx-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+
+.rx-paper { container-type: inline-size; max-width: 780px; margin: 0 auto; padding: 56px 64px 28px; border-radius: 2px; background: #ffffff; color: #1c1a19; font: 16px/1.6 var(--serif); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 10px 30px rgb(0 0 0 / 0.1); }
+.rx-paper-head { display: flex; flex-direction: column; gap: 10px; }
+.rx-kicker { margin: 0; color: #6b6560; font: 600 12px/1.2 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; }
+.rx-title { margin: 0; font: 700 clamp(28px, 5cqw, 38px)/1.15 var(--serif); letter-spacing: -0.01em; }
+.rx-facts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 4px 0 0; padding: 8px 0; border-top: 1px solid #1c1a19; border-bottom: 1px solid #d9d4cf; font-size: 15px; }
+.rx-facts b { margin-right: 4px; color: #6b6560; font: 600 11px var(--sans); letter-spacing: 0.1em; text-transform: uppercase; }
+.rx-desc { margin: 0; font-style: italic; color: #3d3935; }
+.rx-flag { margin: 0; color: #9a3412; font-size: 14px; }
+.rx-cols { display: grid; gap: 28px; margin-top: 28px; }
+@container (min-width: 480px) { .rx-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 40px; } }
+.rx-h { margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid #1c1a19; font: 700 12px/1.2 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; }
+.rx-sub { margin: 14px 0 6px; font: italic 600 15px/1.3 var(--serif); }
+.rx-ingredients ul { margin: 0; padding: 0; list-style: none; }
+.rx-ingredients li { padding: 5px 0; border-bottom: 1px dotted #d9d4cf; }
+.rx-notes ul { margin: 0; padding-left: 18px; list-style: disc; }
+.rx-method ol { margin: 0; padding-left: 24px; list-style: decimal; }
+.rx-method li { padding: 0 0 12px 4px; }
+.rx-method li::marker { font-weight: 700; }
+.rx-notes { margin-top: 24px; }
+.rx-none { margin: 0; color: #6b6560; font-style: italic; }
+.rx-paper-foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 40px; padding-top: 10px; border-top: 1px solid #d9d4cf; color: #8a847e; font: 12px var(--sans); }
+
+/* Phones: the list and the page are separate screens. */
+@media (max-width: 899px) {
+  .rx .rx-doc { display: none; }
+  .rx.has-doc .rx-doc { display: block; }
+  .rx.has-doc .rx-list, .rx.has-doc .rx-top { display: none; }
+  .rx.has-doc .rx-wrap { padding: 12px 8px 32px; }
+  .rx-paper { padding: 32px 22px 20px; font-size: 15.5px; }
+}
+/* Wider: the list stays on the left. */
+@media (min-width: 900px) {
+  .rx-wrap { grid-template-columns: 300px minmax(0, 1fr); align-items: start; gap: 24px; }
+  .rx-list { position: sticky; top: 12px; max-height: calc(100vh - 110px); overflow: auto; }
+  .rx-back { display: none; }
+  .rx-doc { padding: 24px; border-radius: 16px; background: var(--surface-2); }
+}
+@media print {
+  body * { visibility: hidden; }
+  .rx-paper, .rx-paper * { visibility: visible; }
+  .rx-paper { position: absolute; inset: 0 auto auto 0; max-width: none; width: 100%; padding: 0; box-shadow: none; }
+}
+
+/* ---------- Add a recipe: one drop area for every kind of file ---------- */
+.add-drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 280px; margin-top: 20px; padding: 32px 20px; border: 2px dashed var(--mf-line-2); border-radius: 18px; background: var(--mf-card); text-align: center; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.add-drop:hover, .add-drop.is-over { border-color: var(--mf-plum); background: var(--mf-plum-tint); }
+.add-drop.is-busy { border-style: solid; border-color: var(--mf-plum); cursor: progress; }
+.add-drop:focus-within { outline: 2px solid var(--mf-plum); outline-offset: 3px; }
+.add-drop-title { font: 600 20px/1.25 var(--mf-serif); }
+.add-drop-or { color: var(--mf-soft); font-size: 14px; }
+.add-drop-types { max-width: 34ch; color: var(--mf-soft); font-size: 13.5px; line-height: 1.45; }
+.add-status { min-height: 1.4em; margin-top: 12px; color: var(--mf-soft); font-size: 14px; text-align: center; }
+.add-alt { margin-top: 8px; color: var(--mf-soft); font-size: 14.5px; text-align: center; }

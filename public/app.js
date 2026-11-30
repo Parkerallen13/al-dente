@@ -8,13 +8,13 @@ import { renderCook } from "./js/cook.js";
 import { renderCookbook, renderSend, renderBook } from "./js/cookbook.js";
 import { renderFeed, renderPost, renderNewPost, renderFindCommunities, renderCommunityRecipe, renderPerson, renderCreateCommunity } from "./js/community.js";
 import { renderGuided, renderVideo } from "./js/scan.js";
-import { renderFileImport } from "./js/fileimport.js";
 import { wireLayoutMenu } from "./js/layout-menu.js";
 import { renderStart, renderSignUp, started } from "./js/start.js";
 import { renderWelcome, renderSetupProfile, renderSetupDietary, renderSetupCookbook, renderProfile, renderEditProfile, renderSettings, renderSignIn } from "./js/profile.js";
 // The Midfi layout (the cleaned-up mid-fidelity Figma design) has its own tabs and screens.
 import { icon } from "./js/mf/icons.js";
-import { openAddSheet, getRecipe } from "./js/mf/ui.js";
+import { openAddSheet, getRecipe, isMine } from "./js/mf/ui.js";
+import { renderRecipes } from "./js/recipes.js";
 import { renderDiscover, renderSavedTab, renderShelfPage, renderKitchen } from "./js/mf/shelves.js";
 import { renderRecipePage, renderAddRecipe, renderReview, renderCooked } from "./js/mf/recipe.js";
 import { renderEvents, renderEvent, renderHost } from "./js/mf/events.js";
@@ -35,7 +35,6 @@ const ROUTES = [
   [/^\/add\/guided\/(photo|text|voice)$/, (m) => renderGuided(m[1])],
   [/^\/add\/video$/, () => renderVideo()],
   [/^\/add\/sort$/, () => renderVideo({ fromPage: true })],
-  [/^\/add\/file$/, renderFileImport],
   [/^\/add\/file\/sort$/, () => renderVideo({ fromFile: true })],
   [/^\/add\/manual$/, () => renderForm(blankRecipe(), "new")],
   [/^\/share$/, renderShare],
@@ -78,7 +77,7 @@ const MF_ROUTES = [
   [/^\/saved\/([\w-]+)$/, (m) => navigate(`/recipe/${m[1]}`, { replace: true })],
   [/^\/shelf\/([^/]+)$/, (m) => renderShelfPage(decodeURIComponent(m[1]))],
   [/^\/kitchen$/, renderKitchen],
-  [/^\/library$/, () => renderLibrary({ sheet: false })],
+  [/^\/library$/, () => renderRecipes()],
   [/^\/me$/, renderProfile],
   [/^\/notifications$/, renderNotifications],
   [/^\/messages$/, renderMessages],
@@ -87,9 +86,14 @@ const MF_ROUTES = [
   [/^\/friends$/, renderFriends],
   [/^\/friends\/add$/, renderAddFriends],
   [/^\/add$/, renderAddRecipe],
+  [/^\/add\/file$/, () => navigate("/add", { replace: true })],
   [/^\/add\/manual$/, () => renderReview(blankRecipe(), "new")],
   [/^\/preview$/, () => (state.preview ? renderReview(state.preview, "review") : navigate("/add", { replace: true }))],
-  [/^\/recipe\/([\w-]+)$/, async (m) => renderRecipePage(await getRecipe(m[1]))],
+  // Your own recipes open on the Recipes page; neighbors' sample recipes keep their own page.
+  [/^\/recipe\/([\w-]+)$/, async (m) => {
+    const r = await getRecipe(m[1]);
+    return isMine(r) ? renderRecipes(r.id) : renderRecipePage(r);
+  }],
   [/^\/recipe\/([\w-]+)\/edit$/, async (m) => renderReview(await getRecipe(m[1]), "edit")],
   [/^\/recipe\/([\w-]+)\/cook$/, async (m) => renderCook(await getRecipe(m[1]))],
   [/^\/recipe\/([\w-]+)\/done$/, async (m) => renderCooked(await getRecipe(m[1]))],
@@ -106,7 +110,7 @@ const TABS = [["cookbook", /^\/cookbook/], ["community", /^\/community/], ["prof
 // Cozy adds Classic's community, library, cookbook and profile pages to those.
 const MF_TABBED = /^\/(events|saved|kitchen|shelf\/[^/]+)?$/;
 const COZY_TABBED = /^\/(events|saved|kitchen|shelf\/[^/]+|community|library|cookbook|profile|me)?$/;
-const MF_TABS = [["events", /^\/events/], ["saved", /^\/(saved|shelf\/saved)/], ["kitchen", /^\/(kitchen|shelf\/kitchen)/], ["community", /^\/community/], ["library", /^\/library/], ["cookbook", /^\/cookbook/], ["profile", /^\/(profile|me|friends|notifications|settings)/], ["discover", /./]];
+const MF_TABS = [["events", /^\/events/], ["saved", /^\/(saved|shelf\/saved)/], ["kitchen", /^\/(kitchen|shelf\/kitchen)/], ["community", /^\/community/], ["library", /^\/(library|recipe\/[\w-]+$)/], ["cookbook", /^\/cookbook/], ["profile", /^\/(profile|me|friends|notifications|settings)/], ["discover", /./]];
 // Cozy's five tabs gather Midfi's and Classic's: Community holds Discover and Events;
 // Recipes is the Library, sorted into your own collections.
 const COZY_TAB = { discover: "community", events: "community", library: "recipes" };
