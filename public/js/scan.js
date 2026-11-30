@@ -543,18 +543,19 @@ const KINDS = [["ingredient", "Ingredient"], ["step", "Step"], ["skip", "Skip"]]
 
 // `fromPage`: a web page with no recipe card. The server sent back its text, so this
 // starts on sorting, with the page's title and photo kept.
-export async function renderVideo({ fromPage = false } = {}) {
+// `fromFile`: text read from an imported file (fileimport.js), also starting on sorting.
+export async function renderVideo({ fromPage = false, fromFile = false } = {}) {
   await loadStatus();
   const params = new URLSearchParams(location.search);
   const draft = { url: params.get("url") ?? "", text: params.get("text") ?? "", lines: null, sortedFrom: null, title: "", image: null, yield: "", totalTime: "" };
-  if (fromPage || params.has("gathered")) {
+  if (fromPage || fromFile || params.has("gathered")) {
     try {
       Object.assign(draft, JSON.parse(sessionStorage.getItem("al-dente-gathered")) ?? {});
     } catch {
       // Nothing stored; start from an empty box.
     }
   }
-  let step = fromPage && draft.text ? 1 : 0;
+  let step = (fromPage || fromFile) && draft.text ? 1 : 0;
 
   const header = () => `<header class="topbar">
       <a class="link" href="/add" data-link>Cancel</a>
@@ -692,7 +693,8 @@ export async function renderVideo({ fromPage = false } = {}) {
     }
     app.innerHTML = `<section class="screen">${header()}
       <div class="pad narrow grow">
-        <div class="stack-sm"><h1 class="h1">Sort the lines</h1><p class="muted">${fromPage ? "This page has no recipe card, so here's its text with a first guess at each line. Tap to fix any line." : "Al Dente made a first guess. Tap to fix any line."} Skipped lines are left out.</p></div>
+        <div class="stack-sm"><h1 class="h1">Sort the lines</h1><p class="muted">${fromPage ? "This page has no recipe card, so here's its text with a first guess at each line. Tap to fix any line." : fromFile ? `Here's the text from ${esc(draft.fileName || "your file")}, with a first guess at each line. Tap to fix any line.` : "Al Dente made a first guess. Tap to fix any line."} Skipped lines are left out.</p></div>
+        ${fromFile && draft.unsure ? `<p class="unsure">The text reader wasn't very sure about this one. Check the lines, and fix any words on the review screen.</p>` : ""}
         <p class="small strong" id="sort-count">${counts()}</p>
         <div class="sort-list" id="sort-list">
           ${draft.lines.map((l, i) => `<div class="sort-row is-${l.kind}" data-i="${i}">
@@ -773,7 +775,7 @@ export async function renderVideo({ fromPage = false } = {}) {
         title: draft.title,
         description: "",
         author: "",
-        source: { type: fromPage ? "website" : "social", url: host ? draft.url : null, name: host ?? "Video" },
+        source: fromFile ? { type: "text", url: null, name: draft.fileName || "File" } : { type: fromPage ? "website" : "social", url: host ? draft.url : null, name: host ?? "Video" },
         image: draft.image ?? null,
         yield: draft.yield,
         prepTime: "",

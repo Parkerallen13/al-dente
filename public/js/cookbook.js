@@ -4,6 +4,11 @@
 import { app, state, refreshLibrary, saveProfile, navigate, onLeave, esc, toast, plural, shortDate, openSheet, confirmDialog, thumbHtml } from "./core.js";
 import { scaleIngredient, sourceName, amountsFor, stepHtml } from "./recipe.js";
 import { highlight } from "./cook.js";
+import { mountBlePanel } from "./cookbook-ble.js";
+import { ble, sendRecipe } from "./ble.js";
+
+// The real CookBook over Bluetooth sits at the top of the Cookbook tab.
+const blePanel = () => `<div class="box-card ble-panel" id="ble-panel"></div>`;
 
 const cookbook = () => state.profile.cookbook;
 
@@ -106,6 +111,8 @@ export async function renderCookbook() {
     <section class="screen">
       <header class="topbar"><h1 class="page-title grow">Cookbook</h1></header>
       <div class="pad narrow">
+        ${blePanel()}
+        <h2 class="h3">Simulator</h2>
         <div class="box-card"><div class="row">
           <span class="device-thumb" aria-hidden="true"></span>
           <span class="row-text grow"><span class="row-title">Kitchen cookbook</span><span class="row-sub"><span class="dot"></span>Simulator · paired ${shortDate(cookbook().pairedAt)}</span></span>
@@ -134,14 +141,17 @@ export async function renderCookbook() {
     await saveProfile({ cookbook: { connected: false, items: [] } });
     renderCookbook();
   });
+  mountBlePanel(document.getElementById("ble-panel"));
 }
 
 function renderPair() {
   app.innerHTML = `
     <section class="screen">
       <header class="topbar"><h1 class="page-title grow">Cookbook</h1></header>
+      <div class="pad narrow">${blePanel()}</div>
       <div class="pad narrow center-items">
-        <p class="muted center">The Al Dente cookbook is a small e-ink screen for your kitchen. Send a recipe from your phone, then cook without touching your phone. This is a simulator, so you can try it now.</p>
+        <h2 class="h3 self-start">Simulator</h2>
+        <p class="muted center">No CookBook yet? The Al Dente cookbook is a small e-ink screen for your kitchen. Send a recipe from your phone, then cook without touching your phone. This is a simulator, so you can try it now.</p>
         ${deviceHtml(`<div class="eink-head"><span>AL DENTE</span><span>Ready</span></div><div class="eink-big">Hold Select to pair</div>`)}
         <p class="small muted center" id="pair-hint">${state.editor ? "Press <b>Select</b> on the device to pair it." : "The cookbook isn't paired yet."}</p>
         ${bookCallout()}
@@ -157,6 +167,7 @@ function renderPair() {
     setTimeout(() => location.pathname === "/cookbook" && renderCookbook(), 900);
   });
   onLeave(stop);
+  mountBlePanel(document.getElementById("ble-panel"));
 }
 
 export async function renderDevice() {
@@ -214,7 +225,7 @@ export async function renderDevice() {
 
 export async function renderSend() {
   await refreshLibrary();
-  if (!cookbook().connected) {
+  if (!cookbook().connected && ble.status !== "ready") {
     toast("Pair the cookbook first.");
     return navigate("/cookbook", { replace: true });
   }
@@ -310,6 +321,15 @@ export async function renderPreview() {
     const now = new Date().toISOString();
     const items = [...cookbook().items.filter((i) => !ids.includes(i.recipeId)), ...ids.map((recipeId) => ({ recipeId, sentAt: now }))];
     await saveProfile({ cookbook: { ...cookbook(), items } });
+    // With the real CookBook connected, they go to it too.
+    if (ble.status === "ready") {
+      try {
+        for (const r of chosen) await sendRecipe(r);
+      } catch (err) {
+        e.target.disabled = false;
+        return toast(`Not sent to your CookBook: ${err.message}`, 5000);
+      }
+    }
     state.sendSelection = [];
     navigate(`/cookbook/sent?n=${ids.length}`);
   });

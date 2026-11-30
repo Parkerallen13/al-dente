@@ -13,6 +13,7 @@ None of these need AI. Each guided flow asks for the ingredients, then the steps
 | Cookbook pages, recipe cards, screenshots | **Scan a recipe**: photograph the ingredients, then the steps. Text is read on your device with [Tesseract](https://tesseract.projectnaptha.com/), which downloads a few megabytes the first time. Printed pages work best; handwriting often needs fixing |
 | Emails, texts, notes | **Paste text**: paste the ingredients, then the steps. Paste a whole recipe into the first box and anything after "Method" or "Directions" moves to the steps |
 | A recipe you know by heart | **Record a voice memo**: say each ingredient, then each step, pausing between them (Chrome, Edge or Safari) |
+| PDFs, Word files, saved web pages, .txt and .md files | **Import a file**: read on your device with [PDF.js](https://mozilla.github.io/pdf.js/), [Mammoth](https://github.com/mwilliamson/mammoth.js) and Tesseract (for photos and scanned PDF pages). A saved web page with a recipe card opens ready to review; anything else goes to **Sort the lines** |
 | Your own recipe | **Type it manually** |
 | No recipe yet | **Generate** (on the Recipes screen, needs AI): pick a cuisine, dietary needs, time and ingredients to use up, or tap **Surprise me**, and the AI writes an original recipe |
 
@@ -29,6 +30,7 @@ On Android, install Al Dente from Chrome's menu (**Install app**) and it appears
 - **Dietary flags**: recipes that may not fit your needs (dairy, nuts, gluten, meat, or anything you list) are marked on cards and recipe pages. The check is based on ingredient names, so it can miss things
 - Ratings, **I made this**, private notes on each recipe, and a cooking history on your profile
 - **Cook mode**: three large steps per page, one-tap timers for any time a step mentions, the screen kept awake, and an assistant you can type or speak questions to
+- **The real CookBook over Bluetooth**: the Cookbook tab connects to the e-ink board running `Cookbook_bluetooth.ino` (Chrome or Edge on a computer or Android; not Safari or iPhone). Choose **Bluetooth** on the CookBook, tap **Connect to CookBook**, and type the 4-digit code it shows (once per browser). Each recipe shows whether it's on the CookBook, changed since it was sent, or not on it, with **Send**, **Update**, **Remove** and **Send all**. **Send to Cookbook** on a recipe page sends it for real while the CookBook is connected. The connection code is in `public/js/ble.js`, and it follows the sketch's `proto.h`
 - **Cookbook**: a simulator of the Al Dente e-ink kitchen device. Pair it, send recipes, and use its four buttons (or the arrow keys, Enter and Esc). **Book view** reads any recipe as book pages
 - **Community**: join communities, share a recipe from your library with a caption, like and comment on posts, and save recipes from posts into your library. The sample posts come from made-up home cooks and are marked Sample.
 - Collections you can create, rename and delete, plus favorites and search
@@ -108,6 +110,9 @@ public/js/           Screens, one file per area (library, scan for the no-AI imp
 docs/versions/       Screenshots of every version, and ITERATIONS.md (the creative process)
 docs/elements/       Every UI element as SVG, PDF and PNG, plus the color scheme (COLORS.md, colors.ase)
 public/js/mf/        The tab screens Cozy is built on (home.js is Community), sample neighbors (samples.js) and icons from the Figma file
+public/js/ble.js     Talks to the real CookBook over Web Bluetooth (the same commands as the sketch's proto.h) and lays recipes out for its screen
+public/js/cookbook-ble.js  The Cookbook tab's Bluetooth panel
+public/js/fileimport.js    Import a file: PDFs, Word, saved web pages, text and photos, read without AI
 lib/social.js        Reads and writes data/social.json (Midfi's saves, RSVPs, friends and hosted dinners)
 public/              Also the page, styles (styles.css: the palette and shared components; midfi.css: the screens Cozy is built on; cozy.css: the Cozy look), install manifest and icons (plain HTML, CSS and JS, no build step)
 wireframe/           Clickable grayscale wireframe (index.html) and a gallery of every screen

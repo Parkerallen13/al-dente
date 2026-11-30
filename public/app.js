@@ -8,6 +8,7 @@ import { renderCook } from "./js/cook.js";
 import { renderCookbook, renderDevice, renderSend, renderPreview, renderSent, renderBook } from "./js/cookbook.js";
 import { renderFeed, renderPost, renderNewPost, renderFindCommunities, renderCommunityRecipe, renderPerson, renderCreateCommunity } from "./js/community.js";
 import { renderGuided, renderVideo } from "./js/scan.js";
+import { renderFileImport } from "./js/fileimport.js";
 import { wireLayoutMenu } from "./js/layout-menu.js";
 import { renderStart, renderSignUp, started } from "./js/start.js";
 import { renderWelcome, renderSetupProfile, renderSetupDietary, renderSetupCookbook, renderProfile, renderEditProfile, renderSettings, renderSignIn } from "./js/profile.js";
@@ -35,6 +36,8 @@ const ROUTES = [
   [/^\/add\/guided\/(photo|text|voice)$/, (m) => renderGuided(m[1])],
   [/^\/add\/video$/, () => renderVideo()],
   [/^\/add\/sort$/, () => renderVideo({ fromPage: true })],
+  [/^\/add\/file$/, renderFileImport],
+  [/^\/add\/file\/sort$/, () => renderVideo({ fromFile: true })],
   [/^\/add\/manual$/, () => renderForm(blankRecipe(), "new")],
   [/^\/share$/, renderShare],
   [/^\/preview$/, () => (state.preview ? renderForm(state.preview, "review") : navigate("/add", { replace: true }))],

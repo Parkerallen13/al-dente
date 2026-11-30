@@ -3,6 +3,7 @@
 // edited recipes, and the "Nice work!" screen after cook mode.
 import { app, state, api, esc, plural, toast, navigate, onLeave, savePreview, confirmDialog, promptDialog, downscaleImage, dietaryFlags, loadStatus, isLayout } from "../core.js";
 import { splitIngredient, scaleAmount, amountsFor, stepHtml, starInput, wireStars, collectionSheet } from "../recipe.js";
+import { importFile } from "../fileimport.js";
 import {
   loadSocial, getRecipe, isSaved, toggleSave, isMine, timesCooked, toMinutes, minutesOf, fmtMinutes, levelOf, servingsOf, person, you,
   avatar, photo, icon, topbar, socialChange, splash, sheet,
@@ -290,6 +291,7 @@ export async function renderAddRecipe() {
         <a class="mf-option" href="/add/link" data-link><span class="mf-tile tile-plum">${icon("link")}</span>
           <span><span class="mf-h3">Paste a link</span><span class="mf-small">Grab a recipe from a blog or cooking site.</span></span>${icon("chev")}</a>
         ${isLayout("cozy") ? [
+          ["/add/file", "pdf", "tile-sand", "Import a file", "PDF, Word, saved web page, text or photo. Read without AI."],
           ["/add/video", "video", "tile-tomato", "From a video or post", "Instagram, TikTok, YouTube: the caption, on-screen text, or what's said."],
           ["/add/guided/photo", "camera", "tile-sand", "Scan it step by step", "Scan the ingredients, then the steps. Works without AI."],
           ["/add/guided/voice", "mic", "tile-green", "Record a voice memo", "Say the ingredients, then the steps."],
@@ -305,7 +307,18 @@ export async function renderAddRecipe() {
     if (!files.length) return;
     // Without an AI key, photos go through the on-device scanner (ingredients, then steps).
     if (!state.ai) {
-      if (kind === "pdf") return toast("Reading PDFs needs an AI key. Try a photo or paste a link instead.", 4000);
+      // Read on this device instead, like any imported file.
+      if (kind === "pdf") {
+        const stop = splash("Reading your PDF");
+        try {
+          await importFile(files[0]);
+        } catch (err) {
+          toast(err.message, 5000);
+        } finally {
+          stop();
+        }
+        return;
+      }
       toast("Scan the ingredients first, then the steps");
       return navigate("/add/guided/photo");
     }

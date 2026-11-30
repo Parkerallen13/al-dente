@@ -1467,3 +1467,16 @@ body:has(.cook-foot) .toast { bottom: calc(96px + var(--safe-b)); }
 :root:is([data-layout="bistro"], [data-layout="cozy"]) .community .thumbs .thumb { border-radius: 2px; }
 :root:is([data-layout="bistro"], [data-layout="cozy"]) .community .thumbs .thumb-link:first-child:not(:only-child) { grid-column: span 2; grid-row: span 2; }
 :root:is([data-layout="bistro"], [data-layout="cozy"]) .community .thumbs .thumb-link .strong { font-family: var(--serif); font-style: italic; font-weight: 400; }
+
+/* The real CookBook over Bluetooth (cookbook-ble.js), at the top of the Cookbook tab. */
+.ble-panel { display: flex; flex-direction: column; gap: 12px; }
+.ble-chip { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--surface-2); color: var(--ink); white-space: nowrap; }
+.ble-chip-ok { background: var(--herb-soft); color: var(--herb); }
+.ble-chip-warn { background: var(--accent-soft); color: var(--accent); }
+.ble-msg { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.ble-msg.bad { color: var(--accent); font-weight: 600; }
+.ble-msg.good { color: var(--herb); font-weight: 600; }
+.ble-code { max-width: 120px; letter-spacing: 0.3em; font-variant-numeric: tabular-nums; }
+.ble-list .row-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.ble-acts { flex: none; gap: 6px; }
+.btn.btn-danger { border-color: var(--accent); color: var(--accent); }

@@ -6,6 +6,11 @@ import { app, state, esc, plural, toast, navigate, saveProfile, onLeave, promptD
 import { splitIngredient } from "../recipe.js";
 import { loadSocial, getRecipe, icon, topbar, person, you, fmtMinutes, minutesOf, servingsOf } from "./ui.js";
 import { stepMinutes } from "./recipe.js";
+import { ble, sendRecipe, connectCookbook, onBleChange } from "../ble.js";
+
+// Either the real CookBook is connected over Bluetooth, or the simulator is paired.
+const live = () => ble.status === "ready";
+const ready = () => live() || state.profile.cookbook?.connected;
 
 const steps = (r) => r.stepGroups.flatMap((g) => g.steps);
 const ingredients = (r) => r.ingredientGroups.flatMap((g) => g.items);
@@ -37,8 +42,8 @@ export async function renderSendSetup(recipeId) {
         <p class="mf-sub">${esc(r.title)} · ${plural(pageCount(r, o), "page")}</p>
         <div class="mf-card-box mf-device-row">
           <span class="mf-tile tile-ink">${icon("book", 20)}</span>
-          <span class="mf-grow"><b>Kitchen Cookbook</b><span class="mf-small">${cookbook.connected ? `<i class="mf-green-dot"></i> Connected · 82% battery` : "Not paired yet"}</span></span>
-          ${cookbook.connected ? `<a class="mf-see" href="/cookbook" data-link>Change</a>` : `<button type="button" class="mf-btn mf-btn-ink mf-btn-sm" id="pair">Pair</button>`}
+          <span class="mf-grow"><b>${live() ? esc(ble.name) : "Kitchen Cookbook"}</b><span class="mf-small">${live() ? `<i class="mf-green-dot"></i> Connected over Bluetooth` : ble.status === "code" ? "Type its code on the Cookbook tab" : cookbook.connected ? `<i class="mf-green-dot"></i> Simulator paired` : "Not connected"}</span></span>
+          ${live() || cookbook.connected ? `<a class="mf-see" href="/cookbook" data-link>Change</a>` : `<span class="row"><button type="button" class="mf-btn mf-btn-ink mf-btn-sm" id="connect">Connect</button><button type="button" class="mf-btn mf-btn-outline mf-btn-sm" id="pair">Simulator</button></span>`}
         </div>
         <p class="mf-label">Add to chapter</p>
         <div class="mf-chips">${[...new Set([...chapters, o.chapter])].map((c) => `<button type="button" class="mf-chip mf-chip-ink ${o.chapter === c ? "is-on" : ""}" data-chapter="${esc(c)}">${esc(c)}</button>`).join("")}
@@ -47,7 +52,7 @@ export async function renderSendSetup(recipeId) {
           ${[["photo", "Include photo", "Printed in grayscale"], ["large", "Large print", "Easier to read from the stove"], ["oneStep", "One step per page", "Turn pages as you cook"]]
             .map(([k, t, s]) => `<label class="mf-toggle-row"><span><b>${t}</b><span class="mf-small">${s}</span></span><input type="checkbox" class="mf-switch mf-switch-ink" data-opt="${k}" ${o[k] ? "checked" : ""}></label>`).join("")}
         </div>
-        <div class="mf-sticky"><a class="mf-btn mf-btn-ink mf-btn-block ${cookbook.connected ? "" : "is-disabled"}" href="/cookbook/check?recipe=${esc(r.id)}" data-link id="go">${icon("eye")} Preview ${plural(pageCount(r, o), "page")}</a></div>
+        <div class="mf-sticky"><a class="mf-btn mf-btn-ink mf-btn-block ${ready() ? "" : "is-disabled"}" href="/cookbook/check?recipe=${esc(r.id)}" data-link id="go">${icon("eye")} Preview ${plural(pageCount(r, o), "page")}</a></div>
       </section>`;
     app.querySelectorAll("[data-chapter]").forEach((b) =>
       b.addEventListener("click", () => {
@@ -72,15 +77,20 @@ export async function renderSendSetup(recipeId) {
       toast("Cookbook paired");
       renderSendSetup(recipeId);
     });
+    document.getElementById("connect")?.addEventListener("click", connectCookbook);
     document.getElementById("go").addEventListener("click", (e) => {
-      if (!state.profile.cookbook?.connected) {
+      if (!ready()) {
         e.preventDefault();
         e.stopImmediatePropagation();
-        toast("Pair your Cookbook first");
+        toast("Connect your Cookbook first");
       }
     });
   };
   draw();
+  onLeave(onBleChange(() => {
+    if (ble.status === "code") return navigate("/cookbook");
+    draw();
+  }));
 }
 
 // ---------------------------------------------------------------------------
@@ -125,7 +135,7 @@ export async function renderSendCheck(recipeId) {
   await loadSocial();
   const r = await getRecipe(recipeId);
   const o = options(recipeId, r);
-  if (!state.profile.cookbook?.connected) return navigate(`/cookbook/send?recipe=${recipeId}`, { replace: true });
+  if (!ready()) return navigate(`/cookbook/send?recipe=${recipeId}`, { replace: true });
   const total = pageCount(r, o);
   const first = 10 + 4 * (state.profile.cookbook.items?.length ?? 0);
   let page = 0;
@@ -174,26 +184,29 @@ export async function renderSending(recipeId) {
   const r = await getRecipe(recipeId);
   const o = options(recipeId, r);
   const cookbook = state.profile.cookbook ?? {};
-  if (!cookbook.connected) return navigate(`/cookbook/send?recipe=${recipeId}`, { replace: true });
+  if (!ready()) return navigate(`/cookbook/send?recipe=${recipeId}`, { replace: true });
+  const viaBle = live();
   const total = pageCount(r, o);
   const items = (cookbook.items ?? []).filter((i) => i.recipeId !== r.id);
   const page = 10 + 4 * items.length;
-  const stages = [`Formatted for e-ink|${plural(total, "page")}`, `Added to ${o.chapter}|Page ${page}`, "Sending over Wi-Fi|", "Refreshing the page|"];
+  const stages = [`Formatted for e-ink|${plural(total, "page")}`, `Added to ${o.chapter}|Page ${page}`, viaBle ? `Sending over Bluetooth|${ble.name}` : "Sending over Wi-Fi|", "Refreshing the page|"];
   app.innerHTML = `
     <section class="mf-screen mf-focus mf-send mf-sending">
       <header class="mf-top"><a class="mf-round" href="/recipe/${esc(r.id)}" data-link aria-label="Close">${icon("x", 18)}</a><span class="mf-top-title">Cookbook</span><span class="mf-top-action"></span></header>
       <div id="send-body">
         ${deviceArt(false)}
         <h1 class="mf-title">Sending to your Cookbook…</h1>
-        <p class="mf-sub">Keep it nearby and on Wi-Fi.</p>
+        <p class="mf-sub">${viaBle ? "Keep it within a few meters." : "Keep it nearby and on Wi-Fi."}</p>
         <div class="mf-card-box mf-stages">${stages.map((s, i) => `<div class="mf-stage" data-stage="${i}"><span class="mf-stage-dot"></span><span class="mf-grow">${esc(s.split("|")[0])}</span><span class="mf-small">${esc(s.split("|")[1])}</span></div>`).join("")}</div>
         <div class="mf-progress"><span>About 3 seconds</span><span id="pct">0%</span></div>
         <span class="mf-bar mf-bar-ink"><span id="bar" style="width:0"></span></span>
         <a class="mf-link mf-center" href="/" data-link>Keep browsing</a>
       </div>
     </section>`;
-  // Saved right away, so leaving early still sends it; the stages are for show.
+  // Saved right away, so leaving early still sends it; the stages are for show. Over
+  // Bluetooth the recipe really goes now, and the last screen waits for it.
   saveProfile({ cookbook: { ...cookbook, items: [...items, { recipeId: r.id, sentAt: new Date().toISOString() }] } });
+  const sent = viaBle ? sendRecipe(r).then(() => null, (err) => err) : Promise.resolve(null);
   let stage = 0;
   const timer = setInterval(() => {
     const el = app.querySelector(`[data-stage="${stage}"]`);
@@ -206,9 +219,36 @@ export async function renderSending(recipeId) {
     document.getElementById("bar").style.width = `${pct}%`;
     if (stage < stages.length) return;
     clearInterval(timer);
-    setTimeout(() => {
+    setTimeout(async () => {
+      const err = await sent;
       const body = document.getElementById("send-body");
       if (!body) return;
+      if (err) {
+        body.innerHTML = `
+        ${deviceArt(false)}
+        <h1 class="mf-title mf-center">Didn't reach your Cookbook</h1>
+        <p class="mf-sub mf-center">${esc(err.message || String(err))}</p>
+        <div class="mf-sticky mf-sticky-stack">
+          <a class="mf-btn mf-btn-ink mf-btn-block" href="/cookbook/send?recipe=${esc(r.id)}" data-link>Try again</a>
+          <a class="mf-link mf-center" href="/cookbook" data-link>Check the connection</a>
+        </div>`;
+        return;
+      }
+      if (viaBle) {
+        body.innerHTML = `
+        ${deviceArt(true)}
+        <h1 class="mf-title mf-center">It's on your Cookbook</h1>
+        <p class="mf-sub mf-center">${esc(r.title)} is in ${esc(ble.name)}'s recipe list.</p>
+        <div class="mf-card-box mf-landed">
+          <div class="mf-landed-row"><span class="mf-tile tile-sand">${icon("book", 20)}</span><span><b>Open it on the Cookbook</b><span class="mf-small">Press any button, then pick it from the list</span></span></div>
+          <div class="mf-landed-row"><span class="mf-tile tile-sand">${icon("refresh", 20)}</span><span><b>Changed it later?</b><span class="mf-small">The Cookbook tab shows it as changed, with an Update button</span></span></div>
+        </div>
+        <div class="mf-sticky mf-sticky-stack">
+          <a class="mf-btn mf-btn-ink mf-btn-block" href="/recipe/${esc(r.id)}" data-link>Done</a>
+          <a class="mf-link mf-center" href="/cookbook" data-link>See everything on it</a>
+        </div>`;
+        return;
+      }
       body.innerHTML = `
         ${deviceArt(true)}
         <h1 class="mf-title mf-center">It's in your Cookbook</h1>
