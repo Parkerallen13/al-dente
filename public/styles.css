@@ -769,7 +769,6 @@ input[type="radio"] { flex: none; width: 20px; height: 20px; margin: 0; accent-c
 .qty { font-weight: 700; }
 /* Amounts written into steps, so you don't have to look back at the list. */
 .amt { padding: 0 3px; border-radius: 4px; background: var(--surface-2); font-weight: 700; white-space: nowrap; }
-.eink .amt { padding: 0; background: none; font-weight: 800; }
 
 /* From a video or post: the three places a recipe can be, and sorting its lines. */
 .source-option { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--surface); }
@@ -1036,58 +1035,19 @@ input[type="radio"] { flex: none; width: 20px; height: 20px; margin: 0; accent-c
 .device-thumb { flex: none; width: 40px; height: 52px; border: 5px solid #575757; border-bottom-width: 12px; border-radius: 6px; background: #e6e6e6; }
 .device-thumb-sm { width: 30px; height: 40px; border-width: 4px; border-bottom-width: 9px; }
 
-/* The simulated e-ink device keeps its own colors in light and dark mode, like real hardware. */
-.device {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: min(312px, 100%);
-  padding: 16px 16px 12px;
-  border-radius: 22px;
-  background: #575757;
-}
-.device-screen { height: 372px; overflow: hidden; border: 2px solid #111; border-radius: 4px; }
-.device-buttons { display: flex; justify-content: space-between; }
-.dbtn { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 66px; padding: 0; border: 0; background: none; color: #ffffff; font-size: 11px; font-weight: 600; }
-.dbtn-key { width: 44px; height: 14px; border: 2px solid #111; border-radius: 7px; background: #a6a6a6; transition: transform 0.06s; }
-.dbtn:hover .dbtn-key { background: #ffffff; }
-.dbtn:active .dbtn-key { transform: translateY(2px); }
-.device-sm { width: 220px; padding: 12px 12px 10px; gap: 10px; border-radius: 16px; }
-.device-sm .device-screen { height: 150px; }
-.device-sm .dbtn { width: 46px; font-size: 9px; }
-.device-sm .dbtn-key { width: 32px; height: 10px; }
-.stage .device { width: min(350px, 100%); }
-.stage .device-screen { height: 470px; }
-.stage .eink-step { font-size: 15px; }
-
-.eink {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  background: #e6e6e6;
-  color: #111111;
-  font-size: 13px;
-  line-height: 1.35;
-}
-.eink.refresh { animation: eink-flash 0.18s steps(2); }
-@keyframes eink-flash { 0% { filter: invert(1); } }
-.eink-head { display: flex; justify-content: space-between; gap: 8px; padding-bottom: 6px; border-bottom: 2px solid #111111; font-family: var(--sans); font-size: 10px; font-weight: 800; letter-spacing: 0.08em; }
-.eink-title { font-size: 18px; font-weight: 700; line-height: 1.2; }
-.eink-big { margin: auto 0; font-size: 16px; font-weight: 700; text-align: center; }
-.eink-section { font-family: var(--sans); font-size: 10px; font-weight: 800; letter-spacing: 0.08em; }
-.eink-ing { display: flex; flex-direction: column; gap: 3px; }
-.eink-list { display: flex; flex-direction: column; }
-.eink-row { display: flex; justify-content: space-between; gap: 8px; padding: 9px 8px; border-bottom: 1px solid #a6a6a6; }
-.eink-row span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.eink-row span:last-child { flex: none; }
-.eink-row.is-selected { border-color: #111111; background: #111111; color: #e6e6e6; font-weight: 700; }
-.eink-steps { display: flex; flex-direction: column; gap: 10px; }
-.eink-step { display: flex; gap: 8px; font-size: 13px; }
-.eink-step b { text-decoration: underline; }
-.eink-num { flex: none; font-weight: 800; }
-.eink-foot { display: flex; justify-content: space-between; margin-top: auto; padding-top: 6px; border-top: 2px solid #111111; font-family: var(--sans); font-size: 10px; font-weight: 700; }
+/* A CookBook page as the board draws it (Send to CookBook): 480 x 800 portrait, black
+   title bar, 36 characters a line, button hints at the bottom. It keeps its own colors in
+   light and dark mode, like the real panel. */
+/* Sizes are the sketch's pixels as a share of its 480 px width (1 px = 0.2083cqw): a 60 px
+   title bar, text size 2 (12 px wide characters on 22 px lines), 24 px margins and a 36 px footer. */
+.eink-wrap { display: flex; justify-content: center; }
+.eink-page { width: min(340px, 100%); padding: 10px; border-radius: 12px; background: #2b2b2b; }
+.eink-screen { display: flex; flex-direction: column; aspect-ratio: 480 / 800; overflow: hidden; background: #f1f0eb; color: #111111; container-type: inline-size; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.eink-page-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 2.5cqw; height: 12.5cqw; padding: 0 5cqw; background: #111111; color: #ffffff; font-size: 6.25cqw; font-weight: 700; }
+.eink-page-head span { white-space: pre; }
+.eink-page-head span:last-child { flex: none; font-size: 4.17cqw; }
+.eink-page-body { flex: 1; margin: 0; padding: 2.08cqw 5cqw 0; overflow: hidden; font: inherit; font-size: 4.17cqw; line-height: 4.58cqw; white-space: pre; }
+.eink-page-foot { flex: none; height: 7.5cqw; padding: 2.08cqw 5cqw 0; border-top: 1px solid #111111; font-size: 4.17cqw; white-space: pre; }
 
 /* ---------- Book view ---------- */
 
@@ -1249,7 +1209,7 @@ body:has(.cook-foot) .toast { bottom: calc(96px + var(--safe-b)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .spinner, .timer.is-done, .sheet, .record.is-recording, .eink.refresh { animation: none; }
+  .spinner, .timer.is-done, .sheet, .record.is-recording { animation: none; }
 }
 
 /* ---------- Motion ----------
@@ -1359,8 +1319,8 @@ body:has(.cook-foot) .toast { bottom: calc(96px + var(--safe-b)); }
 :root:is([data-layout="bistro"], [data-layout="cozy"]) .cook .cook-step b { background: none; color: var(--accent); }
 :root:is([data-layout="bistro"], [data-layout="cozy"]) .screen:has(.hero-art) .display { font-family: var(--chalk); font-size: 56px; }
 
-/* Everything reads in Baskerville, like a printed menu. Only the e-ink simulator keeps
-   its own sans, because it stands in for real hardware. */
+/* Everything reads in Baskerville, like a printed menu. The CookBook page preview
+   keeps its own monospace, because it shows real hardware. */
 :root:is([data-layout="bistro"], [data-layout="cozy"]) body { font-family: var(--serif); font-size: 17px; }
 /* Baskerville's small letters run short, so small text steps up a size to stay readable. */
 :root:is([data-layout="bistro"], [data-layout="cozy"]) :is(.small, .hint) { font-size: 15px; }

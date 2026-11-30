@@ -4,7 +4,7 @@ import {
   app, state, api, refreshLibrary, loadCommunities, saveProfile, navigate, esc, toast, plural, shortDate,
   thumbHtml, avatar, stars, downscaleImage, DIETS, confirmDialog, loadAccount, LAYOUTS, isLayout,
 } from "./core.js";
-import { deviceHtml } from "./cookbook.js";
+import { ble } from "./ble.js";
 import { enterKitchen } from "./start.js";
 
 const progress = (step, back) => `<header class="topbar">
@@ -123,13 +123,13 @@ export function renderSetupCookbook() {
     <section class="screen">
       ${progress(3, "/setup/dietary")}
       <div class="onb">
-        <div class="row" style="justify-content: center">${deviceHtml(`<div class="eink-head"><span>AL DENTE</span><span>Ready</span></div><div class="eink-big">Hold Select to pair</div>`, "sm")}</div>
+        <div class="row" style="justify-content: center"><span class="device-thumb" aria-hidden="true"></span></div>
         <div class="stack-sm">
-          <h1 class="h1">Do you have an Al Dente cookbook?</h1>
-          <p class="muted">It's a small e-ink screen for your kitchen. Send a recipe from your phone, then cook without touching your phone. The device isn't out yet, so Al Dente includes a simulator you can try.</p>
+          <h1 class="h1">Do you have an al Dente CookBook?</h1>
+          <p class="muted">It's an e-ink screen for your kitchen. Send recipes to it over Bluetooth, then cook without touching your phone. You can connect it any time from the Cookbook tab.</p>
         </div>
         <div class="onb-foot">
-          <button class="btn btn-primary" type="button" data-finish="connect">Set up the simulator</button>
+          <button class="btn btn-primary" type="button" data-finish="connect">Connect my CookBook</button>
           <button class="btn" type="button" data-finish="skip">Not now</button>
         </div>
       </div>
@@ -137,13 +137,10 @@ export function renderSetupCookbook() {
   app.querySelectorAll("[data-finish]").forEach((b) =>
     b.addEventListener("click", async () => {
       const connect = b.dataset.finish === "connect";
-      await saveProfile({ onboarded: true, ...(connect ? { cookbook: { ...state.profile.cookbook, connected: true } } : {}) });
-      if (connect) toast("Cookbook simulator paired");
-      navigate("/", { replace: true });
+      await saveProfile({ onboarded: true });
+      navigate(connect ? "/cookbook" : "/", { replace: true });
     }),
   );
-  // Pressing Select on the little device pairs it too.
-  app.querySelector('.device [data-key="select"]').addEventListener("click", () => app.querySelector('[data-finish="connect"]').click());
 }
 
 // ---------------------------------------------------------------------------
@@ -285,7 +282,7 @@ export function renderSettings() {
         <section class="section">
           <h2 class="h3">Cookbook</h2>
           <a class="list-row" href="/cookbook" data-link><span class="device-thumb device-thumb-sm" aria-hidden="true"></span>
-            <span class="row-text grow"><span class="row-title">Kitchen cookbook</span><span class="row-sub">${p.cookbook.connected ? "Simulator paired" : "Not paired"}</span></span><span class="chev" aria-hidden="true">›</span></a>
+            <span class="row-text grow"><span class="row-title">Kitchen CookBook</span><span class="row-sub">${ble.status === "ready" ? `Connected to ${esc(ble.name)}` : "Not connected"}</span></span><span class="chev" aria-hidden="true">›</span></a>
         </section>
         ${state.publicView ? `<section class="section">
           <h2 class="h3">Account</h2>

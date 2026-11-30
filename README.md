@@ -30,8 +30,8 @@ On Android, install Al Dente from Chrome's menu (**Install app**) and it appears
 - **Dietary flags**: recipes that may not fit your needs (dairy, nuts, gluten, meat, or anything you list) are marked on cards and recipe pages. The check is based on ingredient names, so it can miss things
 - Ratings, **I made this**, private notes on each recipe, and a cooking history on your profile
 - **Cook mode**: three large steps per page, one-tap timers for any time a step mentions, the screen kept awake, and an assistant you can type or speak questions to
-- **The real CookBook over Bluetooth**: the Cookbook tab connects to the e-ink board running `Cookbook_bluetooth.ino` (Chrome or Edge on a computer or Android; not Safari or iPhone). Choose **Bluetooth** on the CookBook, tap **Connect to CookBook**, and type the 4-digit code it shows (once per browser). Each recipe shows whether it's on the CookBook, changed since it was sent, or not on it, with **Send**, **Update**, **Remove** and **Send all**. **Send to Cookbook** on a recipe page sends it for real while the CookBook is connected. The connection code is in `public/js/ble.js`, and it follows the sketch's `proto.h`
-- **Cookbook**: a simulator of the Al Dente e-ink kitchen device. Pair it, send recipes, and use its four buttons (or the arrow keys, Enter and Esc). **Book view** reads any recipe as book pages
+- **The real CookBook over Bluetooth**: the Cookbook tab connects to the e-ink board running `Cookbook_bluetooth.ino` (Chrome or Edge on a computer or Android; not Safari or iPhone). Choose **Bluetooth** on the CookBook, tap **Connect to CookBook**, and type the 4-digit code it shows (once per browser). Each recipe shows whether it's on the CookBook, changed since it was sent, or not on it, with **Send**, **Update**, **Remove** and **Send all**. The connection code is in `public/js/ble.js`, and it follows the sketch's `proto.h`
+- **Send to CookBook** on a recipe shows its pages exactly as the CookBook will draw them (36 characters a line, 31 lines a page), then sends it. **Book view** reads any recipe as book pages, no device needed
 - **Community**: join communities, share a recipe from your library with a caption, like and comment on posts, and save recipes from posts into your library. The sample posts come from made-up home cooks and are marked Sample.
 - Collections you can create, rename and delete, plus favorites and search
 - Light, dark, or match-your-device appearance (**Profile → Settings**)
@@ -92,7 +92,7 @@ Everything is saved in `data/recipes.json` inside this folder. Back up that file
 
 Community posts are saved in `data/community.json`, also on this computer only. Al Dente has no accounts yet, so you're the only real poster. The feed starts with a few posts marked **Sample** so there's something to look at. Delete `data/community.json` to reset the feed to those samples.
 
-Your profile (name, photo, dietary needs, theme, layout, joined communities, and the cookbook simulator) is saved in `data/profile.json`. Delete it to start setup over.
+Your profile (name, photo, dietary needs, theme, layout, and joined communities) is saved in `data/profile.json`. Delete it to start setup over.
 
 The Midfi layout's social side is saved in `data/social.json`: the recipes you've saved, sample recipes you've cooked, your RSVPs and "I'll bring it" offers, friend requests you've accepted or sent, when you last read notifications, and the dinners you host. Delete it to start the samples over.
 

@@ -5,7 +5,7 @@ import { app, state, api, navigate, setRouter, leave, applyTheme, loadStatus, vi
 import { renderLibrary, renderImport, renderShare } from "./js/library.js";
 import { blankRecipe, renderForm, renderSaved, renderRecipe, renderDone } from "./js/recipe.js";
 import { renderCook } from "./js/cook.js";
-import { renderCookbook, renderDevice, renderSend, renderPreview, renderSent, renderBook } from "./js/cookbook.js";
+import { renderCookbook, renderSend, renderBook } from "./js/cookbook.js";
 import { renderFeed, renderPost, renderNewPost, renderFindCommunities, renderCommunityRecipe, renderPerson, renderCreateCommunity } from "./js/community.js";
 import { renderGuided, renderVideo } from "./js/scan.js";
 import { renderFileImport } from "./js/fileimport.js";
@@ -21,7 +21,6 @@ import { renderEvents, renderEvent, renderHost } from "./js/mf/events.js";
 import { renderAccount, renderNotifications, renderFriends, renderAddFriends, renderWelcomeMf } from "./js/mf/people.js";
 import { renderCommunityHome } from "./js/mf/home.js";
 import { renderMessages, renderThread } from "./js/mf/messages.js";
-import { renderSendSetup, renderSendCheck, renderSending } from "./js/mf/send.js";
 
 const recipe = (id) => api(`/api/recipes/${id}`);
 
@@ -47,10 +46,7 @@ const ROUTES = [
   [/^\/recipe\/([\w-]+)\/cook$/, async (m) => renderCook(await recipe(m[1]))],
   [/^\/recipe\/([\w-]+)\/done$/, async (m) => renderDone(await recipe(m[1]))],
   [/^\/cookbook$/, renderCookbook],
-  [/^\/cookbook\/device$/, renderDevice],
   [/^\/cookbook\/send$/, renderSend],
-  [/^\/cookbook\/preview$/, renderPreview],
-  [/^\/cookbook\/sent$/, renderSent],
   [/^\/cookbook\/book$/, renderBook],
   [/^\/community$/, renderFeed],
   [/^\/community\/new$/, renderNewPost],
@@ -68,9 +64,8 @@ const ROUTES = [
 ];
 
 // Midfi's screens come first; anything they don't cover (settings, sign-in, setup,
-// importing from a link or a scan, the cookbook simulator) uses the shared screens above.
+// importing from a link or a scan, sending to the CookBook) uses the shared screens above.
 // Cozy also reaches Classic's library, profile and community from its tabs and menus.
-const query = (key) => new URLSearchParams(location.search).get(key);
 const MF_ROUTES = [
   [/^\/welcome$/, renderWelcomeMf],
   // Cozy's home is Community, which takes in Discover's search and the dinners.
@@ -98,14 +93,11 @@ const MF_ROUTES = [
   [/^\/recipe\/([\w-]+)\/edit$/, async (m) => renderReview(await getRecipe(m[1]), "edit")],
   [/^\/recipe\/([\w-]+)\/cook$/, async (m) => renderCook(await getRecipe(m[1]))],
   [/^\/recipe\/([\w-]+)\/done$/, async (m) => renderCooked(await getRecipe(m[1]))],
-  [/^\/cookbook\/send$/, () => (query("recipe") ? renderSendSetup(query("recipe")) : renderSend())],
-  [/^\/cookbook\/check$/, () => renderSendCheck(query("recipe"))],
-  [/^\/cookbook\/sending$/, () => renderSending(query("recipe"))],
 ];
 const midfi = () => document.documentElement.dataset.screens === "midfi";
 
 // Screens that only make changes. Visitors to the public view are sent to sign in.
-const EDIT_SCREENS = /^\/(welcome|setup\/|add(\/|$)|share|preview$|saved\/|recipe\/[\w-]+\/(edit|done)$|community\/(new|find|create)$|messages(\/|$)|profile\/edit$|cookbook\/(send|preview|sent|check|sending)$|events\/(new|[\w-]+\/edit)$)/;
+const EDIT_SCREENS = /^\/(welcome|setup\/|add(\/|$)|share|preview$|saved\/|recipe\/[\w-]+\/(edit|done)$|community\/(new|find|create)$|messages(\/|$)|profile\/edit$|cookbook\/send$|events\/(new|[\w-]+\/edit)$)/;
 
 // Screens without the tab bar: setup, adding, reviewing, editing, cooking, and posting.
 const FOCUS_SCREENS = /^\/(welcome|setup\/|add\/|share|preview$|saved\/|recipe\/[\w-]+\/(edit|cook|done)$|community\/(new|create)$|profile\/edit$|signin$|start$|signup$)/;

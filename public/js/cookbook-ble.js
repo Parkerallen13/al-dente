@@ -12,7 +12,7 @@ const CHIPS = {
 let query = "";
 let message = ["", ""]; // [text, "good" | "bad" | ""]
 
-function panelHtml() {
+function panelHtml(compact) {
   const unsupported = bleUnsupported();
   const head = (chip, kind) => `<div class="row"><span class="device-thumb" aria-hidden="true"></span>
       <span class="row-text grow"><span class="row-title">Your CookBook</span><span class="row-sub">Bluetooth${ble.name ? ` · ${esc(ble.name)}` : ""}</span></span>
@@ -36,7 +36,10 @@ function panelHtml() {
       </form>${note}`;
   }
 
-  // Ready.
+  // Ready. The compact panel (on the Send screen) stops at the connection.
+  if (compact) {
+    return `${head("Connected", "ble-chip-ok")}<div class="row"><a class="u small grow" href="/cookbook" data-link>See everything on it</a><button class="btn btn-sm" type="button" id="ble-disconnect">Disconnect</button></div>${note}`;
+  }
   const recipes = [...state.recipes].sort((a, b) => a.title.localeCompare(b.title));
   const shown = recipes.filter((r) => r.title.toLowerCase().includes(query));
   const others = otherFiles(state.recipes);
@@ -68,10 +71,10 @@ function panelHtml() {
 }
 
 // Renders the panel into `box` and keeps it up to date until the screen is left.
-export function mountBlePanel(box) {
+export function mountBlePanel(box, { compact = false } = {}) {
   const draw = () => {
     const focused = document.activeElement?.id;
-    box.innerHTML = panelHtml();
+    box.innerHTML = panelHtml(compact);
     if (focused === "ble-search") {
       const input = document.getElementById("ble-search");
       input?.focus();

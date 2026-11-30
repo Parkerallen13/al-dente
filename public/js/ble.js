@@ -324,33 +324,39 @@ export function recipeText(r) {
   return toDeviceText(out.join("\n"));
 }
 
-// About how many CookBook pages a text fills (the same wrapping as the sketch).
-export function pageCount(text) {
-  let lines = 0;
+// The text split into the CookBook's pages: lines wrapped at 36 characters, 31 a page,
+// exactly as the sketch's addWrapped() and loadRecipe() do it.
+export function devicePages(text) {
+  const lines = [];
   for (const para of text.split("\n")) {
-    if (!para.trim()) {
-      lines++;
+    if (!para.length) {
+      lines.push("");
       continue;
     }
-    let cur = 0;
-    for (let w of para.split(" ").filter(Boolean)) {
-      while (w.length > CHARS_PER_LINE) {
-        if (cur) lines++;
-        cur = 0;
-        lines++;
-        w = w.slice(CHARS_PER_LINE);
+    let line = "";
+    for (let word of para.split(" ")) {
+      if (!word) continue;
+      while (word.length > CHARS_PER_LINE) {
+        if (line) lines.push(line);
+        line = "";
+        lines.push(word.slice(0, CHARS_PER_LINE));
+        word = word.slice(CHARS_PER_LINE);
       }
-      if (!cur) cur = w.length || 1;
-      else if (cur + 1 + w.length <= CHARS_PER_LINE) cur += 1 + w.length;
+      if (!line) line = word;
+      else if (line.length + 1 + word.length <= CHARS_PER_LINE) line += ` ${word}`;
       else {
-        lines++;
-        cur = w.length;
+        lines.push(line);
+        line = word;
       }
     }
-    if (cur) lines++;
+    if (line) lines.push(line);
   }
-  return Math.max(1, Math.ceil(lines / LINES_PER_PAGE));
+  if (!lines.length) lines.push("(empty file)");
+  const pages = [];
+  for (let i = 0; i < lines.length; i += LINES_PER_PAGE) pages.push(lines.slice(i, i + LINES_PER_PAGE));
+  return pages;
 }
+export const pageCount = (text) => devicePages(text).length;
 
 // The recipe's file name on the CookBook: made from its title the first time it's sent,
 // then kept, so renaming the recipe updates the same file instead of adding another.

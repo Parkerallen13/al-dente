@@ -1,355 +1,105 @@
-// Cookbook tab. The Al Dente cookbook is an e-ink kitchen device that doesn't exist
-// yet, so this is a simulator: pair it, send recipes to it, and use its own screens
-// with its four buttons. Book view reads any recipe as pages, no device needed.
-import { app, state, refreshLibrary, saveProfile, navigate, onLeave, esc, toast, plural, shortDate, openSheet, confirmDialog, thumbHtml } from "./core.js";
+// Cookbook tab: the real al Dente CookBook (the e-ink board running
+// Cookbook_bluetooth.ino) over Bluetooth, sending a recipe to it with a preview of its
+// pages, and Book view, which reads any recipe as pages with no device needed.
+import { app, state, refreshLibrary, navigate, esc, toast, plural, openSheet, thumbHtml, alsoOnLeave } from "./core.js";
 import { scaleIngredient, sourceName, amountsFor, stepHtml } from "./recipe.js";
-import { highlight } from "./cook.js";
 import { mountBlePanel } from "./cookbook-ble.js";
-import { ble, sendRecipe } from "./ble.js";
-
-// The real CookBook over Bluetooth sits at the top of the Cookbook tab.
-const blePanel = () => `<div class="box-card ble-panel" id="ble-panel"></div>`;
-
-const cookbook = () => state.profile.cookbook;
-
-// Recipes on the device, newest first, skipping any deleted from the library since.
-const onDevice = () =>
-  cookbook().items
-    .map((item) => ({ ...item, recipe: state.recipes.find((r) => r.id === item.recipeId) }))
-    .filter((item) => item.recipe)
-    .sort((a, b) => b.sentAt.localeCompare(a.sentAt));
+import { ble, onBleChange, sendRecipe, recipeStatus, recipeText, devicePages, fileFor, prettyFile } from "./ble.js";
 
 const bookCallout = () => `<div class="callout">
-  <span class="row-title">No cookbook device?</span>
-  <span class="row-sub">Read any recipe as a book page right in the app.</span>
+  <span class="row-title">Read without the CookBook</span>
+  <span class="row-sub">Book view shows any recipe as book pages right in the app.</span>
   <a class="btn btn-sm self-start" href="/cookbook/book" data-link>Open book view</a></div>`;
 
 // ---------------------------------------------------------------------------
-// The device
-
-const KEYS = [["prev", "Previous"], ["next", "Next"], ["select", "Select"], ["back", "Back/Menu"]];
-const KEYBOARD = { ArrowDown: "next", ArrowRight: "next", ArrowUp: "prev", ArrowLeft: "prev", Enter: "select", Escape: "back", Backspace: "back" };
-
-export function deviceHtml(screen = "", size = "") {
-  return `<div class="device ${size ? `device-${size}` : ""}">
-    <div class="device-screen eink" id="eink" aria-live="polite">${screen}</div>
-    <div class="device-buttons">${KEYS.map(([key, label]) => `<button class="dbtn" type="button" data-key="${key}"><span class="dbtn-key"></span><span>${label}</span></button>`).join("")}</div>
-  </div>`;
-}
-
-// Wires the device's buttons and the keyboard to press(key). Returns a cleanup function.
-function wireDevice(press) {
-  const screen = document.getElementById("eink");
-  const run = (key) => {
-    press(key);
-    // A quick flash, like an e-ink panel redrawing.
-    screen.classList.remove("refresh");
-    void screen.offsetWidth;
-    screen.classList.add("refresh");
-  };
-  app.querySelector(".device-buttons").addEventListener("click", (e) => {
-    const key = e.target.closest("[data-key]")?.dataset.key;
-    if (key) run(key);
-  });
-  const onKey = (e) => {
-    if (!KEYBOARD[e.key] || e.target.closest?.("input, textarea, select") || document.querySelector(".overlay, dialog[open]")) return;
-    e.preventDefault();
-    run(KEYBOARD[e.key]);
-  };
-  document.addEventListener("keydown", onKey);
-  return () => document.removeEventListener("keydown", onKey);
-}
-
-function einkList(head, right, title, rows, index, foot) {
-  const start = Math.max(0, Math.min(index - 3, rows.length - 7));
-  return `<div class="eink-head"><span>${esc(head)}</span><span>${esc(right)}</span></div>
-    ${title ? `<div class="eink-title">${esc(title)}</div>` : ""}
-    <div class="eink-list">${rows.slice(start, start + 7).map(([left, side], i) => `<div class="eink-row ${start + i === index ? "is-selected" : ""}"><span>${esc(left)}</span><span>${esc(side)}</span></div>`).join("")}</div>
-    <div class="eink-foot"><span>${foot[0]}</span><span>${foot[1]}</span></div>`;
-}
-
-// A recipe split into device pages: ingredients first, then three steps a page.
-function einkPages(recipe) {
-  const items = recipe.ingredientGroups.flatMap((g) => [...(g.name ? [{ head: g.name }] : []), ...g.items.map((text) => ({ text }))]);
-  const amounts = amountsFor(recipe);
-  const measured = new Set();
-  const steps = recipe.stepGroups.flatMap((g) => g.steps).map((s) => stepHtml(s, amounts, 1, highlight, measured));
-  const pages = [{ kind: "ingredients", items: items.slice(0, 8), first: true }];
-  for (let i = 8; i < items.length; i += 12) pages.push({ kind: "ingredients", items: items.slice(i, i + 12) });
-  for (let i = 0; i < steps.length; i += 3) pages.push({ kind: "steps", start: i, steps: steps.slice(i, i + 3) });
-  return pages;
-}
-
-function einkPage(recipe, pages, p) {
-  const page = pages[p];
-  const name = recipe.title.length > 24 ? `${recipe.title.slice(0, 23)}…` : recipe.title;
-  const items = (list) => `<ul class="eink-ing">${list.map((i) => (i.head ? `<li class="eink-section">${esc(i.head.toUpperCase())}</li>` : `<li>${scaleIngredient(i.text, 1)}</li>`)).join("")}</ul>`;
-  const body =
-    page.kind === "steps"
-      ? `<div class="eink-steps">${page.steps.map((s, i) => `<div class="eink-step"><span class="eink-num">${page.start + i + 1}</span><p>${s}</p></div>`).join("")}</div>`
-      : page.first
-        ? `<div class="eink-title">${esc(recipe.title)}</div>
-           <div>${esc([recipe.yield && `Serves ${recipe.yield.replace(/^serves\s*/i, "")}`, recipe.totalTime].filter(Boolean).join(" · "))}</div>
-           <div class="eink-section">INGREDIENTS</div>${items(page.items)}`
-        : `<div class="eink-section">INGREDIENTS, CONTINUED</div>${items(page.items)}`;
-  return `<div class="eink-head"><span>${esc(name.toUpperCase())}</span><span>Page ${p + 1} of ${pages.length}</span></div>
-    ${body}
-    <div class="eink-foot"><span>${p === 0 ? "Back/Menu: list" : "‹ Previous"}</span><span>${p === pages.length - 1 ? "Last page" : pages[p + 1].kind === "steps" && page.kind !== "steps" ? "Next: steps ›" : "Next ›"}</span></div>`;
-}
-
-const dayLabel = (iso) => (new Date(iso).toDateString() === new Date().toDateString() ? "Today" : shortDate(iso));
-
-// ---------------------------------------------------------------------------
-// Screens
+// The Cookbook tab
 
 export async function renderCookbook() {
   await refreshLibrary();
-  if (!cookbook().connected) return renderPair();
-  const items = onDevice();
-
   app.innerHTML = `
     <section class="screen">
       <header class="topbar"><h1 class="page-title grow">Cookbook</h1></header>
       <div class="pad narrow">
-        ${blePanel()}
-        <h2 class="h3">Simulator</h2>
-        <div class="box-card"><div class="row">
-          <span class="device-thumb" aria-hidden="true"></span>
-          <span class="row-text grow"><span class="row-title">Kitchen cookbook</span><span class="row-sub"><span class="dot"></span>Simulator · paired ${shortDate(cookbook().pairedAt)}</span></span>
-          <button class="u small" type="button" id="disconnect" data-edit>Disconnect</button>
-        </div></div>
-        <div class="row"><h2 class="h3 grow">On your cookbook (${items.length})</h2><a class="u small" href="/cookbook/device" data-link>See it on the device</a></div>
-        ${items.length
-          ? `<div class="list">${items.map((i) => `<div class="list-row">${thumbHtml(i.recipe, "sm")}
-              <a class="row-text grow" href="/recipe/${i.recipe.id}" data-link><span class="row-title">${esc(i.recipe.title)}</span><span class="row-sub">Sent ${dayLabel(i.sentAt)}</span></a>
-              <button class="btn btn-sm" type="button" data-remove="${esc(i.recipeId)}" data-edit>Remove</button></div>`).join("")}</div>`
-          : `<p class="muted">Nothing on it yet. Send a few recipes, then cook from the device without touching your phone.</p>`}
-        <a class="btn btn-primary" href="/cookbook/send" data-link data-edit>Send recipes</a>
+        <p class="muted">The al Dente CookBook is an e-ink screen for your kitchen. Connect it over Bluetooth, send recipes to it, and cook from it without touching your phone.</p>
+        <div class="box-card ble-panel" id="ble-panel"></div>
         ${bookCallout()}
       </div>
     </section>`;
-
-  app.querySelector(".list")?.addEventListener("click", async (e) => {
-    const id = e.target.closest("[data-remove]")?.dataset.remove;
-    if (!id) return;
-    await saveProfile({ cookbook: { ...cookbook(), items: cookbook().items.filter((i) => i.recipeId !== id) } });
-    toast("Removed from your cookbook");
-    renderCookbook();
-  });
-  document.getElementById("disconnect").addEventListener("click", async () => {
-    if (!(await confirmDialog("Disconnect the cookbook?", "Recipes on it are cleared. Your library isn't touched.", "Disconnect"))) return;
-    await saveProfile({ cookbook: { connected: false, items: [] } });
-    renderCookbook();
-  });
   mountBlePanel(document.getElementById("ble-panel"));
 }
 
-function renderPair() {
-  app.innerHTML = `
-    <section class="screen">
-      <header class="topbar"><h1 class="page-title grow">Cookbook</h1></header>
-      <div class="pad narrow">${blePanel()}</div>
-      <div class="pad narrow center-items">
-        <h2 class="h3 self-start">Simulator</h2>
-        <p class="muted center">No CookBook yet? The Al Dente cookbook is a small e-ink screen for your kitchen. Send a recipe from your phone, then cook without touching your phone. This is a simulator, so you can try it now.</p>
-        ${deviceHtml(`<div class="eink-head"><span>AL DENTE</span><span>Ready</span></div><div class="eink-big">Hold Select to pair</div>`)}
-        <p class="small muted center" id="pair-hint">${state.editor ? "Press <b>Select</b> on the device to pair it." : "The cookbook isn't paired yet."}</p>
-        ${bookCallout()}
-      </div>
-    </section>`;
-  let paired = false;
-  const stop = wireDevice(async (key) => {
-    if (key !== "select" || paired || !state.editor) return;
-    paired = true;
-    document.getElementById("eink").innerHTML = `<div class="eink-head"><span>AL DENTE</span><span>Paired</span></div><div class="eink-big">Paired ✓<br>Send a recipe to begin</div>`;
-    await saveProfile({ cookbook: { ...cookbook(), connected: true } });
-    toast("Cookbook paired");
-    setTimeout(() => location.pathname === "/cookbook" && renderCookbook(), 900);
-  });
-  onLeave(stop);
-  mountBlePanel(document.getElementById("ble-panel"));
+// ---------------------------------------------------------------------------
+// Send one recipe: connect if needed, check its pages, then send it.
+
+// One page as the CookBook draws it: a black title bar with the page number,
+// 36-character lines, and the button hints along the bottom.
+// Titles are shortened as the sketch's drawHeader() does: text size 3 is 18 px a character,
+// next to the page number at 12 px a character, with ".." where it's cut.
+function headTitle(title, right) {
+  const max = Math.floor((480 - 2 * 24 - right.length * 12 - 12) / 18);
+  return title.length <= max ? title : `${title.slice(0, max - 2)}..`;
 }
+const einkPage = (title, lines, page, pages) => `<div class="eink-page"><div class="eink-screen" role="img" aria-label="Page ${page + 1} of ${pages} on the CookBook">
+    <div class="eink-page-head"><span>${esc(headTitle(title, `${page + 1}/${pages}`))}</span><span>${page + 1}/${pages}</span></div>
+    <pre class="eink-page-body">${esc(lines.join("\n"))}</pre>
+    <div class="eink-page-foot">1:Prev   2:Next   3:Back</div>
+  </div></div>`;
 
-export async function renderDevice() {
-  await refreshLibrary();
-  if (!cookbook().connected) return navigate("/cookbook", { replace: true });
-  const recent = onDevice();
-  const all = [...recent].sort((a, b) => a.recipe.title.localeCompare(b.recipe.title));
-  const view = { mode: "home", index: 0, recipe: null, pages: [], page: 0, from: "home" };
-  const HINTS = {
-    home: ["Device: Home", "Recipes you send show up here. Select opens one. Back/Menu opens the library."],
-    library: ["Device: Library", "Every recipe on the cookbook. Previous and Next move the highlight."],
-    recipe: ["Device: Cook view", "Three steps fit on each page. Next turns the page. Back/Menu returns to the list."],
-  };
-
-  app.innerHTML = `
-    <section class="screen stage">
-      <header class="topbar"><a class="link" href="/cookbook" data-link>‹ Cookbook</a><div class="topbar-title" id="device-title"></div></header>
-      <div class="pad center-items">
-        <p class="small muted center" id="device-hint"></p>
-        ${deviceHtml()}
-        <p class="small muted center wide-only">Keyboard works too: arrow keys, Enter, and Esc.</p>
-      </div>
-    </section>`;
-
-  const screen = document.getElementById("eink");
-  const draw = () => {
-    const [title, hint] = HINTS[view.mode];
-    document.getElementById("device-title").textContent = title;
-    document.getElementById("device-hint").textContent = hint;
-    const list = view.mode === "home" ? recent : all;
-    if (view.mode === "recipe") screen.innerHTML = einkPage(view.recipe, view.pages, view.page);
-    else if (!list.length) screen.innerHTML = `<div class="eink-head"><span>AL DENTE</span><span>Simulator</span></div><div class="eink-big">Nothing here yet.<br>Send recipes from the Cookbook tab.</div>`;
-    else if (view.mode === "home") screen.innerHTML = einkList("AL DENTE", "Simulator", "Recently sent", recent.map((i) => [i.recipe.title, dayLabel(i.sentAt)]), view.index, ["Select: open", "Back/Menu: library"]);
-    else screen.innerHTML = einkList("LIBRARY", `All · ${plural(all.length, "recipe")}`, "", all.map((i) => [i.recipe.title, i.recipe.totalTime || ""]), view.index, ["Select: open", "Back/Menu: home"]);
-  };
-  const press = (key) => {
-    const list = view.mode === "home" ? recent : all;
-    if (view.mode === "recipe") {
-      if (key === "next") view.page = Math.min(view.pages.length - 1, view.page + 1);
-      if (key === "prev") view.page = Math.max(0, view.page - 1);
-      if (key === "back") view.mode = view.from;
-    } else if (key === "back") {
-      view.mode = view.mode === "home" ? "library" : "home";
-      view.index = 0;
-    } else if (list.length) {
-      if (key === "next") view.index = (view.index + 1) % list.length;
-      if (key === "prev") view.index = (view.index - 1 + list.length) % list.length;
-      if (key === "select") Object.assign(view, { from: view.mode, mode: "recipe", recipe: list[view.index].recipe, pages: einkPages(list[view.index].recipe), page: 0 });
-    }
-    draw();
-  };
-  draw();
-  onLeave(wireDevice(press));
-}
+const SEND_LABEL = { off: "Send to CookBook", changed: "Update on CookBook", on: "Already on your CookBook" };
 
 export async function renderSend() {
   await refreshLibrary();
-  if (!cookbook().connected && ble.status !== "ready") {
-    toast("Pair the cookbook first.");
-    return navigate("/cookbook", { replace: true });
-  }
-  const preselected = new URLSearchParams(location.search).get("recipe");
-  const selected = new Set(preselected ? [preselected] : state.sendSelection);
-  const onIt = new Set(cookbook().items.map((i) => i.recipeId));
-
-  app.innerHTML = `
-    <section class="screen">
-      <header class="topbar"><a class="link" href="/cookbook" data-link>‹ Cookbook</a><div class="topbar-title">Send recipes</div></header>
-      <div class="pad narrow">
-        ${state.recipes.length ? `
-          <input class="input search" type="search" id="send-search" placeholder="Search recipes" aria-label="Search recipes">
-          <div class="row"><span class="small strong grow" id="count" aria-live="polite"></span><button class="u small" type="button" id="select-all">Select all</button></div>
-          <div class="stack-sm" id="send-list">${state.recipes.map((r) => `<label class="check-row" data-title="${esc(r.title.toLowerCase())}">
-            <input type="checkbox" name="send" value="${r.id}" ${selected.has(r.id) ? "checked" : ""}>${thumbHtml(r, "sm")}
-            <span class="row-text grow"><span class="row-title">${esc(r.title)}</span><span class="row-sub">${onIt.has(r.id) ? "Already on your cookbook" : esc([r.category, r.totalTime].filter(Boolean).join(" · "))}</span></span></label>`).join("")}</div>`
-        : `<p class="muted">Your library is empty. <a class="u" href="/add" data-link>Add a recipe</a> first.</p>`}
-      </div>
-      <div class="actionbar"><button class="btn btn-primary" type="button" id="preview">Preview on cookbook</button></div>
-    </section>`;
-
-  const boxes = () => [...app.querySelectorAll('input[name="send"]')];
-  const count = () => {
-    const n = boxes().filter((b) => b.checked).length;
-    const label = document.getElementById("count");
-    if (label) label.textContent = `${plural(n, "recipe")} selected`;
-    document.getElementById("preview").disabled = !n;
-  };
-  count();
-  app.addEventListener("change", count);
-  document.getElementById("select-all")?.addEventListener("click", () => {
-    boxes().forEach((b) => { b.checked = true; });
-    count();
-  });
-  document.getElementById("send-search")?.addEventListener("input", (e) => {
-    const q = e.target.value.trim().toLowerCase();
-    app.querySelectorAll("#send-list .check-row").forEach((row) => { row.hidden = !row.dataset.title.includes(q); });
-  });
-  document.getElementById("preview").addEventListener("click", () => {
-    state.sendSelection = boxes().filter((b) => b.checked).map((b) => b.value);
-    navigate("/cookbook/preview");
-  });
-  onLeave(() => app.removeEventListener("change", count));
-}
-
-export async function renderPreview() {
-  await refreshLibrary();
-  const chosen = state.sendSelection.map((id) => state.recipes.find((r) => r.id === id)).filter(Boolean);
-  if (!chosen.length) return navigate("/cookbook/send", { replace: true });
-  let which = 0;
+  const id = new URLSearchParams(location.search).get("recipe");
+  const recipe = state.recipes.find((r) => r.id === id);
+  if (!recipe) return navigate("/cookbook", { replace: true });
+  const pages = devicePages(recipeText(recipe));
   let page = 0;
-  let pages = einkPages(chosen[0]);
+  let sending = false;
 
   app.innerHTML = `
     <section class="screen">
-      <header class="topbar"><a class="link" href="/cookbook/send" data-link>‹ Back</a><div class="topbar-title">Preview on cookbook</div></header>
-      <div class="pad center-items">
-        <p class="small muted center" id="preview-note"></p>
-        ${deviceHtml()}
-        ${chosen.length > 1 ? `<div class="row"><button class="btn btn-sm" type="button" data-recipe="-1">‹ Previous recipe</button><span class="small muted" id="which"></span><button class="btn btn-sm" type="button" data-recipe="1">Next recipe ›</button></div>` : ""}
-        <p class="small muted center">Previous and Next on the device turn its pages.</p>
+      <header class="topbar"><a class="link" href="/recipe/${esc(recipe.id)}" data-link data-back>‹ Back</a><div class="topbar-title">Send to CookBook</div></header>
+      <div class="pad narrow">
+        <div class="row">${thumbHtml(recipe, "sm")}<span class="row-text grow"><span class="row-title">${esc(recipe.title)}</span><span class="row-sub">${plural(pages.length, "page")} on the CookBook</span></span></div>
+        <div class="box-card ble-panel" id="ble-panel"></div>
+        <h2 class="h3">How it looks on the CookBook</h2>
+        <div class="eink-wrap" id="eink-wrap"></div>
+        <div class="row">
+          <button class="btn grow" type="button" id="page-prev">‹ Previous page</button>
+          <button class="btn grow" type="button" id="page-next">Next page ›</button>
+        </div>
       </div>
-      <div class="actionbar">
-        <a class="btn" href="/cookbook/send" data-link>Edit selection</a>
-        <button class="btn btn-primary" type="button" id="send">Send ${plural(chosen.length, "recipe")}</button>
-      </div>
+      <div class="actionbar"><button class="btn btn-primary" type="button" id="send"></button></div>
     </section>`;
 
   const draw = () => {
-    document.getElementById("preview-note").innerHTML = `This is how <b>${esc(chosen[which].title)}</b> will look on your cookbook's e-ink screen.`;
-    document.getElementById("eink").innerHTML = einkPage(chosen[which], pages, page);
-    const label = document.getElementById("which");
-    if (label) label.textContent = `${which + 1} of ${chosen.length}`;
+    if (!document.getElementById("eink-wrap")) return;
+    const title = prettyFile(fileFor(recipe));
+    document.getElementById("eink-wrap").innerHTML = einkPage(title, pages[page], page, pages.length);
+    document.getElementById("page-prev").disabled = page === 0;
+    document.getElementById("page-next").disabled = page === pages.length - 1;
+    const button = document.getElementById("send");
+    const status = ble.status === "ready" ? recipeStatus(recipe) : "off";
+    button.textContent = sending ? "Sending…" : ble.status === "ready" ? SEND_LABEL[status] : "Connect your CookBook to send";
+    button.disabled = sending || ble.status !== "ready" || status === "on";
   };
-  draw();
-  const stop = wireDevice((key) => {
-    if (key === "next") page = Math.min(pages.length - 1, page + 1);
-    if (key === "prev") page = Math.max(0, page - 1);
+  document.getElementById("page-prev").addEventListener("click", () => { page = Math.max(0, page - 1); draw(); });
+  document.getElementById("page-next").addEventListener("click", () => { page = Math.min(pages.length - 1, page + 1); draw(); });
+  document.getElementById("send").addEventListener("click", async () => {
+    sending = true;
+    draw();
+    try {
+      await sendRecipe(recipe);
+      toast("Sent to your CookBook");
+    } catch (err) {
+      toast(`Not sent: ${err.message}`, 5000);
+    }
+    sending = false;
     draw();
   });
-  app.querySelectorAll("[data-recipe]").forEach((b) =>
-    b.addEventListener("click", () => {
-      which = (which + Number(b.dataset.recipe) + chosen.length) % chosen.length;
-      pages = einkPages(chosen[which]);
-      page = 0;
-      draw();
-    }),
-  );
-  document.getElementById("send").addEventListener("click", async (e) => {
-    e.target.disabled = true;
-    const ids = chosen.map((r) => r.id);
-    const now = new Date().toISOString();
-    const items = [...cookbook().items.filter((i) => !ids.includes(i.recipeId)), ...ids.map((recipeId) => ({ recipeId, sentAt: now }))];
-    await saveProfile({ cookbook: { ...cookbook(), items } });
-    // With the real CookBook connected, they go to it too.
-    if (ble.status === "ready") {
-      try {
-        for (const r of chosen) await sendRecipe(r);
-      } catch (err) {
-        e.target.disabled = false;
-        return toast(`Not sent to your CookBook: ${err.message}`, 5000);
-      }
-    }
-    state.sendSelection = [];
-    navigate(`/cookbook/sent?n=${ids.length}`);
-  });
-  onLeave(stop);
-}
-
-export function renderSent() {
-  const n = Number(new URLSearchParams(location.search).get("n")) || 1;
-  app.innerHTML = `
-    <section class="screen">
-      <div class="center-stack">
-        <div class="big-check" aria-hidden="true">✓</div>
-        <h1 class="h1">Sent to your cookbook</h1>
-        <p class="muted">${plural(n, "recipe")} ${n === 1 ? "is" : "are"} on the device's Home screen now.</p>
-        <div class="stack w-full">
-          <a class="btn btn-primary" href="/cookbook/device" data-link>See it on the device</a>
-          <a class="btn" href="/cookbook" data-link>Back to Cookbook</a>
-        </div>
-      </div>
-    </section>`;
+  draw();
+  mountBlePanel(document.getElementById("ble-panel"), { compact: true });
+  alsoOnLeave(onBleChange(draw));
 }
 
 // ---------------------------------------------------------------------------

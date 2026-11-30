@@ -3,7 +3,7 @@
   Matches the "Midfi cleaned" page of the Al Dente Figma file. The palette is tokens
   at the top of styles.css, shared by all four layouts, in light and dark. Midfi
   screens use mf- classes; the shared screens (settings, sign-in, setup, link and
-  scan imports, cook mode, the cookbook simulator, and all of Classic) are styled in
+  scan imports, cook mode, the Cookbook tab, and all of Classic) are styled in
   styles.css and polished by the overrides near the end of this file. Bistro keeps
   its own look, so nothing here applies to it. Cozy uses Midfi's screens and restyles
   them in cozy.css.
@@ -565,72 +565,6 @@
   & .mf-welcome-actions { display: flex; flex-direction: column; gap: 14px; margin: 46px 0 20px; padding: 0 12px; }
   & .mf-welcome-actions .mf-btn { min-height: 48px; border-radius: 10px; font-weight: 400; font-size: 18px; }
   & .mf-welcome-actions .mf-btn-outline { border-color: var(--mf-ink); background: none; }
-
-  /* ---------- Send to Cookbook ---------- */
-
-  & .mf-send .mf-device-row { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
-  & .mf-send .mf-device-row b { display: block; font-size: 14.5px; }
-  & .mf-send .mf-label { margin-top: 22px; }
-  & .mf-toggles { display: flex; flex-direction: column; gap: 4px; margin-top: 16px; padding: 8px 16px; }
-  & .mf-toggles .mf-toggle-row { padding: 8px 0; }
-  & .mf-toggles .mf-toggle-row + .mf-toggle-row { border-top: 1px solid var(--mf-line); }
-  & .mf-paper-wrap { display: flex; justify-content: center; margin-top: 18px; }
-  & .mf-paper { display: flex; flex-direction: column; width: 100%; max-width: 300px; aspect-ratio: 3 / 4; padding: 14px 14px 10px; border: 1px solid #d7d5d0; border-radius: 4px; background: #f1efea; color: #1b1b1b; font-size: 8.5px; box-shadow: 0 6px 18px rgb(0 0 0 / 0.08); }
-  & .mf-paper-head { display: flex; justify-content: space-between; padding-bottom: 6px; border-bottom: 1px solid #1b1b1b; font-size: 7.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-  & .mf-paper-title { margin-top: 10px; font: 400 18px/1.15 var(--mf-serif); }
-  & .mf-paper-meta { margin-top: 3px; color: #5e5e5e; }
-  & .mf-paper-photo { display: grid; place-items: center; height: 70px; margin-top: 8px; overflow: hidden; position: relative; background: #d7d5d0; color: #8a8a8a; }
-  & .mf-paper-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(0.9); }
-  & .mf-paper-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; flex: 1; overflow: hidden; line-height: 1.35; }
-  & .mf-paper-label { margin-bottom: 4px; font-size: 7px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-  & .mf-paper-cols li { display: flex; gap: 4px; margin-bottom: 2px; }
-  & .mf-paper-cols li i { width: 6px; height: 6px; flex: none; margin-top: 2px; border: 1px solid #1b1b1b; }
-  & .mf-paper-cols ol { list-style: decimal; padding-left: 12px; }
-  & .mf-paper-cols ol li { display: list-item; }
-  & .mf-paper-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 6px; color: #5e5e5e; font-size: 7.5px; }
-  & .mf-paper-key { padding: 2px 8px; border: 1px solid #1b1b1b; border-radius: 999px; color: #1b1b1b; }
-  & .mf-paper-progress { display: flex; gap: 4px; margin-top: 8px; }
-  & .mf-paper-progress i { flex: 1; height: 3px; background: #d7d5d0; }
-  & .mf-paper-progress i.is-on { background: #1b1b1b; }
-  & .mf-paper-num { margin-top: 12px; font: 400 44px/1 var(--mf-serif); }
-  & .mf-paper-step { margin-top: 10px; flex: 1; font: 400 15px/1.35 var(--mf-serif); }
-  & .mf-paper.is-large .mf-paper-step { font-size: 18px; }
-  & .mf-paper.is-large .mf-paper-cols { font-size: 9.5px; }
-  & .mf-paper-timer { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding: 8px 10px; border: 1.5px solid #1b1b1b; border-radius: 6px; }
-  & .mf-paper-timer b { font: 600 20px var(--mf-sans); }
-  & .mf-paper-timer span { margin-left: auto; max-width: 70px; color: #5e5e5e; font-size: 7px; text-align: right; }
-  & .mf-page-dots { display: flex; justify-content: center; gap: 6px; margin-top: 16px; }
-  & .mf-page-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--mf-line-2); }
-  & .mf-page-dots i.is-on { width: 18px; border-radius: 4px; background: var(--mf-ink); }
-  & .mf-page-label { margin-top: 8px; font-size: 12.5px; font-weight: 600; text-align: center; }
-  & .mf-send-check .mf-see { margin-top: 8px; display: inline-flex; gap: 4px; align-items: center; }
-  & .mf-seen { display: flex; align-items: center; gap: 6px; align-self: center; margin-top: 14px; padding: 6px 12px; border-radius: 999px; background: var(--mf-sand); font-size: 12px; font-weight: 500; }
-  & .mf-device { position: relative; width: 140px; height: 180px; margin: 10px auto 22px; padding: 14px 12px 26px; border: 1px solid #d3cbbe; border-radius: 16px; background: #e7e2d8; box-shadow: var(--mf-soft-shadow); }
-  & .mf-device-screen { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 12px 10px; border-radius: 4px; background: #f1efea; }
-  & .mf-device-screen i { display: block; height: 3px; background: #5e5e5e; }
-  & .mf-device-screen i.w60 { width: 60%; height: 5px; background: #1b1b1b; }
-  & .mf-device-screen i.w40 { width: 40%; height: 5px; background: #1b1b1b; }
-  & .mf-device-screen i.w80 { width: 80%; }
-  & .mf-device-screen span { flex: 1; background: #d7d5d0; }
-  & .mf-device-brand { position: absolute; left: 0; right: 0; bottom: 8px; color: #8a8a8a; font-size: 8px; text-align: center; }
-  & .mf-device-check { position: absolute; top: -10px; right: -10px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #1b1b1b; color: #fff; }
-  & .mf-device-wifi { position: absolute; top: -4px; right: -26px; width: 18px; height: 18px; border: 3px solid transparent; border-top-color: var(--mf-soft); border-radius: 50%; animation: mf-pulse 1.2s ease-in-out infinite; }
-  & .mf-sending .mf-title, & .mf-sending .mf-sub { text-align: center; }
-  & .mf-stages { display: flex; flex-direction: column; margin-top: 18px; padding: 4px 16px; }
-  & .mf-stage { display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--mf-soft); font-size: 13.5px; }
-  & .mf-stage + .mf-stage { border-top: 1px solid var(--mf-line); }
-  & .mf-stage-dot { width: 18px; height: 18px; flex: none; border: 1.5px dashed var(--mf-line-2); border-radius: 50%; }
-  & .mf-stage.is-active { color: var(--mf-ink); }
-  & .mf-stage.is-active .mf-stage-dot { border: 2px solid var(--mf-ink); border-right-color: transparent; animation: mf-spin 0.8s linear infinite; }
-  & .mf-stage.is-done { color: var(--mf-ink); }
-  & .mf-stage.is-done .mf-stage-dot { border: 0; background: #1b1b1b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.4l2.6 2.6L13 6.5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
-  & .mf-progress { display: flex; justify-content: space-between; margin-top: 18px; font-size: 12px; font-weight: 600; }
-  & .mf-sending > div > .mf-link { display: block; margin-top: 24px; }
-  & .mf-landed { margin-top: 18px; padding: 4px 16px; }
-  & .mf-landed-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
-  & .mf-landed-row + .mf-landed-row { border-top: 1px solid var(--mf-line); }
-  & .mf-landed-row b { display: block; font-size: 14px; }
-  & .mf-sticky-stack .mf-link { padding: 8px; text-align: center; }
 
   /* ---------- The tab bar ---------- */
 

@@ -6,6 +6,7 @@ import {
   loadSocial, person, you, avatar, avatarStack, icon, topbar, photo, socialChange, friendIds, requestIds, friendStatus, nameList, mine, findEvent, chips,
 } from "./ui.js";
 import { PEOPLE, SHARED_TABLE, NEARBY, sampleNotifications } from "./samples.js";
+import { ble } from "../ble.js";
 
 const peopleCount = (n) => (n === 1 ? "1 person" : `${n} people`);
 // Your @handle: on the live site, the username you're logged in with; on your own
@@ -54,7 +55,7 @@ export async function renderAccount() {
       </div>
       <p class="mf-label">Kitchen</p>
       <div class="mf-card-box mf-list-box">
-        ${row("/cookbook", "book", "tile-sand", "Kitchen cookbook", p.cookbook?.connected ? "Paired" : "Not paired")}
+        ${row("/cookbook", "book", "tile-sand", "Kitchen CookBook", ble.status === "ready" ? `Connected to ${ble.name}` : "Not connected")}
         ${isLayout("cozy") ? `${row("/me", "users", "tile-pink", "Profile & posts", "Your posts, communities and cooking history")}
         ${row(state.editor ? "/community/find" : "/", "message", "tile-green", "Groups", `${plural(p.joined?.length ?? 0, "joined")} · search, join or start one`)}` : ""}
       </div>

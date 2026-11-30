@@ -17,7 +17,6 @@ export const state = {
   search: "",
   community: "all",
   pendingFiles: [],
-  sendSelection: [],
   // Servings multiplier chosen on each recipe page, by recipe id; cook mode uses it too.
   factors: {},
   // The last "Generate a recipe" request, and recent titles so new ideas don't repeat.
